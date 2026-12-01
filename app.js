@@ -696,6 +696,7 @@
     // Highlights & Active Month Banner
     activeMonthBannerLabel: document.getElementById('active-month-banner-label'),
     prevMonthBannerHint: document.getElementById('prev-month-banner-hint'),
+    visitorMonthSelect: document.getElementById('visitor-month-select'),
     spotlightContent: document.getElementById('spotlight-content'),
     btnCelebrate: document.getElementById('btn-celebrate'),
     giftQualifiedList: document.getElementById('gift-qualified-list'),
@@ -940,24 +941,9 @@
 
   function findBestActiveMonth() {
     syncAvailableMonths(state.students);
-    const currCalKey = getCurrentCalendarMonthKey();
-
-    // If selectedMonth already has records, keep it
-    const currentHasRecords = state.students && state.students.some(s => s.records && s.records[state.selectedMonth]);
-    if (currentHasRecords) return state.selectedMonth;
-
-    // Prefer current calendar month if it has records
-    if (state.students && state.students.some(s => s.records && s.records[currCalKey])) {
-      return currCalKey;
-    }
-
-    // Otherwise find the newest available month that has records
-    for (const m of AVAILABLE_MONTHS) {
-      if (state.students && state.students.some(s => s.records && s.records[m.key])) {
-        return m.key;
-      }
-    }
-    return currCalKey;
+    // Keep the currently selected month (which defaults to the current calendar month)
+    // so new months start clean and do not auto-show previous month data until selected from the filter.
+    return state.selectedMonth || getCurrentCalendarMonthKey();
   }
 
   function setSelectedMonth(monthKey) {
@@ -1005,6 +991,9 @@
     }
     if (elements.toolbarMonthSelect && elements.toolbarMonthSelect.value !== state.selectedMonth) {
       elements.toolbarMonthSelect.value = state.selectedMonth;
+    }
+    if (elements.visitorMonthSelect && elements.visitorMonthSelect.value !== state.selectedMonth) {
+      elements.visitorMonthSelect.value = state.selectedMonth;
     }
   }
 
@@ -1781,7 +1770,8 @@
       const trajectory = evaluateStudentTrajectory(student, monthKey);
       const quest = trajectory.giftQuest || evaluateGiftQuest(student, monthKey);
 
-      if (quest.eligibleToShow) {
+      // Only show students in Gift Quest for the selected month if they have a record in this month
+      if (trajectory.hasRecord && quest.eligibleToShow) {
         if (quest.hasGift) giftWinnersCount++;
         else questInProgressCount++;
         questItems.push({ student, trajectory, quest });
@@ -2020,8 +2010,8 @@
       if (state.activeFilter === 'forward') return traj.status === 'forward';
       if (state.activeFilter === 'backward') return traj.status === 'backward';
       if (state.activeFilter === 'stagnant') return traj.status === 'stagnant';
-      if (state.activeFilter === 'gift') return traj.qualifiesForGift;
-      if (state.activeFilter === 'quest') return traj.giftQuest && traj.giftQuest.eligibleToShow && !traj.qualifiesForGift;
+      if (state.activeFilter === 'gift') return traj.hasRecord && traj.qualifiesForGift;
+      if (state.activeFilter === 'quest') return traj.hasRecord && traj.giftQuest && traj.giftQuest.eligibleToShow && !traj.qualifiesForGift;
 
       return true;
     });
@@ -2122,9 +2112,11 @@
         ? traj.label
         : (traj.status === 'forward' ? t('movingForward') : (traj.status === 'backward' ? t('goingBack') : t('notWorking')));
 
-      const giftBadgeHtml = traj.qualifiesForGift
-        ? `<span class="gift-award-badge" title="${t('giftQualified')}">${AppIcons.gift} ${t('giftQualified')} (${quest.points}/${GIFT_REQUIRED_QUIZZES} • ${quest.combinedAvg}%)</span>`
-        : `<span class="status-badge neutral" title="${buildQuestRemainingText(quest)}">${AppIcons.star} ${quest.stepProgress}/${GIFT_REQUIRED_QUIZZES}</span>`;
+      const giftBadgeHtml = !traj.hasRecord
+        ? `<span class="status-badge neutral">${AppIcons.star} ${t('notGraded')}</span>`
+        : (traj.qualifiesForGift
+            ? `<span class="gift-award-badge" title="${t('giftQualified')}">${AppIcons.gift} ${t('giftQualified')} (${quest.points}/${GIFT_REQUIRED_QUIZZES} • ${quest.combinedAvg}%)</span>`
+            : `<span class="status-badge neutral" title="${buildQuestRemainingText(quest)}">${AppIcons.star} ${quest.stepProgress}/${GIFT_REQUIRED_QUIZZES}</span>`);
 
       const cardExtras = [];
       if (quest.frozenCount > 0) {
@@ -2135,7 +2127,7 @@
       }
       const cardExtraText = cardExtras.length > 0 ? `<div class="card-quest-subchips">${cardExtras.join(' • ')}</div>` : '';
 
-      const cardQuestBarHtml = quest.eligibleToShow ? `
+      const cardQuestBarHtml = (traj.hasRecord && quest.eligibleToShow) ? `
         <div class="card-gift-game-box ${quest.hasGift ? 'is-unlocked' : ''}">
           <div class="quest-avg-header">
             <span>${state.lang === 'ar' ? 'نقاط الجائزة' : 'Gift Points'}: <strong>${quest.points}/${GIFT_REQUIRED_QUIZZES} (${quest.quizProgressPercent}%)</strong></span>
@@ -2233,11 +2225,11 @@
             </strong>
           </td>
           <td>
-            ${traj.qualifiesForGift ? `
+            ${!traj.hasRecord ? '—' : (traj.qualifiesForGift ? `
               <span class="gift-award-badge" style="font-size: 0.7rem; padding: 2px 8px;">${AppIcons.gift} ${t('yesGift')} (${quest.combinedAvg}%)</span>
             ` : `
               <span class="status-badge neutral" style="font-size: 0.7rem; padding: 2px 8px;">${AppIcons.star} ${quest.stepProgress}/${GIFT_REQUIRED_QUIZZES} (${quest.combinedAvg}%)</span>
-            `}
+            `)}
           </td>
           <td>
             <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">
@@ -2913,9 +2905,10 @@
 
     // Render 10-Step Gamified Gift Quest Board inside Student Profile
     const isAr = (state.lang === 'ar');
-    const overallQuest = evaluateGiftQuest(student, state.selectedMonth);
+    const currentTraj = evaluateStudentTrajectory(student, state.selectedMonth);
+    const overallQuest = currentTraj.giftQuest || evaluateGiftQuest(student, state.selectedMonth);
     if (elements.detailGiftQuestBoard) {
-      if (overallQuest.eligibleToShow) {
+      if (currentTraj.hasRecord && overallQuest.eligibleToShow) {
         const questTitle = isAr
           ? 'سباق الجائزة (10 نقاط ≥ 70%)'
           : 'Gift Quest Progress (10 Points ≥ 70%)';
@@ -3009,26 +3002,24 @@
     elements.detailHistoryContainer.innerHTML = historyHtml;
 
     // Detailed insights
-    const currentTraj = evaluateStudentTrajectory(student, state.selectedMonth);
     const trajSummaryLabel = state.isAdmin
       ? currentTraj.label
       : (currentTraj.status === 'forward' ? t('movingForward') : (currentTraj.status === 'backward' ? t('goingBack') : t('notWorking')));
 
     const activeMonthName = getMonthLabel(state.selectedMonth);
+    const giftInsightLine = currentTraj.hasRecord
+      ? (isAr
+          ? `<p style="margin-top: 4px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px;">
+              نقاط الجائزة: <strong>${overallQuest.points} / ${GIFT_REQUIRED_QUIZZES}</strong> • المعدل النهائي: <strong>${overallQuest.combinedAvg}%</strong> <span style="color: #fbbf24;">${AppIcons.gift}</span>
+            </p>`
+          : `<p style="margin-top: 4px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px;">
+              Gift Points: <strong>${overallQuest.points} / ${GIFT_REQUIRED_QUIZZES}</strong> • Combined Avg: <strong>${overallQuest.combinedAvg}%</strong> <span style="color: #fbbf24;">${AppIcons.gift}</span>
+            </p>`)
+      : '';
 
-    let insightHtml = (state.lang === 'ar')
-      ? `
-        <p><strong>ملخص المسار لشهر ${activeMonthName}:</strong> ${trajSummaryLabel}</p>
-        <p style="margin-top: 4px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px;">
-          نقاط الجائزة: <strong>${overallQuest.points} / ${GIFT_REQUIRED_QUIZZES}</strong> • المعدل النهائي: <strong>${overallQuest.combinedAvg}%</strong> <span style="color: #fbbf24;">${AppIcons.gift}</span>
-        </p>
-      `
-      : `
-        <p><strong>Trajectory Summary for ${activeMonthName}:</strong> ${trajSummaryLabel}</p>
-        <p style="margin-top: 4px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px;">
-          Gift Points: <strong>${overallQuest.points} / ${GIFT_REQUIRED_QUIZZES}</strong> • Combined Avg: <strong>${overallQuest.combinedAvg}%</strong> <span style="color: #fbbf24;">${AppIcons.gift}</span>
-        </p>
-      `;
+    let insightHtml = isAr
+      ? `<p><strong>ملخص المسار لشهر ${activeMonthName}:</strong> ${trajSummaryLabel}</p>${giftInsightLine}`
+      : `<p><strong>Trajectory Summary for ${activeMonthName}:</strong> ${trajSummaryLabel}</p>${giftInsightLine}`;
 
     if (student.notes) {
       insightHtml += `<p style="margin-top: 6px; font-style: italic; color: var(--text-muted);">${(state.lang === 'ar' ? 'ملاحظات المعلم' : 'Teacher Notes')}: "${student.notes}"</p>`;
@@ -3413,6 +3404,7 @@
     const generalOptions = buildOptions(null);
     if (elements.monthSelect) elements.monthSelect.innerHTML = generalOptions;
     if (elements.toolbarMonthSelect) elements.toolbarMonthSelect.innerHTML = generalOptions;
+    if (elements.visitorMonthSelect) elements.visitorMonthSelect.innerHTML = generalOptions;
     if (elements.gradeMonthSelect) {
       const prevSelectedGradeMonth = elements.gradeMonthSelect.value || state.selectedMonth;
       elements.gradeMonthSelect.innerHTML = buildOptions(activeStudent);
@@ -3429,6 +3421,11 @@
     }
     if (elements.toolbarMonthSelect) {
       elements.toolbarMonthSelect.addEventListener('change', (e) => {
+        setSelectedMonth(e.target.value);
+      });
+    }
+    if (elements.visitorMonthSelect) {
+      elements.visitorMonthSelect.addEventListener('change', (e) => {
         setSelectedMonth(e.target.value);
       });
     }

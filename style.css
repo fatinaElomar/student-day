@@ -1366,6 +1366,19 @@ body.light-theme .app-header {
   border-inline-start: 1px solid var(--border-subtle);
 }
 
+.visitor-month-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.visitor-month-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
 .toolbar-month-row {
   width: 100%;
   display: flex;
@@ -4361,6 +4374,16 @@ body.arabic-mode {
     border-radius: var(--radius-md);
     padding: 8px 12px;
     font-size: 0.8rem;
+  }
+
+  .visitor-month-filter {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .visitor-month-filter .custom-select {
+    flex: 1;
+    min-width: 0;
   }
 
   .spotlight-card,
