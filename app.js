@@ -2214,6 +2214,7 @@
         </div>
       `;
     }).join('');
+    observeTrackerScrollReveals();
   }
 
   function renderTableView(students, topStudentId, monthKey) {
@@ -3884,6 +3885,56 @@
     });
   }
 
+  let trackerScrollObserver = null;
+  function observeTrackerScrollReveals() {
+    const sections = document.querySelectorAll('.spotlight-card, .reward-card, .momentum-card, .toolbar-section, .system-legend, .student-card');
+    sections.forEach((el, idx) => {
+      if (!el.classList.contains('scroll-reveal')) {
+        el.classList.add('scroll-reveal');
+        el.style.setProperty('--stagger-delay', `${(idx % 6) * 55}ms`);
+      }
+    });
+
+    if (!('IntersectionObserver' in window)) {
+      sections.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+
+    if (!trackerScrollObserver) {
+      trackerScrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            trackerScrollObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+    }
+
+    sections.forEach(el => {
+      if (!el.classList.contains('is-visible')) {
+        trackerScrollObserver.observe(el);
+      }
+    });
+  }
+
+  function setupTrackerScrollEffects() {
+    const header = document.querySelector('.app-header');
+    if (!header) return;
+    let ticking = false;
+    const syncHeaderScroll = () => {
+      ticking = false;
+      header.classList.toggle('is-scrolled', (window.scrollY || window.pageYOffset || 0) > 20);
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(syncHeaderScroll);
+      }
+    }, { passive: true });
+    syncHeaderScroll();
+  }
+
   // =========================================================================
   // BOOTSTRAP APPLICATION
   // =========================================================================
@@ -3908,8 +3959,10 @@
     } catch (_) {}
     applyLanguage(savedLang);
 
-    // 5. Setup event handlers
+    // 5. Setup event handlers & scroll transitions
     setupEventListeners();
+    setupTrackerScrollEffects();
+    observeTrackerScrollReveals();
 
     // 6. Connect to MongoDB Atlas API asynchronously in the background
     loadData();

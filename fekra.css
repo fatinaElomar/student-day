@@ -225,7 +225,12 @@ img { max-width: 100%; display: block; }
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  min-height: 78px;
+  min-height: 82px;
+  transition: min-height 0.36s var(--ease-editorial);
+}
+
+.site-header.is-scrolled .header-inner {
+  min-height: 68px;
 }
 
 .brand-lockup {
@@ -424,9 +429,12 @@ section[id],
   transform-origin: center;
   transition: transform 0.28s var(--ease-editorial);
 }
-.nav-link:hover::after { transform: scaleX(1); }
-.nav-link:hover { color: var(--white); }
-.site-header.is-scrolled .nav-link:hover { color: var(--forest); }
+.nav-link:hover::after,
+.nav-link.is-active::after { transform: scaleX(1); }
+.nav-link:hover,
+.nav-link.is-active { color: var(--white); }
+.site-header.is-scrolled .nav-link:hover,
+.site-header.is-scrolled .nav-link.is-active { color: var(--forest); }
 
 .nav-tracker-link {
   background: rgba(243, 240, 230, 0.14);
@@ -795,27 +803,41 @@ section[id],
   margin: 0 auto 54px;
 }
 
-/* Image Mask Reveal */
+/* Image Mask Reveal & Staggered Scroll Transitions */
 .mask-reveal {
-  clip-path: inset(0 0 12% 0 round 18px);
+  clip-path: inset(0 0 18% 0 round 18px);
   opacity: 0;
-  transform: translateY(20px);
-  transition: clip-path 0.9s var(--ease-editorial), opacity 0.7s ease, transform 0.9s var(--ease-editorial);
+  transform: translateY(28px) scale(0.985);
+  transition: clip-path 0.95s var(--ease-editorial), opacity 0.75s ease, transform 0.95s var(--ease-editorial);
+}
+.mask-reveal img {
+  transform: scale(1.06);
+  transition: transform 1.15s var(--ease-editorial);
 }
 .mask-reveal.in-view {
   clip-path: inset(0 0 0 0 round 18px);
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+.mask-reveal.in-view img {
+  transform: scale(1);
 }
 .mask-reveal.delay-2 { transition-delay: 0.18s; }
 
 /* Scroll reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.7s ease, transform 0.7s var(--ease-editorial);
+  transform: translateY(30px) scale(0.985);
+  transition:
+    opacity 0.75s var(--ease-editorial) var(--reveal-delay, 0ms),
+    transform 0.8s var(--ease-editorial) var(--reveal-delay, 0ms);
 }
-.reveal.in-view { opacity: 1; transform: translateY(0); }
+.reveal.in-view { opacity: 1; transform: translateY(0) scale(1); }
+
+.hero-overlap-photo,
+.hero-floating-card {
+  will-change: transform;
+}
 
 /* ============================================================================
    SECTION 03 – ABOUT FEKRA
@@ -1747,7 +1769,7 @@ section[id],
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-word, .hero-reveal-item, .reveal, .mask-reveal {
+  .hero-word, .hero-reveal-item, .reveal, .mask-reveal, .mask-reveal img {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;

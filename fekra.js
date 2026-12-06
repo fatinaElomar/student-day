@@ -290,7 +290,16 @@
   }
 
   function setupScrollEffects() {
-    const onScroll = () => {
+    const heroOverlap = document.querySelector('.hero-overlap-photo');
+    const heroFloatCard = document.querySelector('.hero-floating-card');
+    const navAnchors = Array.from(document.querySelectorAll('.primary-nav a.nav-link[href^="#"]'));
+    const sectionTargets = navAnchors
+      .map(link => ({ link, el: document.querySelector(link.getAttribute('href')) }))
+      .filter(item => item.el);
+
+    let ticking = false;
+    const updateScrollUI = () => {
+      ticking = false;
       const y = window.scrollY || window.pageYOffset || 0;
       if (els.siteHeader) {
         els.siteHeader.classList.toggle('is-scrolled', y > 36);
@@ -300,29 +309,82 @@
         const pct = docH > 0 ? Math.min(100, (y / docH) * 100) : 0;
         els.scrollProgress.style.width = `${pct}%`;
       }
-      if (els.heroParallaxBg && y < 900) {
-        els.heroParallaxBg.style.transform = `translate3d(0, ${Math.round(y * 0.14)}px, 0)`;
+      if (y < 960) {
+        if (els.heroParallaxBg) {
+          els.heroParallaxBg.style.transform = `translate3d(0, ${Math.round(y * 0.14)}px, 0)`;
+        }
+        if (heroOverlap) {
+          heroOverlap.style.transform = `translate3d(0, ${Math.round(y * -0.045)}px, 0)`;
+        }
+        if (heroFloatCard) {
+          heroFloatCard.style.transform = `translate3d(0, ${Math.round(y * -0.065)}px, 0)`;
+        }
+      }
+
+      const scrollLine = y + 140;
+      let activeHref = '#home';
+      sectionTargets.forEach(({ el, link }) => {
+        if (el.offsetTop <= scrollLine) {
+          activeHref = link.getAttribute('href');
+        }
+      });
+      navAnchors.forEach(link => {
+        link.classList.toggle('is-active', link.getAttribute('href') === activeHref);
+      });
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateScrollUI);
       }
     };
+
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    updateScrollUI();
   }
 
+  let revealObserver = null;
   function observeReveals() {
+    const staggerGroups = [
+      '.statement-card',
+      '.pillar-item',
+      '.program-card',
+      '.academic-card',
+      '.tech-card',
+      '.creative-row',
+      '.why-card',
+      '.gallery-tile',
+      '.testimonial-card',
+      '.contact-item'
+    ];
+    staggerGroups.forEach(selector => {
+      document.querySelectorAll(selector).forEach((el, idx) => {
+        el.classList.add('reveal');
+        el.style.setProperty('--reveal-delay', `${(idx % 6) * 70}ms`);
+      });
+    });
+
     const nodes = document.querySelectorAll('.reveal, .mask-reveal');
     if (!('IntersectionObserver' in window)) {
       nodes.forEach(n => n.classList.add('in-view'));
       return;
     }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    nodes.forEach(n => observer.observe(n));
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+    }
+    nodes.forEach(n => {
+      if (!n.classList.contains('in-view')) {
+        revealObserver.observe(n);
+      }
+    });
   }
 
   function applyLanguage(lang) {
