@@ -10,6 +10,12 @@
   const STORAGE_LANG_KEY = 'fekra_lang_pref';
   const STORAGE_REG_KEY = 'fekra_registrations_v1';
   const STORAGE_NEWSLETTER_KEY = 'fekra_newsletter_v1';
+  const IS_LOCAL_DEV = typeof window !== 'undefined' && (
+    window.location.protocol === 'file:' ||
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1'
+  );
+  const API_BASE = IS_LOCAL_DEV ? 'http://localhost:3000/api' : 'https://student-day.onrender.com/api';
 
   let currentLang = 'en';
   let activeTechId = 'coding';
@@ -450,7 +456,7 @@
     } catch (_) {}
 
     try {
-      await fetch('/api/registrations', {
+      await fetch(`${API_BASE}/registrations`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -499,7 +505,7 @@
     } catch (_) {}
 
     try {
-      await fetch('/api/newsletter', {
+      await fetch(`${API_BASE}/newsletter`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, lang: currentLang })

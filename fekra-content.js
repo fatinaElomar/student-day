@@ -247,7 +247,7 @@ window.FEKRA_CONFIG = {
           title: 'Personalized Progress Tracking',
           desc: 'Structured monthly evaluations and milestone tracking keep students and parents clearly informed.',
           linkText: 'Open Student Tracker →',
-          linkHref: '/tracker'
+          linkHref: 'tracker.html'
         },
         { num: '04', title: 'Qualified Instructors', desc: 'Dedicated educators and practitioners committed to clarity, patience, and high standards.' },
         { num: '05', title: 'Programs for Different Ages', desc: 'Thoughtfully paced tracks tailored for kids, teenagers, university students, and adults.' },
@@ -631,7 +631,7 @@ window.FEKRA_CONFIG = {
           title: 'متابعة فردية للتقدم',
           desc: 'تقييمات شهرية منظمة ولوحة متابعة واضحة تطلع الطالب وولي الأمر على التطور.',
           linkText: 'فتح لوحة متابعة الطلاب ←',
-          linkHref: '/tracker'
+          linkHref: 'tracker.html'
         },
         { num: '04', title: 'معلمون ومدربون مؤهلون', desc: 'كادر تعليمي يجمع بين الكفاءة العلمية والوضوح والالتزام التربوي.' },
         { num: '05', title: 'برامج لمختلف الأعمار', desc: 'مسارات متدرجة تلائم الأطفال واليافعين وطلاب الجامعات والبالغين.' },
