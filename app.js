@@ -849,7 +849,16 @@
     document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
     document.body.classList.toggle('arabic-mode', isArabic);
 
-    // Update Language button text
+    // Update Language button flag (no text)
+    if (elements.langToggleBtn) {
+      const targetLang = isArabic ? 'en' : 'ar';
+      const label = targetLang === 'ar' ? 'التبديل إلى العربية' : 'Switch to English';
+      elements.langToggleBtn.setAttribute('aria-label', label);
+      elements.langToggleBtn.setAttribute('title', targetLang === 'ar' ? 'العربية' : 'English');
+      elements.langToggleBtn.querySelectorAll('.lang-flag-svg').forEach(svg => {
+        svg.hidden = svg.getAttribute('data-flag') !== targetLang;
+      });
+    }
     if (elements.langBtnText) {
       elements.langBtnText.textContent = isArabic ? 'English' : 'العربية';
     }

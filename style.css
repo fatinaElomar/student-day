@@ -3598,10 +3598,8 @@ body.light-theme .lang-btn:hover {
 .lang-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  font-size: 0.86rem;
-  font-weight: 600;
+  justify-content: center;
+  padding: 8px 11px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: var(--transition);
@@ -3610,11 +3608,16 @@ body.light-theme .lang-btn:hover {
   color: var(--text-primary);
 }
 
-.lang-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--primary);
+.lang-flag-svg {
+  width: 24px;
+  height: 18px;
+  border-radius: 3px;
+  display: block;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+
+.lang-flag-svg[hidden] {
+  display: none;
 }
 
 .lang-btn:hover {

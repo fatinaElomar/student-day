@@ -331,6 +331,16 @@
 
     try { localStorage.setItem(STORAGE_LANG_KEY, currentLang); } catch (_) {}
 
+    if (els.langToggleBtn) {
+      const targetLang = currentLang === 'ar' ? 'en' : 'ar';
+      const label = targetLang === 'ar' ? 'التبديل إلى العربية' : 'Switch to English';
+      els.langToggleBtn.setAttribute('aria-label', label);
+      els.langToggleBtn.setAttribute('title', targetLang === 'ar' ? 'العربية' : 'English');
+      els.langToggleBtn.querySelectorAll('.lang-flag-svg').forEach(svg => {
+        svg.hidden = svg.getAttribute('data-flag') !== targetLang;
+      });
+    }
+
     const t = getPack();
     document.querySelectorAll('[data-t]').forEach(el => {
       const key = el.getAttribute('data-t');

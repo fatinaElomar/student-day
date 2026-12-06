@@ -329,23 +329,29 @@ img { max-width: 100%; display: block; }
 .btn-lang {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
   background: rgba(243, 240, 230, 0.12);
   border: 1px solid rgba(243, 240, 230, 0.28);
   color: var(--cream);
   border-radius: 999px;
-  padding: 8px 14px;
-  font-size: 0.83rem;
-  font-weight: 600;
+  padding: 8px 11px;
   cursor: pointer;
   transition: 0.28s ease;
 }
+.lang-flag-svg {
+  width: 24px;
+  height: 18px;
+  border-radius: 3px;
+  display: block;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+}
+.lang-flag-svg[hidden] { display: none; }
 .site-header.is-scrolled .btn-lang {
   background: var(--white);
   border-color: var(--border-strong);
   color: var(--navy);
 }
-.btn-lang:hover { border-color: var(--gold); }
+.btn-lang:hover { border-color: var(--gold); transform: translateY(-1px); }
 
 .mobile-menu-btn {
   display: none;
