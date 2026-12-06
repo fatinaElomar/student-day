@@ -8,15 +8,15 @@ window.FEKRA_CONFIG = {
   // Configurable WhatsApp contact number (digits only with country code, e.g., '96170000000')
   whatsappNumber: '000000000000',
 
-  // Editable Contact & Location Placeholders (never fabricated)
+  // Official Contact & Location Settings (remaining fields editable placeholders)
   contact: {
     phoneDisplay: '[Phone Number Placeholder]',
-    emailDisplay: '[Email Address Placeholder]',
-    addressEn: '[Academy Street Address, City – Editable Placeholder]',
-    addressAr: '[عنوان الأكاديمية التفصيلي، المدينة – قابل للتعديل]',
+    emailDisplay: 'fiker@gmail.com',
+    addressEn: 'Halba, Lebanon',
+    addressAr: 'حلبا، لبنان',
     hoursEn: '[Opening Hours Placeholder – e.g., Mon–Sat: HH:MM – HH:MM]',
     hoursAr: '[ساعات العمل – مثال: الإثنين–السبت: 00:00 – 00:00]',
-    mapEmbedUrl: '',
+    mapEmbedUrl: 'https://maps.google.com/maps?q=Halba,Lebanon&t=&z=13&ie=UTF8&iwloc=&output=embed',
     social: {
       instagram: '#contact',
       facebook: '#contact',
@@ -397,8 +397,8 @@ window.FEKRA_CONFIG = {
       contactAddressLabel: 'Location',
       contactHoursLabel: 'Opening Hours',
       contactWhatsappBtn: 'Message on WhatsApp',
-      mapPlaceholderTitle: 'FIKER Academy Campus',
-      mapPlaceholderDesc: 'Interactive campus directions will appear here once official location details are published.',
+      mapPlaceholderTitle: 'FIKER Academy — Halba, Lebanon',
+      mapPlaceholderDesc: 'Visit our campus in Halba, Lebanon or write to us at fiker@gmail.com.',
 
       // 14. Footer & Newsletter
       footerIntro:
@@ -786,8 +786,8 @@ window.FEKRA_CONFIG = {
       contactAddressLabel: 'الموقع',
       contactHoursLabel: 'ساعات العمل',
       contactWhatsappBtn: 'تواصل عبر واتساب',
-      mapPlaceholderTitle: 'موقع أكاديمية فِكر',
-      mapPlaceholderDesc: 'ستتوفر خريطة الموقع التفاعلية هنا عند نشر تفاصيل العنوان الرسمي.',
+      mapPlaceholderTitle: 'أكاديمية فِكر — حلبا، لبنان',
+      mapPlaceholderDesc: 'زورونا في حلبا، لبنان أو تواصلوا معنا عبر البريد الإلكتروني fiker@gmail.com.',
 
       // 14. Footer & Newsletter
       footerIntro:

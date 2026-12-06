@@ -63,6 +63,7 @@
     mapPanel: document.getElementById('map-panel'),
     footerPhoneVal: document.getElementById('footer-phone-val'),
     footerEmailVal: document.getElementById('footer-email-val'),
+    footerAddressVal: document.getElementById('footer-address-val'),
     footerHoursVal: document.getElementById('footer-hours-val'),
     footerYear: document.getElementById('footer-year'),
     newsletterForm: document.getElementById('newsletter-form'),
@@ -255,13 +256,19 @@
     const addressText = currentLang === 'ar' ? contact.addressAr : contact.addressEn;
     const hoursText = currentLang === 'ar' ? contact.hoursAr : contact.hoursEn;
 
+    const emailDisplay = contact.emailDisplay || '';
+    const emailHtml = emailDisplay.includes('@')
+      ? `<a href="mailto:${escapeHtml(emailDisplay)}">${escapeHtml(emailDisplay)}</a>`
+      : escapeHtml(emailDisplay);
+
     if (els.contactPhoneVal) els.contactPhoneVal.textContent = contact.phoneDisplay || '';
-    if (els.contactEmailVal) els.contactEmailVal.textContent = contact.emailDisplay || '';
+    if (els.contactEmailVal) els.contactEmailVal.innerHTML = emailHtml;
     if (els.contactAddressVal) els.contactAddressVal.textContent = addressText || '';
     if (els.contactHoursVal) els.contactHoursVal.textContent = hoursText || '';
 
     if (els.footerPhoneVal) els.footerPhoneVal.textContent = contact.phoneDisplay || '';
-    if (els.footerEmailVal) els.footerEmailVal.textContent = contact.emailDisplay || '';
+    if (els.footerEmailVal) els.footerEmailVal.innerHTML = emailHtml;
+    if (els.footerAddressVal) els.footerAddressVal.textContent = addressText || '';
     if (els.footerHoursVal) els.footerHoursVal.textContent = hoursText || '';
 
     const waIntro = currentLang === 'ar'
