@@ -1,5 +1,5 @@
 /**
- * EduTrack Pulse - Monthly Student Academic Performance & Rewards Tracker
+ * FIKER – Learning & Technology Academy | Student Academic Performance & Rewards Tracker
  * Full client-side application logic with:
  * - Pure Light Mode Theme (Default & Permanent)
  * - Visitor View: Shows ONLY the combined test percentage (clean, non-cluttered)
@@ -251,9 +251,10 @@
   // =========================================================================
   const TRANSLATIONS = {
     en: {
-      brandPrefix: 'EduTrack',
-      brandHighlight: 'Pulse',
+      brandPrefix: 'FIKER',
+      brandHighlight: 'Our Students',
       brandSubtitle: 'Monthly Academic Performance & Rewards Hub',
+      navHomeLink: 'Home',
       academicMonth: 'Academic Month:',
       cloudDbConnecting: 'Cloud DB: Connecting...',
       cloudDbConnected: 'MongoDB Atlas Connected',
@@ -440,9 +441,10 @@
       toastAdminReqGrade: 'Admin privileges required'
     },
     ar: {
-      brandPrefix: 'إديوتراك',
-      brandHighlight: 'بلس',
-      brandSubtitle: 'محور الأداء الأكاديمي الشهري والجوائز التقديرية',
+      brandPrefix: 'فِكر',
+      brandHighlight: 'طلابنا',
+      brandSubtitle: 'مركز متابعة التقدم الأكاديمي والمكافآت الشهري',
+      navHomeLink: 'الرئيسية',
       academicMonth: 'الشهر الأكاديمي:',
       cloudDbConnecting: 'قاعدة السحابة: جارٍ الاتصال...',
       cloudDbConnected: 'متصل بـ MongoDB Atlas',
@@ -2255,7 +2257,7 @@
             </span>
           </td>
           <td>
-            <span style="font-size: 1.05rem; font-weight: 700; color: #818cf8;">
+            <span style="font-size: 1.05rem; font-weight: 700; color: #173F36;">
               ${traj.hasRecord ? `${traj.currentScore}%` : '—'}
             </span>
           </td>
@@ -2978,7 +2980,7 @@
           statsRowsHtml = `
             <div class="history-stat-row">
               <span>${t('monthlyGrade')}:</span>
-              <span class="val" style="color: #818cf8;">${rec.overallScore}%</span>
+              <span class="val" style="color: #173F36;">${rec.overallScore}%</span>
             </div>
             <div class="history-stat-row">
               <span>${t('thQuizResult')}:</span>
@@ -3355,7 +3357,7 @@
         particleCount: 120,
         spread: 80,
         origin: { y: 0.6 },
-        colors: ['#f59e0b', '#fbbf24', '#6366f1', '#10b981', '#ffffff']
+        colors: ['#B69A68', '#D4BE92', '#173F36', '#10b981', '#F3F0E6']
       });
     }
     showToast('toastCelebrating', 'success');
@@ -3368,7 +3370,7 @@
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state.students, null, 2));
     const downloadAnchor = document.createElement('a');
     downloadAnchor.setAttribute("href", dataStr);
-    downloadAnchor.setAttribute("download", `edutrack_students_${state.selectedMonth}.json`);
+    downloadAnchor.setAttribute("download", `fiker_students_${state.selectedMonth}.json`);
     document.body.appendChild(downloadAnchor);
     downloadAnchor.click();
     downloadAnchor.remove();
