@@ -82,6 +82,8 @@ body.light-theme {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -92,9 +94,18 @@ body {
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.highlights-grid > *,
+.students-grid > *,
+.legend-grid > *,
+.detail-history-grid > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 button,
@@ -115,19 +126,19 @@ textarea {
 }
 
 .orb-primary {
-  width: 450px;
-  height: 450px;
+  width: min(450px, 85vw);
+  height: min(450px, 85vw);
   background: radial-gradient(circle, #173F36 0%, transparent 70%);
   top: -100px;
-  left: 10%;
+  left: 0;
 }
 
 .orb-secondary {
-  width: 500px;
-  height: 500px;
+  width: min(500px, 90vw);
+  height: min(500px, 90vw);
   background: radial-gradient(circle, #B69A68 0%, transparent 70%);
   bottom: 5%;
-  right: -50px;
+  right: 0;
 }
 
 /* Container */
@@ -2260,7 +2271,7 @@ body.light-theme .student-remarks {
 
 .legend-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 16px;
 }
 
@@ -3620,6 +3631,28 @@ body.arabic-mode {
   direction: rtl;
   text-align: right;
   font-family: var(--font-ar);
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+[dir="rtl"] * {
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] .brand {
+  min-width: 0;
+  max-width: 100%;
+}
+
+[dir="rtl"] .brand > div {
+  min-width: 0;
+  flex: 1;
+}
+
+[dir="rtl"] .brand-title,
+[dir="rtl"] .brand-subtitle {
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 [dir="rtl"] .brand-title {
@@ -4247,6 +4280,7 @@ body.arabic-mode {
   .header-controls {
     width: 100%;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 10px;
   }
 
@@ -4271,6 +4305,26 @@ body.arabic-mode {
 @media (max-width: 640px) {
   .container {
     padding: 0 14px;
+  }
+
+  .btn,
+  .filter-pill,
+  .month-quick-btn {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .card-header-flex,
+  .header-with-badge,
+  .toolbar-right,
+  .filter-pills,
+  .month-quick-pills,
+  .gift-header-actions,
+  .legend-bottom-actions {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .main-content {
@@ -4470,7 +4524,16 @@ body.arabic-mode {
     height: 11px;
   }
 
+  .tracker-brand-logo {
+    height: 34px;
+  }
+
+  .brand-divider {
+    height: 22px;
+  }
+
   .momentum-stats-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
   }
 

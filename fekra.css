@@ -52,6 +52,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -62,6 +64,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  max-width: 100%;
 }
 
 button,
@@ -98,6 +101,21 @@ h1, h2, h3, h4 {
   line-height: 1.32;
 }
 
+[dir="rtl"] * {
+  letter-spacing: 0 !important;
+}
+
+.hero-grid > *,
+.about-editorial-split > *,
+.alternating-band > *,
+.feature-split > *,
+.seasonal-band > *,
+.registration-shell > *,
+.contact-layout > *,
+.footer-grid > * {
+  min-width: 0;
+}
+
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
 
@@ -114,15 +132,16 @@ img { max-width: 100%; display: block; }
 }
 
 .skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
+  position: fixed;
+  inset-inline-start: 16px;
+  top: -120px;
   background: var(--forest);
   color: var(--white);
   padding: 10px 16px;
   z-index: 999;
+  border-radius: 8px;
 }
-.skip-link:focus { left: 16px; top: 16px; border-radius: 8px; }
+.skip-link:focus { top: 16px; }
 
 .container {
   width: min(1220px, 100% - 44px);
@@ -745,7 +764,7 @@ section[id],
 /* ============================================================================
    SHARED SECTIONS & MASK REVEALS
    ============================================================================ */
-.section { padding: 96px 0; position: relative; }
+.section { padding: 96px 0; position: relative; overflow-x: clip; }
 .section-cream { background: var(--cream); }
 .section-surface {
   background: #F7F3E9;
@@ -1571,6 +1590,7 @@ section[id],
   background: var(--forest-deep);
   color: rgba(243, 240, 230, 0.84);
   padding: 72px 0 32px;
+  overflow-x: clip;
 }
 
 .footer-grid {
@@ -1705,6 +1725,8 @@ section[id],
   .gallery-bento {
     grid-template-columns: repeat(2, 1fr);
   }
+  .hero-floating-card { inset-inline-end: 0; }
+  .about-floating-badge { inset-inline-end: 12px; }
   .gallery-tile.wide { grid-column: span 2; }
   .testimonial-card { flex: 0 0 calc(50% - 10px); }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1715,10 +1737,22 @@ section[id],
   .section { padding: 64px 0; }
   .hero-section { padding: 112px 0 88px; }
   .header-cta, .brand-descriptor { display: none; }
+  .btn { white-space: normal; text-align: center; max-width: 100%; }
 
+  .hero-headline { word-break: break-word; }
   .hero-floating-card { position: static; margin-top: 14px; max-width: 100%; }
   .hero-composition { padding-inline-start: 0; padding-bottom: 24px; }
   .hero-overlap-photo { width: 42%; }
+  .about-floating-badge {
+    position: static;
+    margin-top: 12px;
+    align-self: flex-start;
+    max-width: 100%;
+  }
+  .collage-preview-card { max-width: calc(100% - 20px); }
+  .preview-identity { inset-inline-start: 10px; }
+  .preview-editorial { inset-inline-end: 10px; }
+  .contact-item strong { overflow-wrap: anywhere; }
 
   .hero-metrics,
   .about-statements,
@@ -1736,7 +1770,7 @@ section[id],
 
   .gallery-bento { grid-auto-rows: 220px; }
   .gallery-tile.wide, .gallery-tile.tall { grid-column: span 1; grid-row: span 1; }
-  .testimonial-card { flex: 0 0 100%; }
+  .testimonial-card { flex: 0 0 100%; min-width: 0; }
   .carousel-header { flex-direction: column; align-items: flex-start; }
   .seasonal-body, .reg-info-panel, .reg-form-panel { padding: 26px; }
   .newsletter-form { flex-direction: column; }
