@@ -1,5 +1,5 @@
 /**
- * FEKRA – Learning & Technology Academy
+ * FIKER – Learning & Technology Academy
  * Editable Content, Course Information, Placeholders & Bilingual Configuration (EN / AR)
  *
  * Replace any placeholder values (marked with [Placeholder]) with official academy details.
@@ -27,7 +27,7 @@ window.FEKRA_CONFIG = {
 
   translations: {
     en: {
-      brandName: 'FEKRA',
+      brandName: 'FIKER',
       brandDescriptor: 'LEARNING & TECHNOLOGY ACADEMY',
       tagline: 'EVERY GREAT FUTURE STARTS WITH AN IDEA.',
       langToggle: 'العربية',
@@ -46,7 +46,7 @@ window.FEKRA_CONFIG = {
       heroEyebrow: 'LEARNING & TECHNOLOGY ACADEMY',
       heroHeadline: 'Think. Learn. Create. Grow.',
       heroSupporting:
-        'Discover a world of learning opportunities. From academic excellence to creative skills and digital innovation, FEKRA helps every learner unlock their potential.',
+        'Discover a world of learning opportunities. From academic excellence to creative skills and digital innovation, FIKER helps every learner unlock their potential.',
       heroExploreBtn: 'Explore Programs',
       heroRegisterBtn: 'Register Now',
       heroTaglineLabel: 'Every great future starts with an idea.',
@@ -60,10 +60,10 @@ window.FEKRA_CONFIG = {
       heroStat3Sub: 'Bilingual Environment',
 
       // 03. About FEKRA
-      aboutEyebrow: 'ABOUT FEKRA',
+      aboutEyebrow: 'ABOUT FIKER',
       aboutTitle: 'More Than Learning. A World of Possibilities.',
       aboutLead:
-        'FEKRA is a comprehensive educational institution serving children, teenagers, university students, and adults—uniting academic tutoring, study skills, creative education, graphic design, programming, and digital technology.',
+        'FIKER is a comprehensive educational institution serving children, teenagers, university students, and adults—uniting academic tutoring, study skills, creative education, graphic design, programming, and digital technology.',
       aboutPhilosophyTitle: 'Educational Philosophy',
       aboutPhilosophyText:
         'Curiosity flourishes inside clear structure. We pair conceptual mastery with hands-on creation so every learner develops independent, resilient thinking.',
@@ -95,9 +95,9 @@ window.FEKRA_CONFIG = {
           id: 'fekra-kids',
           variant: 'kids',
           badge: 'Ages & Foundations',
-          title: 'FEKRA KIDS',
+          title: 'FIKER KIDS',
           image: 'images/fekra-kids.jpg',
-          imageAlt: 'Young learners building robotics and solving academic challenges at FEKRA Kids',
+          imageAlt: 'Young learners building robotics and solving academic challenges at FIKER Kids',
           shortDesc: 'Academic tutoring, reading, writing, mathematics, study skills, robotics, coding, and creative learning.',
           overview: 'Designed to build unshakeable school foundations while sparking early curiosity in logic, engineering, and creative problem-solving.',
           topics: [
@@ -111,9 +111,9 @@ window.FEKRA_CONFIG = {
           id: 'fekra-digital',
           variant: 'digital',
           badge: 'Technology & Systems',
-          title: 'FEKRA DIGITAL',
+          title: 'FIKER DIGITAL',
           image: 'images/fekra-tech.jpg',
-          imageAlt: 'Learners building code and robotics circuits in FEKRA Digital lab',
+          imageAlt: 'Learners building code and robotics circuits in FIKER Digital lab',
           shortDesc: 'Programming, artificial intelligence, robotics, computer skills, and digital literacy.',
           overview: 'Equips teenagers and aspiring technologists with authentic computational thinking, hardware prototyping, and smart AI literacy.',
           topics: [
@@ -127,9 +127,9 @@ window.FEKRA_CONFIG = {
           id: 'fekra-creative',
           variant: 'creative',
           badge: 'Studio & Visual Craft',
-          title: 'FEKRA CREATIVE',
+          title: 'FIKER CREATIVE',
           image: 'images/fekra-creative.jpg',
-          imageAlt: 'Graphic design studio desk with vector layouts and color palettes at FEKRA Creative',
+          imageAlt: 'Graphic design studio desk with vector layouts and color palettes at FIKER Creative',
           shortDesc: 'Graphic design, Photoshop, Illustrator, branding, and visual communication.',
           overview: 'A studio-oriented track teaching visual hierarchy, Adobe creative workflows, brand architecture, and portfolio craft.',
           topics: [
@@ -143,9 +143,9 @@ window.FEKRA_CONFIG = {
           id: 'fekra-professional',
           variant: 'professional',
           badge: 'University & Career',
-          title: 'FEKRA PROFESSIONAL',
+          title: 'FIKER PROFESSIONAL',
           image: 'images/fekra-hero.jpg',
-          imageAlt: 'University learners and mentors collaborating in FEKRA Professional track',
+          imageAlt: 'University learners and mentors collaborating in FIKER Professional track',
           shortDesc: 'University-level programming support, graphic design training, digital skills, and professional development.',
           overview: 'Targeted mentorship for university students and adult professionals seeking advanced technical depth and career-ready fluency.',
           topics: [
@@ -234,8 +234,8 @@ window.FEKRA_CONFIG = {
       ],
       summerCta: 'Register for Summer Academy',
 
-      // 09. Why FEKRA
-      whyEyebrow: 'WHY FEKRA',
+      // 09. Why FIKER
+      whyEyebrow: 'WHY FIKER',
       whyTitle: 'Learning With Purpose. Growing With Confidence.',
       whySubtitle:
         'Every detail of the academy experience is calibrated to support measurable growth and calm confidence.',
@@ -256,7 +256,7 @@ window.FEKRA_CONFIG = {
 
       // 10. Student Projects & Activities
       galleryEyebrow: 'STUDENT PROJECTS & ACTIVITIES',
-      galleryTitle: 'Inside the FEKRA Learning Experience',
+      galleryTitle: 'Inside the FIKER Learning Experience',
       gallerySubtitle:
         'A visual glimpse into hands-on workshops, creative studios, robotics labs, and collaborative learning moments.',
       galleryItems: [
@@ -306,9 +306,9 @@ window.FEKRA_CONFIG = {
 
       // 11. Testimonials (Authentic Placeholders Only)
       testimonialsEyebrow: 'COMMUNITY VOICES',
-      testimonialsTitle: 'Voices From the FEKRA Community',
+      testimonialsTitle: 'Voices From the FIKER Community',
       testimonialsSubtitle:
-        'Reflections and learning experiences shared by FEKRA students, parents, and university learners.',
+        'Reflections and learning experiences shared by FIKER students, parents, and university learners.',
       testimonials: [
         {
           quote: '[Verified Parent Feedback Placeholder — Space reserved for an authentic parent reflection on academic progress, study habits, and academy communication.]',
@@ -318,7 +318,7 @@ window.FEKRA_CONFIG = {
         {
           quote: '[Verified Student Feedback Placeholder — Space reserved for an authentic learner reflection on coding, robotics, or graphic design workshops.]',
           author: '[Student Name Placeholder]',
-          role: '[FEKRA Digital / Creative • Editable Placeholder]'
+          role: '[FIKER Digital / Creative • Editable Placeholder]'
         },
         {
           quote: '[Verified Academic Support Feedback Placeholder — Space reserved for an authentic reflection on exam preparation and personalized follow-up.]',
@@ -328,7 +328,7 @@ window.FEKRA_CONFIG = {
         {
           quote: '[Verified University / Adult Learner Placeholder — Space reserved for authentic feedback on professional training and mentorship.]',
           author: '[Learner Name Placeholder]',
-          role: '[FEKRA Professional • Editable Placeholder]'
+          role: '[FIKER Professional • Editable Placeholder]'
         }
       ],
 
@@ -357,10 +357,10 @@ window.FEKRA_CONFIG = {
       levelAdult: 'Adult / Professional Learner',
       fieldProgram: 'Selected Program *',
       optionSelectProgram: 'Choose a program',
-      progKids: 'FEKRA KIDS',
-      progDigital: 'FEKRA DIGITAL',
-      progCreative: 'FEKRA CREATIVE',
-      progProfessional: 'FEKRA PROFESSIONAL',
+      progKids: 'FIKER KIDS',
+      progDigital: 'FIKER DIGITAL',
+      progCreative: 'FIKER CREATIVE',
+      progProfessional: 'FIKER PROFESSIONAL',
       progAcademic: 'Academic Support',
       progWinter: 'Winter Academy',
       progSummer: 'Summer Academy',
@@ -384,7 +384,7 @@ window.FEKRA_CONFIG = {
 
       // 13. Contact
       contactEyebrow: 'CONTACT',
-      contactTitle: 'Visit or Connect With FEKRA',
+      contactTitle: 'Visit or Connect With FIKER',
       contactDesc:
         'Reach out to our admissions team for program guidance, level placement, or to arrange an academy visit.',
       contactPhoneLabel: 'Phone',
@@ -392,7 +392,7 @@ window.FEKRA_CONFIG = {
       contactAddressLabel: 'Location',
       contactHoursLabel: 'Opening Hours',
       contactWhatsappBtn: 'Message on WhatsApp',
-      mapPlaceholderTitle: 'FEKRA Academy Campus',
+      mapPlaceholderTitle: 'FIKER Academy Campus',
       mapPlaceholderDesc: 'Interactive campus directions will appear here once official location details are published.',
 
       // 14. Footer & Newsletter
@@ -405,20 +405,20 @@ window.FEKRA_CONFIG = {
       footerNewsletterDesc: 'Subscribe to receive seasonal program dates and workshop announcements.',
       newsletterPlaceholder: 'Enter your email address',
       newsletterBtn: 'Subscribe',
-      newsletterSuccess: 'Subscribed! Thank you for joining FEKRA updates.',
+      newsletterSuccess: 'Subscribed! Thank you for joining FIKER updates.',
       newsletterError: 'Please enter a valid email address.',
-      footerRights: 'FEKRA – Learning & Technology Academy. All rights reserved.'
+      footerRights: 'FIKER – Learning & Technology Academy. All rights reserved.'
     },
 
     ar: {
-      brandName: 'فِكرة',
+      brandName: 'فِكر',
       brandDescriptor: 'أكاديمية التعلم والتكنولوجيا',
       tagline: 'كل مستقبل عظيم يبدأ بفكرة.',
       langToggle: 'English',
 
       // 01. Header
       navHome: 'الرئيسية',
-      navAbout: 'عن فِكرة',
+      navAbout: 'عن فِكر',
       navPrograms: 'البرامج',
       navAcademic: 'الدعم الأكاديمي',
       navSeasonal: 'الأكاديمية الموسمية',
@@ -430,7 +430,7 @@ window.FEKRA_CONFIG = {
       heroEyebrow: 'أكاديمية التعلم والتكنولوجيا',
       heroHeadline: 'فكّر. تعلّم. أبدع. انمُ.',
       heroSupporting:
-        'اكتشف عالماً من فرص التعلم المتكاملة. من التميز الأكاديمي إلى المهارات الإبداعية والابتكار الرقمي، تساعد فِكرة كل متعلم على إطلاق إمكاناته.',
+        'اكتشف عالماً من فرص التعلم المتكاملة. من التميز الأكاديمي إلى المهارات الإبداعية والابتكار الرقمي، تساعد فِكر كل متعلم على إطلاق إمكاناته.',
       heroExploreBtn: 'استكشف البرامج',
       heroRegisterBtn: 'سجّل الآن',
       heroTaglineLabel: 'كل مستقبل عظيم يبدأ بفكرة.',
@@ -444,10 +444,10 @@ window.FEKRA_CONFIG = {
       heroStat3Sub: 'بيئة تعليمية ثنائية اللغة',
 
       // 03. About FEKRA
-      aboutEyebrow: 'عن أكاديمية فِكرة',
+      aboutEyebrow: 'عن أكاديمية فِكر',
       aboutTitle: 'أكثر من مجرد تعلم. عالم من الإمكانات.',
       aboutLead:
-        'فِكرة مؤسسة تعليمية شاملة تخدم الأطفال واليافعين وطلاب الجامعات والبالغين، وتجمع بين التقوية الأكاديمية ومهارات الدراسة والتعليم الإبداعي والتصميم الجرافيكي والبرمجة والتكنولوجيا الرقمية.',
+        'فِكر مؤسسة تعليمية شاملة تخدم الأطفال واليافعين وطلاب الجامعات والبالغين، وتجمع بين التقوية الأكاديمية ومهارات الدراسة والتعليم الإبداعي والتصميم الجرافيكي والبرمجة والتكنولوجيا الرقمية.',
       aboutPhilosophyTitle: 'الفلسفة التعليمية',
       aboutPhilosophyText:
         'يزدهر الفضول حين يلتقي بالمنهجية الواضحة. نربط الفهم العميق بالتطبيق العملي لبناء تفكير مستقل وواثق.',
@@ -479,9 +479,9 @@ window.FEKRA_CONFIG = {
           id: 'fekra-kids',
           variant: 'kids',
           badge: 'التأسيس والأعمار المبكرة',
-          title: 'FEKRA KIDS',
+          title: 'FIKER KIDS',
           image: 'images/fekra-kids.jpg',
-          imageAlt: 'أطفال يتعلمون الروبوتات والمهارات الأساسية في برنامج FEKRA Kids',
+          imageAlt: 'أطفال يتعلمون الروبوتات والمهارات الأساسية في برنامج FIKER Kids',
           shortDesc: 'دروس تقوية، قراءة وكتابة، رياضيات، مهارات دراسة، روبوتات، برمجة، وتعلم إبداعي.',
           overview: 'مصمم لبناء أساس دراسي متين بالتوازي مع تنمية الشغف بالمنطق والروبوتات والتفكير الإبداعي المبكر.',
           topics: [
@@ -495,9 +495,9 @@ window.FEKRA_CONFIG = {
           id: 'fekra-digital',
           variant: 'digital',
           badge: 'التكنولوجيا والأنظمة',
-          title: 'FEKRA DIGITAL',
+          title: 'FIKER DIGITAL',
           image: 'images/fekra-tech.jpg',
-          imageAlt: 'متعلمون يعملون على البرمجة ودوائر الروبوتات في مختبر FEKRA Digital',
+          imageAlt: 'متعلمون يعملون على البرمجة ودوائر الروبوتات في مختبر FIKER Digital',
           shortDesc: 'البرمجة، الذكاء الاصطناعي، الروبوتات، مهارات الحاسوب، والثقافة الرقمية.',
           overview: 'يؤهل اليافعين والمهتمين بالتقنية ببناء تفكير برمجي حقيقي وتطبيقات الروبوتات والوعي بالذكاء الاصطناعي.',
           topics: [
@@ -511,9 +511,9 @@ window.FEKRA_CONFIG = {
           id: 'fekra-creative',
           variant: 'creative',
           badge: 'الاستوديو والفن البصري',
-          title: 'FEKRA CREATIVE',
+          title: 'FIKER CREATIVE',
           image: 'images/fekra-creative.jpg',
-          imageAlt: 'استوديو التصميم الجرافيكي والهوية البصرية في FEKRA Creative',
+          imageAlt: 'استوديو التصميم الجرافيكي والهوية البصرية في FIKER Creative',
           shortDesc: 'التصميم الجرافيكي، Photoshop، Illustrator، العلامات التجارية، والتواصل البصري.',
           overview: 'مسار عملي بأسلوب استوديو لتعلم التكوين البصري وأدوات التصميم الاحترافية وبناء الهويات البصرية.',
           topics: [
@@ -527,9 +527,9 @@ window.FEKRA_CONFIG = {
           id: 'fekra-professional',
           variant: 'professional',
           badge: 'الجامعات والمسار المهني',
-          title: 'FEKRA PROFESSIONAL',
+          title: 'FIKER PROFESSIONAL',
           image: 'images/fekra-hero.jpg',
-          imageAlt: 'طلاب جامعات ومدربون يتعاونون في مسار FEKRA Professional',
+          imageAlt: 'طلاب جامعات ومدربون يتعاونون في مسار FIKER Professional',
           shortDesc: 'دعم البرمجة الجامعية، تدريب التصميم الجرافيكي، المهارات الرقمية، والتطوير المهني.',
           overview: 'إرشاد متخصص لطلاب الجامعات والمهنيين الساعين إلى عمق تقني وإبداعي يواكب سوق العمل.',
           topics: [
@@ -561,7 +561,7 @@ window.FEKRA_CONFIG = {
       techEyebrow: 'التكنولوجيا والابتكار',
       techTitle: 'افهم التكنولوجيا. اصنع المستقبل.',
       techDesc:
-        'في مختبرات فِكرة التقنية ينتقل المتعلم من مجرد استخدام التكنولوجيا إلى ابتكار البرمجيات والروبوتات والأنظمة الذكية.',
+        'في مختبرات فِكر التقنية ينتقل المتعلم من مجرد استخدام التكنولوجيا إلى ابتكار البرمجيات والروبوتات والأنظمة الذكية.',
       techItems: [
         { id: 'coding', tag: 'التأسيس', title: 'البرمجة (Coding)', desc: 'التفكير الخوارزمي وبناء المنطق البرمجي وتفكيك المشكلات بأسلوب عملي.' },
         { id: 'scratch', tag: 'المنطق التفاعلي', title: 'Scratch', desc: 'برمجة مرئية تفاعلية للناشئة لبناء القصص والألعاب والمحاكاة.' },
@@ -619,10 +619,10 @@ window.FEKRA_CONFIG = {
       summerCta: 'سجّل في الأكاديمية الصيفية',
 
       // 09. Why FEKRA
-      whyEyebrow: 'لماذا فِكرة؟',
+      whyEyebrow: 'لماذا فِكر؟',
       whyTitle: 'تعلم هادف. ونمو بثقة.',
       whySubtitle:
-        'صُممت كل تفاصيل التجربة في فِكرة لدعم التقدم الملموس وبناء ثقة المتعلم.',
+        'صُممت كل تفاصيل التجربة في فِكر لدعم التقدم الملموس وبناء ثقة المتعلم.',
       whyItems: [
         { num: '01', title: 'مجموعات تعليمية صغيرة', desc: 'أعداد مدروسة تمنح كل متعلم اهتماماً فردياً ومشاركة فعالة.' },
         { num: '02', title: 'تعليم عملي تطبيقي', desc: 'تتحول المفاهيم إلى مهارات راسخة عبر المختبرات والمشاريع.' },
@@ -640,7 +640,7 @@ window.FEKRA_CONFIG = {
 
       // 10. Student Projects & Activities
       galleryEyebrow: 'مشاريع الطلاب والأنشطة',
-      galleryTitle: 'داخل تجربة التعلم في فِكرة',
+      galleryTitle: 'داخل تجربة التعلم في فِكر',
       gallerySubtitle:
         'لمحات بصرية من الورش العملية واستوديوهات التصميم ومختبرات الروبوتات والتعلم التعاوني.',
       galleryItems: [
@@ -689,10 +689,10 @@ window.FEKRA_CONFIG = {
       ],
 
       // 11. Testimonials (Authentic Placeholders Only)
-      testimonialsEyebrow: 'آراء مجتمع فِكرة',
+      testimonialsEyebrow: 'آراء مجتمع فِكر',
       testimonialsTitle: 'آراء الطلبة وأولياء الأمور',
       testimonialsSubtitle:
-        'انطباعات وتجارب تعليمية يشاركها طلبة فِكرة وأولياء الأمور.',
+        'انطباعات وتجارب تعليمية يشاركها طلبة فِكر وأولياء الأمور.',
       testimonials: [
         {
           quote: '[نموذج رأي ولي أمر موثق – مساحة مخصصة لإضافة تقييم حقيقي حول التقدم الأكاديمي ومهارات الدراسة والتواصل.]',
@@ -702,7 +702,7 @@ window.FEKRA_CONFIG = {
         {
           quote: '[نموذج رأي طالب موثق – مساحة مخصصة لإضافة انطباع حقيقي حول دروس البرمجة أو الروبوتات أو التصميم.]',
           author: '[اسم الطالب – قابل للتعديل]',
-          role: '[مشارك في فِكرة • حقل قابل للتعديل]'
+          role: '[مشارك في فِكر • حقل قابل للتعديل]'
         },
         {
           quote: '[نموذج رأي الدعم الأكاديمي – مساحة مخصصة لإضافة رأي حقيقي حول الاستعداد للاختبارات والمتابعة الفردية.]',
@@ -712,7 +712,7 @@ window.FEKRA_CONFIG = {
         {
           quote: '[نموذج رأي متدرب جامعي / مهني – مساحة مخصصة لإضافة تقييم حقيقي حول التدريب والتطوير المهني.]',
           author: '[اسم المتدرب – قابل للتعديل]',
-          role: '[FEKRA Professional • حقل قابل للتعديل]'
+          role: '[FIKER Professional • حقل قابل للتعديل]'
         }
       ],
 
@@ -741,10 +741,10 @@ window.FEKRA_CONFIG = {
       levelAdult: 'متعلم بالغ / مهني',
       fieldProgram: 'البرنامج المطلوب *',
       optionSelectProgram: 'اختر البرنامج',
-      progKids: 'FEKRA KIDS',
-      progDigital: 'FEKRA DIGITAL',
-      progCreative: 'FEKRA CREATIVE',
-      progProfessional: 'FEKRA PROFESSIONAL',
+      progKids: 'FIKER KIDS',
+      progDigital: 'FIKER DIGITAL',
+      progCreative: 'FIKER CREATIVE',
+      progProfessional: 'FIKER PROFESSIONAL',
       progAcademic: 'الدعم الأكاديمي',
       progWinter: 'الأكاديمية الشتوية',
       progSummer: 'الأكاديمية الصيفية',
@@ -762,13 +762,13 @@ window.FEKRA_CONFIG = {
       submitRegBtn: 'إرسال طلب التسجيل',
       regSuccessTitle: 'تم استلام طلب التسجيل بنجاح',
       regSuccessDesc:
-        'شكراً لتواصلك مع أكاديمية فِكرة! تم تسجيل طلبك، وسيتواصل معك فريقنا لتأكيد التفاصيل والمواعيد.',
+        'شكراً لتواصلك مع أكاديمية فِكر! تم تسجيل طلبك، وسيتواصل معك فريقنا لتأكيد التفاصيل والمواعيد.',
       regResetBtn: 'إرسال طلب آخر',
       regWhatsappBtn: 'إرسال ملخص الطلب عبر واتساب',
 
       // 13. Contact
       contactEyebrow: 'تواصل معنا',
-      contactTitle: 'زُر أكاديمية فِكرة أو تواصل معنا',
+      contactTitle: 'زُر أكاديمية فِكر أو تواصل معنا',
       contactDesc:
         'تواصل مع فريق القبول للاستفسار عن البرامج أو تحديد المستوى أو تنسيق زيارة للأكاديمية.',
       contactPhoneLabel: 'الهاتف',
@@ -776,7 +776,7 @@ window.FEKRA_CONFIG = {
       contactAddressLabel: 'الموقع',
       contactHoursLabel: 'ساعات العمل',
       contactWhatsappBtn: 'تواصل عبر واتساب',
-      mapPlaceholderTitle: 'موقع أكاديمية فِكرة',
+      mapPlaceholderTitle: 'موقع أكاديمية فِكر',
       mapPlaceholderDesc: 'ستتوفر خريطة الموقع التفاعلية هنا عند نشر تفاصيل العنوان الرسمي.',
 
       // 14. Footer & Newsletter
@@ -789,9 +789,9 @@ window.FEKRA_CONFIG = {
       footerNewsletterDesc: 'اشترك لتصلك مواعيد البرامج الموسمية وورش العمل القادمة.',
       newsletterPlaceholder: 'أدخل بريدك الإلكتروني',
       newsletterBtn: 'اشتراك',
-      newsletterSuccess: 'تم الاشتراك بنجاح! شكراً لاهتمامك بأخبار فِكرة.',
+      newsletterSuccess: 'تم الاشتراك بنجاح! شكراً لاهتمامك بأخبار فِكر.',
       newsletterError: 'يرجى إدخال بريد إلكتروني صحيح.',
-      footerRights: 'أكاديمية فِكرة للتعلم والتكنولوجيا. جميع الحقوق محفوظة.'
+      footerRights: 'أكاديمية فِكر للتعلم والتكنولوجيا. جميع الحقوق محفوظة.'
     }
   }
 };

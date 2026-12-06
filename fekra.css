@@ -235,13 +235,38 @@ img { max-width: 100%; display: block; }
   flex-shrink: 0;
 }
 
-.brand-mark svg {
-  width: 40px;
-  height: 40px;
-  display: block;
-  transition: transform 0.4s var(--ease-editorial);
+.brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  border-radius: 10px;
+  padding: 5px 10px;
+  border: 1px solid rgba(182, 154, 104, 0.3);
+  box-shadow: 0 4px 14px rgba(15, 43, 36, 0.16);
+  transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s ease;
 }
-.brand-lockup:hover .brand-mark svg { transform: rotate(-4deg) scale(1.04); }
+
+.brand-logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.brand-lockup:hover .brand-logo-wrap {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(15, 43, 36, 0.22);
+}
+
+.site-footer .brand-logo-wrap {
+  padding: 7px 12px;
+  border-radius: 12px;
+}
+
+.site-footer .brand-logo-img {
+  height: 44px;
+}
 
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-title-row { display: inline-flex; align-items: baseline; gap: 8px; }

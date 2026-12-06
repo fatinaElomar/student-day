@@ -264,8 +264,8 @@
     if (els.footerHoursVal) els.footerHoursVal.textContent = hoursText || '';
 
     const waIntro = currentLang === 'ar'
-      ? 'مرحباً أكاديمية فِكرة، أود الاستفسار عن البرامج والتسجيل.'
-      : 'Hello FEKRA Academy, I would like to inquire about programs and registration.';
+      ? 'مرحباً أكاديمية فِكر، أود الاستفسار عن البرامج والتسجيل.'
+      : 'Hello FIKER Academy, I would like to inquire about programs and registration.';
     const waUrl = buildWhatsAppUrl(waIntro);
 
     [els.contactWhatsappBtn, els.regDirectWhatsapp].forEach(btn => {
@@ -284,7 +284,7 @@
     });
 
     if (els.mapPanel && contact.mapEmbedUrl && contact.mapEmbedUrl.trim()) {
-      els.mapPanel.innerHTML = `<iframe src="${escapeHtml(contact.mapEmbedUrl.trim())}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="FEKRA Academy Map"></iframe>`;
+      els.mapPanel.innerHTML = `<iframe src="${escapeHtml(contact.mapEmbedUrl.trim())}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="FIKER Academy Map"></iframe>`;
     }
   }
 
@@ -486,8 +486,8 @@
 
     if (els.regWhatsappLink) {
       const summaryMsg = isAr
-        ? `طلب تسجيل جديد في أكاديمية فِكرة:\nالاسم: ${payload.studentName}\nالعمر: ${payload.age}\nالمرحلة: ${payload.educationLevel}\nالبرنامج: ${payload.program}\nالجدول: ${payload.preferredSchedule}`
-        : `New FEKRA Academy Registration:\nStudent: ${payload.studentName}\nAge: ${payload.age}\nLevel: ${payload.educationLevel}\nProgram: ${payload.program}\nSchedule: ${payload.preferredSchedule}`;
+        ? `طلب تسجيل جديد في أكاديمية فِكر:\nالاسم: ${payload.studentName}\nالعمر: ${payload.age}\nالمرحلة: ${payload.educationLevel}\nالبرنامج: ${payload.program}\nالجدول: ${payload.preferredSchedule}`
+        : `New FIKER Academy Registration:\nStudent: ${payload.studentName}\nAge: ${payload.age}\nLevel: ${payload.educationLevel}\nProgram: ${payload.program}\nSchedule: ${payload.preferredSchedule}`;
       const waHref = buildWhatsAppUrl(summaryMsg);
       els.regWhatsappLink.href = waHref;
       els.regWhatsappLink.style.display = waHref === '#contact' ? 'none' : 'inline-flex';
