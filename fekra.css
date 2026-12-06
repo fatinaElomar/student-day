@@ -239,16 +239,23 @@ img { max-width: 100%; display: block; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--white);
+  background: var(--cream);
   border-radius: 10px;
   padding: 5px 10px;
-  border: 1px solid rgba(182, 154, 104, 0.3);
+  border: 1px solid rgba(182, 154, 104, 0.32);
   box-shadow: 0 4px 14px rgba(15, 43, 36, 0.16);
-  transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s ease;
+  transition: transform 0.35s var(--ease-editorial), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease, padding 0.3s ease;
+}
+
+.site-header.is-scrolled .brand-logo-wrap {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 2px 0;
 }
 
 .brand-logo-img {
-  height: 36px;
+  height: 38px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -256,16 +263,16 @@ img { max-width: 100%; display: block; }
 
 .brand-lockup:hover .brand-logo-wrap {
   transform: translateY(-1px) scale(1.02);
-  box-shadow: 0 8px 20px rgba(15, 43, 36, 0.22);
 }
 
 .site-footer .brand-logo-wrap {
-  padding: 7px 12px;
+  background: var(--cream);
+  padding: 8px 14px;
   border-radius: 12px;
 }
 
 .site-footer .brand-logo-img {
-  height: 44px;
+  height: 46px;
 }
 
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
