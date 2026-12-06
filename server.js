@@ -37,6 +37,24 @@ const studentSchema = new mongoose.Schema(
 
 const Student = mongoose.model('Student', studentSchema);
 
+// FEKRA Academy Registration Schema & Model
+const registrationSchema = new mongoose.Schema(
+  {
+    id: { type: String, required: true, unique: true },
+    studentName: { type: String, required: true },
+    age: { type: Number, required: true },
+    educationLevel: { type: String, required: true },
+    program: { type: String, required: true },
+    parentContact: { type: String, default: '' },
+    preferredSchedule: { type: String, required: true },
+    notes: { type: String, default: '' },
+    lang: { type: String, default: 'en' }
+  },
+  { timestamps: true }
+);
+
+const Registration = mongoose.model('Registration', registrationSchema);
+
 // Known legacy demo/fake student identifiers
 const FAKE_DEMO_IDS = ['stu_1', 'stu_2', 'stu_3', 'stu_4', 'stu_5', 'stu_6'];
 const FAKE_DEMO_NAMES = [
@@ -254,7 +272,55 @@ app.post('/api/students/reset', async (req, res) => {
   }
 });
 
-// Fallback route to serve index.html for any standard request
+// 8. FEKRA Academy Program Registration Endpoint
+app.post('/api/registrations', async (req, res) => {
+  try {
+    const {
+      studentName,
+      age,
+      educationLevel,
+      program,
+      parentContact,
+      preferredSchedule,
+      notes,
+      lang
+    } = req.body || {};
+
+    if (!studentName || !age || !educationLevel || !program || !preferredSchedule) {
+      return res.status(400).json({ success: false, error: 'Missing required registration fields.' });
+    }
+
+    const regPayload = {
+      id: `reg_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+      studentName: String(studentName).trim(),
+      age: Number(age),
+      educationLevel: String(educationLevel).trim(),
+      program: String(program).trim(),
+      parentContact: parentContact ? String(parentContact).trim() : '',
+      preferredSchedule: String(preferredSchedule).trim(),
+      notes: notes ? String(notes).trim() : '',
+      lang: lang === 'ar' ? 'ar' : 'en'
+    };
+
+    if (mongoose.connection.readyState === 1) {
+      const saved = await Registration.create(regPayload);
+      return res.status(201).json({ success: true, data: saved });
+    }
+
+    // Graceful offline acknowledgment so frontend local fallback can confirm cleanly
+    return res.status(201).json({ success: true, data: regPayload, offlineFallback: true });
+  } catch (err) {
+    console.error('Error saving registration:', err.message);
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// Student Tracker Dashboard route
+app.get('/tracker', (req, res) => {
+  res.sendFile(path.join(__dirname, 'tracker.html'));
+});
+
+// Fallback route to serve index.html (FEKRA Academy) for root request
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
