@@ -598,7 +598,7 @@
             <!-- Auto-calculated from quiz/test scores — not editable -->
             <div id="overall-score-display" class="auto-calc-display">
               <span id="overall-score-value">—</span>
-              <span class="auto-calc-badge">⚡ Auto-calculated</span>
+              <span class="auto-calc-badge"><svg class="svg-icon xs" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span data-i18n="autoCalcBadge">Auto-calculated</span></span>
             </div>
             <!-- Hidden input carries the value for form submission -->
             <input type="hidden" id="overall-grade-input" value="0">
@@ -723,14 +723,14 @@
             <label class="behavior-type-option">
               <input type="radio" name="behaviorActionType" value="freeze" checked>
               <span class="behavior-type-card is-freeze">
-                <strong data-i18n="actionFreezeTitle">❄️ Freeze Point (Paused)</strong>
+                <strong class="behavior-card-title"><svg class="svg-icon xs" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20m-4.93-7.07L12 10 6.93 4.93m10.14 14.14L12 14l-5.07 5.07M4.93 17.07 10 12 4.93 6.93m14.14 10.14L14 12l5.07-5.07"/></svg> <span data-i18n="actionFreezeTitle">Freeze Point (Paused)</span></strong>
                 <small data-i18n="actionFreezeDesc">Point stays visible in trail as paused; doesn't count until unfrozen.</small>
               </span>
             </label>
             <label class="behavior-type-option">
               <input type="radio" name="behaviorActionType" value="cancel">
               <span class="behavior-type-card is-cancel">
-                <strong data-i18n="actionCancelTitle">🚫 Cancel Point Permanently</strong>
+                <strong class="behavior-card-title"><svg class="svg-icon xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg> <span data-i18n="actionCancelTitle">Cancel Point Permanently</span></strong>
                 <small data-i18n="actionCancelDesc">Removes 1 earned point permanently due to behavior.</small>
               </span>
             </label>

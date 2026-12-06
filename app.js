@@ -186,7 +186,9 @@
     grade: '<svg class="svg-icon xs" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>',
     edit: '<svg class="svg-icon xs" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>',
     trash: '<svg class="svg-icon xs" viewBox="0 0 24 24"><path d="M3 6h18m-2 0v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6m3 0V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>',
-    snowflake: '<svg class="svg-icon xs" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20m-4.93-7.07L12 10 6.93 4.93m10.14 14.14L12 14l-5.07 5.07M4.93 17.07 10 12 4.93 6.93m14.14 10.14L14 12l5.07-5.07"/></svg>'
+    snowflake: '<svg class="svg-icon xs" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20m-4.93-7.07L12 10 6.93 4.93m10.14 14.14L12 14l-5.07 5.07M4.93 17.07 10 12 4.93 6.93m14.14 10.14L14 12l5.07-5.07"/></svg>',
+    bolt: '<svg class="svg-icon xs" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    ban: '<svg class="svg-icon xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>'
   };
 
   const MONTH_NAMES_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -335,7 +337,7 @@
       percentageLabel: 'Percentage',
       effortLabel: 'Effort: ',
       pendingEvaluation: 'Pending evaluation',
-      adminOnly: '🔒 Admin Only',
+      adminOnly: 'Admin Only',
       notGraded: 'Not Graded',
       topStudentRibbon: 'Top Student',
       giftQualified: 'Will Get Gift!',
@@ -388,6 +390,7 @@
       qualifiedGiftMsg: 'Will Get Gift! (10+ Quizzes & Avg ≥70%)',
       notQualifiedGiftMsg: '{n}/10 Quizzes • Avg {avg}%',
       overallGradeLabel: 'Overall Monthly Score (0 - 100) *',
+      autoCalcBadge: 'Auto-calculated',
       useQuizPctBtn: 'Use Quiz %',
       remarksLabel: 'Monthly Feedback / Remarks',
       remarksPlaceholder: 'e.g. Outstanding analytical thinking this month!',
@@ -417,9 +420,9 @@
       manageBehaviorBtn: 'Behavior / Freeze Point',
       behaviorModalTitle: 'Behavior & Point Control',
       behaviorActionTypeLabel: 'Action Type *',
-      actionFreezeTitle: '❄️ Freeze Point (Paused)',
+      actionFreezeTitle: 'Freeze Point (Paused)',
       actionFreezeDesc: 'Point stays visible in trail as paused; does not count until unfrozen.',
-      actionCancelTitle: '🚫 Cancel Point Permanently',
+      actionCancelTitle: 'Cancel Point Permanently',
       actionCancelDesc: 'Removes 1 earned point permanently due to behavior.',
       behaviorReasonLabel: 'Reason (shown on hover & click) *',
       behaviorReasonPlaceholder: 'e.g. Classroom disruption / misbehavior',
@@ -523,7 +526,7 @@
       percentageLabel: 'النسبة المئوية',
       effortLabel: 'المواظبة: ',
       pendingEvaluation: 'في انتظار التقييم',
-      adminOnly: '🔒 للمسؤول فقط',
+      adminOnly: 'للمسؤول فقط',
       notGraded: 'لم يُرصد بعد',
       topStudentRibbon: 'طالب الشهر',
       giftQualified: 'سيحصل على جائزة!',
@@ -576,6 +579,7 @@
       qualifiedGiftMsg: 'سيحصل على جائزة! (أتم 10 مسابقات ومعدله ≥70%)',
       notQualifiedGiftMsg: '{n}/10 مسابقات • المعدل {avg}%',
       overallGradeLabel: 'الدرجة الشهرية العامة (0 - 100) *',
+      autoCalcBadge: 'محسوبة تلقائياً',
       useQuizPctBtn: 'استخدام نسبة الاختبار',
       remarksLabel: 'ملاحظات وتوجيهات الشهر',
       remarksPlaceholder: 'مثال: أداء متميز وتفكير تحليلي متقدم هذا الشهر!',
@@ -607,9 +611,9 @@
       manageBehaviorBtn: 'إدارة السلوك / تجميد نقطة',
       behaviorModalTitle: 'إدارة السلوك والنقاط',
       behaviorActionTypeLabel: 'نوع الإجراء *',
-      actionFreezeTitle: '❄️ تجميد نقطة (موقفة)',
+      actionFreezeTitle: 'تجميد نقطة (موقفة)',
       actionFreezeDesc: 'تبقى النقطة ظاهرة في المسار كموقفة ولا تُحتسب حتى يتم فك التجميد.',
-      actionCancelTitle: '🚫 إلغاء نقطة نهائياً',
+      actionCancelTitle: 'إلغاء نقطة نهائياً',
       actionCancelDesc: 'حذف نقطة مكتسبة نهائياً بسبب السلوك أو المشاغبة.',
       behaviorReasonLabel: 'السبب (يظهر عند التمرير والضغط) *',
       behaviorReasonPlaceholder: 'مثال: مشاغبة في الحصة أو مخالفة السلوك',
@@ -1483,17 +1487,17 @@
     if (quest.points === 0) {
       if (quest.frozenCount > 0) {
         return isAr
-          ? `❄️ لدى الطالب ${quest.frozenCount} نقطة موقفة — اضغط عليها لمعرفة السبب`
-          : `❄️ ${quest.frozenCount} paused point(s) — click dot to view reason`;
+          ? `لدى الطالب ${quest.frozenCount} نقطة موقفة — اضغط عليها لمعرفة السبب`
+          : `${quest.frozenCount} paused point(s) — click dot to view reason`;
       }
       if (quest.cancelledPoints > 0 || quest.behaviorCancelledCount > 0) {
         return isAr
-          ? `⚠️ أُلغيت النقطة السابقة (علامة <50% أو سلوك) — حقق ≥70% لإضافة نقطة جديدة!`
-          : `⚠️ Previous point was cancelled (<50% score or behavior) — get ≥70% to replace it!`;
+          ? `أُلغيت النقطة السابقة (علامة <50% أو سلوك) — حقق ≥70% لإضافة نقطة جديدة`
+          : `Previous point was cancelled (<50% score or behavior) — get ≥70% to replace it`;
       }
       return isAr
-        ? '🎮 يتطلب علامة جيدة واحدة (≥70%) على الأقل للظهور'
-        : '🎮 Needs at least 1 good quiz (≥70%) to qualify';
+        ? 'يتطلب علامة جيدة واحدة (≥70%) على الأقل للظهور'
+        : 'Needs at least 1 good quiz (≥70%) to qualify';
     }
     const notes = [];
     if (quest.cancelledPoints > 0) {
@@ -1512,22 +1516,22 @@
 
     if (quest.hasGift) {
       return isAr
-        ? `🎉 مبروك! وصل إلى ${quest.points}/10 بمعدل ${quest.combinedAvg}% — سيحصل على الجائزة!${extraNote}`
-        : `🎉 ${quest.points}/10 points at ${quest.combinedAvg}% avg — Will Get Gift!${extraNote}`;
+        ? `وصل إلى ${quest.points}/10 بمعدل ${quest.combinedAvg}% — سيحصل على الجائزة${extraNote}`
+        : `${quest.points}/10 points at ${quest.combinedAvg}% avg — Will Get Gift${extraNote}`;
     }
     if (quest.hasCompleted10 && !quest.avgMet) {
       return isAr
-        ? `🎯 أتم 10/10! متبقي +${quest.avgRemaining}% ليصل المعدل إلى 70%${extraNote}`
-        : `🎯 10/10 points! Needs +${quest.avgRemaining}% avg to reach 70%${extraNote}`;
+        ? `أتم 10/10! متبقي +${quest.avgRemaining}% ليصل المعدل إلى 70%${extraNote}`
+        : `10/10 points — needs +${quest.avgRemaining}% avg to reach 70%${extraNote}`;
     }
     if (quest.avgMet) {
       return isAr
-        ? `🔥 المعدل ${quest.combinedAvg}% — متبقي ${quest.quizzesRemaining} نقطة ليصل إلى 10!${extraNote}`
-        : `🔥 Avg ${quest.combinedAvg}% ✅ — ${quest.quizzesRemaining} more point(s) to reach 10!${extraNote}`;
+        ? `المعدل ${quest.combinedAvg}% — متبقي ${quest.quizzesRemaining} نقطة ليصل إلى 10${extraNote}`
+        : `Avg ${quest.combinedAvg}% — ${quest.quizzesRemaining} more point(s) to reach 10${extraNote}`;
     }
     return isAr
-      ? `⚡ متبقي ${quest.quizzesRemaining} نقطة • متبقي +${quest.avgRemaining}% ليصل إلى 70%${extraNote}`
-      : `⚡ ${quest.quizzesRemaining} left • needs +${quest.avgRemaining}% to reach 70%${extraNote}`;
+      ? `متبقي ${quest.quizzesRemaining} نقطة • متبقي +${quest.avgRemaining}% ليصل إلى 70%${extraNote}`
+      : `${quest.quizzesRemaining} left • needs +${quest.avgRemaining}% to reach 70%${extraNote}`;
   }
 
   function renderQuestStepsHtml(quest, studentId = '') {
@@ -1549,8 +1553,8 @@
         const meta = pt.subject || getQuizSubjectMeta(pt.title);
         const reasonSafe = escapeHtml(pt.freezeReason || (isAr ? 'تجميد سلوكي' : 'Behavior pause'));
         const dotTitle = isAr
-          ? `❄️ نقطة موقفة (${escapeHtml(pt.title)} • ${pt.pct}%) — السبب: ${reasonSafe} (اضغط للتفاصيل)`
-          : `❄️ Paused Point (${escapeHtml(pt.title)} • ${pt.pct}%) — Reason: ${reasonSafe} (Click for details)`;
+          ? `نقطة موقفة (${escapeHtml(pt.title)} • ${pt.pct}%) — السبب: ${reasonSafe} (اضغط للتفاصيل)`
+          : `Paused Point (${escapeHtml(pt.title)} • ${pt.pct}%) — Reason: ${reasonSafe} (Click for details)`;
         stepsHtml += `
           <div class="quest-step-dot frozen subject-${meta.key}"
                data-student-id="${escapeHtml(studentId)}"
@@ -1598,10 +1602,10 @@
       for (let m = 1; m <= MINI_QUIZZES_PER_POINT; m++) {
         pips += `<span class="mini-pip ${m <= quest.miniBufferCount ? 'filled' : ''}"></span>`;
       }
-      statusChips.push(`<span class="quest-status-chip is-mini" title="${isAr ? `كل ${MINI_QUIZZES_PER_POINT} اختبارات صغيرة (<10) = نقطة واحدة` : `Every ${MINI_QUIZZES_PER_POINT} mini-quizzes (<10) = 1 point`}">⚡ ${quest.miniBufferCount}/${MINI_QUIZZES_PER_POINT} ${isAr ? 'صغار' : 'mini'} <span class="mini-pips-wrap">${pips}</span></span>`);
+      statusChips.push(`<span class="quest-status-chip is-mini" title="${isAr ? `كل ${MINI_QUIZZES_PER_POINT} اختبارات صغيرة (<10) = نقطة واحدة` : `Every ${MINI_QUIZZES_PER_POINT} mini-quizzes (<10) = 1 point`}">${AppIcons.bolt} ${quest.miniBufferCount}/${MINI_QUIZZES_PER_POINT} ${isAr ? 'صغار' : 'mini'} <span class="mini-pips-wrap">${pips}</span></span>`);
     }
     if (quest.behaviorCancelledCount > 0) {
-      statusChips.push(`<span class="quest-status-chip is-cancelled">🚫 ${quest.behaviorCancelledCount} ${isAr ? 'ملغاة سلوكياً' : 'behavior cancelled'}</span>`);
+      statusChips.push(`<span class="quest-status-chip is-cancelled">${AppIcons.ban} ${quest.behaviorCancelledCount} ${isAr ? 'ملغاة سلوكياً' : 'behavior cancelled'}</span>`);
     }
     const chipsHtml = statusChips.length > 0 ? `<div class="quest-status-chips">${statusChips.join('')}</div>` : '';
 
@@ -1860,7 +1864,7 @@
 
         let tierText = '';
         if (quest.hasGift) {
-          tierText = isAr ? '🎁 سيحصل على جائزة!' : '🎁 Will Get Gift!';
+          tierText = isAr ? `${AppIcons.gift} سيحصل على جائزة!` : `${AppIcons.gift} Will Get Gift!`;
         }
 
         return `
@@ -2115,7 +2119,7 @@
             <div class="metric-col single-metric">
               <span class="metric-label">${t('percentageLabel')}</span>
               <span class="metric-val score-primary" style="font-size: 1.35rem;">${traj.hasRecord ? `${traj.quizPercent}%` : '—'}</span>
-              <span class="metric-sub">${traj.hasRecord ? (traj.qualifiesForGift ? t('giftQualified') : `${quest.stepProgress}/${GIFT_REQUIRED_QUIZZES} ⭐`) : t('pendingEvaluation')}</span>
+              <span class="metric-sub">${traj.hasRecord ? (traj.qualifiesForGift ? t('giftQualified') : `${quest.stepProgress}/${GIFT_REQUIRED_QUIZZES} ${AppIcons.star}`) : t('pendingEvaluation')}</span>
             </div>
           </div>
         `;
@@ -2133,10 +2137,10 @@
 
       const cardExtras = [];
       if (quest.frozenCount > 0) {
-        cardExtras.push(state.lang === 'ar' ? `❄️ ${quest.frozenCount} موقفة` : `❄️ ${quest.frozenCount} paused`);
+        cardExtras.push(state.lang === 'ar' ? `${AppIcons.snowflake} ${quest.frozenCount} موقفة` : `${AppIcons.snowflake} ${quest.frozenCount} paused`);
       }
       if (quest.miniBufferCount > 0) {
-        cardExtras.push(state.lang === 'ar' ? `⚡ ${quest.miniBufferCount}/${MINI_QUIZZES_PER_POINT} صغار` : `⚡ ${quest.miniBufferCount}/${MINI_QUIZZES_PER_POINT} mini`);
+        cardExtras.push(state.lang === 'ar' ? `${AppIcons.bolt} ${quest.miniBufferCount}/${MINI_QUIZZES_PER_POINT} صغار` : `${AppIcons.bolt} ${quest.miniBufferCount}/${MINI_QUIZZES_PER_POINT} mini`);
       }
       const cardExtraText = cardExtras.length > 0 ? `<div class="card-quest-subchips">${cardExtras.join(' • ')}</div>` : '';
 
@@ -2577,7 +2581,7 @@
       const pctNum = Number(((Number(scoreVal) / Number(maxVal)) * 100).toFixed(1));
       const good = isAvgEligiblePercent(pctNum);
       const badCancel = isBadCancelPercent(pctNum);
-      rowPct = `${pctNum}%${good ? (isMini ? ' ¼' : ' ⭐') : (badCancel ? ' ✕' : '')}`;
+      rowPct = `${pctNum}%${good ? (isMini ? ' 1/4' : ` ${AppIcons.star}`) : (badCancel ? ` ${AppIcons.x}` : '')}`;
       pillClass = good ? 'is-good' : (badCancel ? 'is-low' : 'is-mid');
     }
 
@@ -2685,7 +2689,7 @@
         const isGood = isAvgEligiblePercent(rowPct);
         const isBadCancel = isBadCancelPercent(rowPct);
         if (pctBadge) {
-          pctBadge.textContent = `${rowPct}%${isGood ? (isMini ? ' ¼' : ' ⭐') : (isBadCancel ? ' ✕' : '')}`;
+          pctBadge.innerHTML = `${rowPct}%${isGood ? (isMini ? ' 1/4' : ` ${AppIcons.star}`) : (isBadCancel ? ` ${AppIcons.x}` : '')}`;
           pctBadge.classList.toggle('is-good', isGood);
           pctBadge.classList.toggle('is-low', isBadCancel);
           pctBadge.classList.toggle('is-mid', !isGood && !isBadCancel);
@@ -3063,7 +3067,9 @@
     }
     elements.behaviorExistingList.innerHTML = actions.slice().reverse().map(act => {
       const isFreeze = act.action === 'freeze';
-      const badgeText = isFreeze ? (isAr ? '❄️ مجمدة (موقفة)' : '❄️ Frozen') : (isAr ? '🚫 ملغاة نهائياً' : '🚫 Cancelled');
+      const badgeText = isFreeze
+        ? (isAr ? `${AppIcons.snowflake} مجمدة (موقفة)` : `${AppIcons.snowflake} Frozen`)
+        : (isAr ? `${AppIcons.ban} ملغاة نهائياً` : `${AppIcons.ban} Cancelled`);
       const btnLabel = isFreeze ? t('unfreezeBtn') : t('removeActionBtn');
       const dateStr = act.createdAt ? new Date(act.createdAt).toLocaleDateString(isAr ? 'ar' : 'en') : '';
       const targetBadge = act.targetTitle ? `<span class="behavior-action-target">${escapeHtml(act.targetTitle)}</span>` : '';
@@ -3123,8 +3129,8 @@
     if (elements.behaviorPointsSummary) {
       elements.behaviorPointsSummary.innerHTML = `
         <span>${isAr ? 'النقاط الفعالة' : 'Active Points'}: <strong>${quest.points}/${GIFT_REQUIRED_QUIZZES}</strong></span>
-        <span>❄️ ${isAr ? 'موقفة' : 'Frozen'}: <strong>${quest.frozenCount}</strong></span>
-        <span>🚫 ${isAr ? 'ملغاة سلوكياً' : 'Cancelled'}: <strong>${quest.behaviorCancelledCount}</strong></span>
+        <span>${AppIcons.snowflake} ${isAr ? 'موقفة' : 'Frozen'}: <strong>${quest.frozenCount}</strong></span>
+        <span>${AppIcons.ban} ${isAr ? 'ملغاة سلوكياً' : 'Cancelled'}: <strong>${quest.behaviorCancelledCount}</strong></span>
       `;
     }
 
