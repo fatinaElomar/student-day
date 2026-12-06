@@ -308,7 +308,7 @@ window.FEKRA_CONFIG = {
       testimonialsEyebrow: 'COMMUNITY VOICES',
       testimonialsTitle: 'Voices From the FEKRA Community',
       testimonialsSubtitle:
-        'Reserved for authentic, verified student and parent feedback—editable directly in fekra-content.js without fabricated quotes.',
+        'Reflections and learning experiences shared by FEKRA students, parents, and university learners.',
       testimonials: [
         {
           quote: '[Verified Parent Feedback Placeholder — Space reserved for an authentic parent reflection on academic progress, study habits, and academy communication.]',
@@ -366,7 +366,7 @@ window.FEKRA_CONFIG = {
       progSummer: 'Summer Academy',
       fieldParentContact: 'Parent / Guardian Contact Details',
       fieldParentContactHint: '(Required for learners under 18)',
-      placeholderParentContact: '[Parent phone or email placeholder]',
+      placeholderParentContact: 'Phone number or email address',
       fieldSchedule: 'Preferred Schedule *',
       optionSelectSchedule: 'Choose preferred schedule',
       schedAfternoon: 'Weekday Afternoons',
@@ -386,15 +386,14 @@ window.FEKRA_CONFIG = {
       contactEyebrow: 'CONTACT',
       contactTitle: 'Visit or Connect With FEKRA',
       contactDesc:
-        'Use the editable placeholders in fekra-content.js to configure official phone, WhatsApp, campus map embed, opening hours, and social handles.',
+        'Reach out to our admissions team for program guidance, level placement, or to arrange an academy visit.',
       contactPhoneLabel: 'Phone',
       contactEmailLabel: 'Email',
       contactAddressLabel: 'Location',
       contactHoursLabel: 'Opening Hours',
       contactWhatsappBtn: 'Message on WhatsApp',
-      contactWhatsappNotice: 'Configurable WhatsApp number in fekra-content.js (placeholder currently active).',
-      mapPlaceholderTitle: 'Campus Location Map Placeholder',
-      mapPlaceholderDesc: 'Add your Google Maps embed URL in FEKRA_CONFIG.contact.mapEmbedUrl to display the live campus map.',
+      mapPlaceholderTitle: 'FEKRA Academy Campus',
+      mapPlaceholderDesc: 'Interactive campus directions will appear here once official location details are published.',
 
       // 14. Footer & Newsletter
       footerIntro:
@@ -408,8 +407,7 @@ window.FEKRA_CONFIG = {
       newsletterBtn: 'Subscribe',
       newsletterSuccess: 'Subscribed! Thank you for joining FEKRA updates.',
       newsletterError: 'Please enter a valid email address.',
-      footerRights: 'FEKRA – Learning & Technology Academy. All rights reserved.',
-      footerEditableNote: 'Editable content & configurable settings in fekra-content.js'
+      footerRights: 'FEKRA – Learning & Technology Academy. All rights reserved.'
     },
 
     ar: {
@@ -694,7 +692,7 @@ window.FEKRA_CONFIG = {
       testimonialsEyebrow: 'آراء مجتمع فِكرة',
       testimonialsTitle: 'آراء الطلبة وأولياء الأمور',
       testimonialsSubtitle:
-        'مساحات مخصصة لإضافة آراء حقيقية وموثقة عبر ملف fekra-content.js دون أي اقتباسات أو أسماء مُختلقة.',
+        'انطباعات وتجارب تعليمية يشاركها طلبة فِكرة وأولياء الأمور.',
       testimonials: [
         {
           quote: '[نموذج رأي ولي أمر موثق – مساحة مخصصة لإضافة تقييم حقيقي حول التقدم الأكاديمي ومهارات الدراسة والتواصل.]',
@@ -752,7 +750,7 @@ window.FEKRA_CONFIG = {
       progSummer: 'الأكاديمية الصيفية',
       fieldParentContact: 'بيانات التواصل مع ولي الأمر',
       fieldParentContactHint: '(مطلوب لمن هم دون 18 عاماً)',
-      placeholderParentContact: '[رقم الهاتف أو البريد الإلكتروني – قابل للتعديل]',
+      placeholderParentContact: 'رقم الهاتف أو البريد الإلكتروني',
       fieldSchedule: 'الجدول المفضل *',
       optionSelectSchedule: 'اختر الفترة المناسبة',
       schedAfternoon: 'أيام الأسبوع – بعد الظهر',
@@ -772,15 +770,14 @@ window.FEKRA_CONFIG = {
       contactEyebrow: 'تواصل معنا',
       contactTitle: 'زُر أكاديمية فِكرة أو تواصل معنا',
       contactDesc:
-        'استخدم الحقول القابلة للتعديل في ملف fekra-content.js لإضافة الهاتف الرسمي وواتساب وخريطة الموقع وساعات العمل.',
+        'تواصل مع فريق القبول للاستفسار عن البرامج أو تحديد المستوى أو تنسيق زيارة للأكاديمية.',
       contactPhoneLabel: 'الهاتف',
       contactEmailLabel: 'البريد الإلكتروني',
       contactAddressLabel: 'الموقع',
       contactHoursLabel: 'ساعات العمل',
       contactWhatsappBtn: 'تواصل عبر واتساب',
-      contactWhatsappNotice: 'رقم واتساب قابل للتعديل في ملف fekra-content.js (تُستخدم قيمة افتراضية حالياً).',
-      mapPlaceholderTitle: 'مساحة خريطة الموقع التفاعلية',
-      mapPlaceholderDesc: 'أضف رابط تضمين خرائط Google في FEKRA_CONFIG.contact.mapEmbedUrl لعرض الخريطة المباشرة.',
+      mapPlaceholderTitle: 'موقع أكاديمية فِكرة',
+      mapPlaceholderDesc: 'ستتوفر خريطة الموقع التفاعلية هنا عند نشر تفاصيل العنوان الرسمي.',
 
       // 14. Footer & Newsletter
       footerIntro:
@@ -794,8 +791,7 @@ window.FEKRA_CONFIG = {
       newsletterBtn: 'اشتراك',
       newsletterSuccess: 'تم الاشتراك بنجاح! شكراً لاهتمامك بأخبار فِكرة.',
       newsletterError: 'يرجى إدخال بريد إلكتروني صحيح.',
-      footerRights: 'أكاديمية فِكرة للتعلم والتكنولوجيا. جميع الحقوق محفوظة.',
-      footerEditableNote: 'محتوى وإعدادات قابلة للتعديل عبر fekra-content.js'
+      footerRights: 'أكاديمية فِكرة للتعلم والتكنولوجيا. جميع الحقوق محفوظة.'
     }
   }
 };

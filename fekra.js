@@ -53,7 +53,6 @@
     contactAddressVal: document.getElementById('contact-address-val'),
     contactHoursVal: document.getElementById('contact-hours-val'),
     contactWhatsappBtn: document.getElementById('contact-whatsapp-btn'),
-    whatsappConfigNote: document.getElementById('whatsapp-config-note'),
     mapPanel: document.getElementById('map-panel'),
     footerPhoneVal: document.getElementById('footer-phone-val'),
     footerEmailVal: document.getElementById('footer-email-val'),
@@ -269,10 +268,6 @@
       if (waUrl === '#contact') btn.removeAttribute('target');
       else btn.setAttribute('target', '_blank');
     });
-
-    if (els.whatsappConfigNote) {
-      els.whatsappConfigNote.style.display = waUrl === '#contact' ? 'block' : 'none';
-    }
 
     const social = contact.social || {};
     ['instagram', 'facebook', 'linkedin', 'youtube'].forEach(key => {
