@@ -55,6 +55,17 @@ const registrationSchema = new mongoose.Schema(
 
 const Registration = mongoose.model('Registration', registrationSchema);
 
+// FEKRA Newsletter Schema & Model
+const newsletterSchema = new mongoose.Schema(
+  {
+    email: { type: String, required: true, unique: true },
+    lang: { type: String, default: 'en' }
+  },
+  { timestamps: true }
+);
+
+const NewsletterSubscriber = mongoose.model('NewsletterSubscriber', newsletterSchema);
+
 // Known legacy demo/fake student identifiers
 const FAKE_DEMO_IDS = ['stu_1', 'stu_2', 'stu_3', 'stu_4', 'stu_5', 'stu_6'];
 const FAKE_DEMO_NAMES = [
@@ -311,6 +322,29 @@ app.post('/api/registrations', async (req, res) => {
     return res.status(201).json({ success: true, data: regPayload, offlineFallback: true });
   } catch (err) {
     console.error('Error saving registration:', err.message);
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 9. FEKRA Newsletter Subscription Endpoint
+app.post('/api/newsletter', async (req, res) => {
+  try {
+    const email = String((req.body && req.body.email) || '').trim().toLowerCase();
+    const lang = req.body && req.body.lang === 'ar' ? 'ar' : 'en';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ success: false, error: 'Valid email required.' });
+    }
+    if (mongoose.connection.readyState === 1) {
+      await NewsletterSubscriber.findOneAndUpdate(
+        { email },
+        { $set: { email, lang } },
+        { upsert: true, new: true }
+      );
+      return res.status(201).json({ success: true, email });
+    }
+    return res.status(201).json({ success: true, email, offlineFallback: true });
+  } catch (err) {
+    console.error('Error subscribing to newsletter:', err.message);
     return res.status(500).json({ success: false, error: err.message });
   }
 });

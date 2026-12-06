@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FEKRA – Learning &amp; Technology Academy | فِكرة</title>
-  <meta name="description" content="FEKRA (فِكرة) – Learning & Technology Academy. Serving children, teenagers, university students, and adults with academic support, programming, robotics, AI literacy, and graphic design.">
+  <meta name="description" content="FEKRA (فِكرة) – Learning & Technology Academy. Serving children, teenagers, university students, and adults with academic tutoring, study skills, creative design, programming, robotics, and AI literacy.">
   <meta name="keywords" content="FEKRA, فكرة, Learning and Technology Academy, Academic Support, Coding, Robotics, Graphic Design, Winter Academy, Summer Academy">
   <meta property="og:title" content="FEKRA – Learning & Technology Academy">
-  <meta property="og:description" content="Every great future starts with an idea. Academic tutoring, study skills, creative design, programming, and digital technology.">
+  <meta property="og:description" content="Every great future starts with an idea. Think. Learn. Create. Grow.">
   <meta property="og:type" content="website">
 
   <!-- Brand Typography: Manrope (EN Headings), Inter (EN Body), IBM Plex Sans Arabic (AR) -->
@@ -18,16 +18,17 @@
   <link rel="stylesheet" href="fekra.css">
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- 1. STICKY HEADER -->
+  <!-- SECTION 01 – HEADER (Transparent over hero, solid refined bar on scroll) -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#home" class="brand-lockup" aria-label="FEKRA Learning & Technology Academy">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none">
-            <rect x="2" y="2" width="36" height="36" rx="10" fill="#173F36"/>
-            <path d="M13 28V12H27" stroke="#F3F0E6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect class="logo-bg" x="2" y="2" width="36" height="36" rx="10" fill="#F3F0E6"/>
+            <path class="logo-stem" d="M13 28V12H27" stroke="#173F36" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M13 20H23.5" stroke="#B69A68" stroke-width="2.6" stroke-linecap="round"/>
             <circle cx="26.5" cy="26.5" r="2.5" fill="#B69A68"/>
           </svg>
@@ -58,10 +59,10 @@
             <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
             <path d="M2 12h20"/>
           </svg>
-          <span id="lang-toggle-label" data-t="langToggle">العربية</span>
+          <span data-t="langToggle">العربية</span>
         </button>
 
-        <a href="#registration" class="btn btn-primary btn-sm header-cta" data-t="navRegister">Register Now</a>
+        <a href="#registration" class="btn btn-gold btn-sm header-cta" data-t="navRegister">Register Now</a>
 
         <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span><span></span><span></span>
@@ -69,7 +70,6 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
     <div id="mobile-drawer" class="mobile-drawer" hidden>
       <nav class="mobile-nav" aria-label="Mobile Navigation">
         <a href="#home" class="mobile-nav-link" data-t="navHome">Home</a>
@@ -86,33 +86,38 @@
 
   <main id="main-content">
 
-    <!-- 2. HERO SECTION -->
+    <!-- SECTION 02 – HERO EXPERIENCE (Deep Forest Green + Editorial Cream + Overlapping Media) -->
     <section id="home" class="hero-section">
-      <div class="hero-geo-grid" aria-hidden="true"></div>
+      <div class="hero-parallax-bg" id="hero-parallax-bg" aria-hidden="true">
+        <div class="hero-geo-grid"></div>
+        <div class="hero-geo-ring hero-ring-1"></div>
+        <div class="hero-geo-ring hero-ring-2"></div>
+      </div>
+
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <div class="eyebrow-pill">
+        <div class="hero-copy">
+          <div class="eyebrow-pill hero-reveal-item">
             <span class="gold-dot" aria-hidden="true"></span>
             <span data-t="heroEyebrow">LEARNING &amp; TECHNOLOGY ACADEMY</span>
           </div>
 
-          <h1 class="hero-headline" data-t="heroHeadline">Think. Learn. Create. Grow.</h1>
+          <h1 class="hero-headline" id="hero-headline" data-t="heroHeadline">Think. Learn. Create. Grow.</h1>
 
-          <p class="hero-supporting" data-t="heroSupporting">
+          <p class="hero-supporting hero-reveal-item" data-t="heroSupporting">
             Discover a world of learning opportunities. From academic excellence to creative skills and digital innovation, FEKRA helps every learner unlock their potential.
           </p>
 
-          <div class="hero-actions">
-            <a href="#programs" class="btn btn-primary btn-lg" data-t="heroExploreBtn">Explore Programs</a>
-            <a href="#registration" class="btn btn-outline btn-lg" data-t="heroRegisterBtn">Register Now</a>
+          <div class="hero-actions hero-reveal-item">
+            <a href="#programs" class="btn btn-gold btn-lg btn-magnetic" data-t="heroExploreBtn">Explore Programs</a>
+            <a href="#registration" class="btn btn-outline-light btn-lg btn-magnetic" data-t="heroRegisterBtn">Register Now</a>
           </div>
 
-          <p class="hero-tagline">
+          <p class="hero-tagline hero-reveal-item">
             <span class="tagline-line" aria-hidden="true"></span>
             <span data-t="heroTaglineLabel">Every great future starts with an idea.</span>
           </p>
 
-          <div class="hero-metrics">
+          <div class="hero-metrics hero-reveal-item">
             <div class="hero-metric">
               <strong data-t="heroStat1Title">4 Core Tracks</strong>
               <span data-t="heroStat1Sub">Kids to Professional</span>
@@ -128,53 +133,82 @@
           </div>
         </div>
 
-        <div class="hero-media reveal">
-          <div class="hero-frame">
-            <div class="geo-accent geo-top" aria-hidden="true"></div>
-            <img src="images/fekra-hero.jpg" alt="Learners collaborating with mentor at FEKRA Learning and Technology Academy" class="hero-img" loading="eager">
-            <div class="hero-caption-card">
-              <span class="caption-badge">FEKRA • فِكرة</span>
-              <span class="caption-text" data-t="tagline">EVERY GREAT FUTURE STARTS WITH AN IDEA.</span>
-            </div>
+        <!-- Overlapping Masked Editorial Photo Composition -->
+        <div class="hero-composition">
+          <div class="hero-main-mask mask-reveal">
+            <img src="images/fekra-hero.jpg" alt="Learners collaborating with mentor at FEKRA Learning and Technology Academy" class="hero-main-img" loading="eager">
+          </div>
+
+          <div class="hero-overlap-photo mask-reveal delay-2">
+            <img src="images/fekra-creative.jpg" alt="Creative design studio workspace at FEKRA" loading="eager">
+          </div>
+
+          <div class="hero-floating-card hero-reveal-item">
+            <span class="float-eyebrow" data-t="heroFloatLabel">INTEGRATED ACADEMY</span>
+            <strong data-t="heroFloatText">Children • Teens • University • Adults</strong>
+            <span class="float-tagline" data-t="tagline">EVERY GREAT FUTURE STARTS WITH AN IDEA.</span>
           </div>
         </div>
       </div>
+
+      <div class="section-wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+          <path d="M0,36 C360,72 1080,0 1440,36 L1440,72 L0,72 Z" fill="#F3F0E6"/>
+        </svg>
+      </div>
     </section>
 
-    <!-- 3. ABOUT FEKRA -->
-    <section id="about" class="section section-surface">
+    <!-- SECTION 03 – ABOUT FEKRA -->
+    <section id="about" class="section section-cream">
       <div class="container">
-        <div class="about-layout">
-          <div class="about-intro reveal">
-            <span class="section-eyebrow" data-t="aboutEyebrow">ABOUT FEKRA</span>
-            <h2 class="section-title" data-t="aboutTitle">An Academic &amp; Technology Institution Built for Modern Thinkers</h2>
-            <p class="section-lead" data-t="aboutLead">
-              FEKRA is a comprehensive educational institution serving children, teenagers, university students, and adults. We unite strong academic foundations, structured study skills, visual creativity, and modern technology under one roof.
-            </p>
+        <div class="about-editorial-split">
+          <div class="about-media-stack reveal">
+            <div class="about-photo-primary mask-reveal">
+              <img src="images/fekra-about.jpg" alt="FEKRA sunlit academy lounge and study space" loading="lazy">
+            </div>
+            <div class="about-floating-badge">
+              <span class="gold-dot" aria-hidden="true"></span>
+              <span>FEKRA • فِكرة</span>
+            </div>
           </div>
 
-          <div class="about-cards-grid reveal">
-            <article class="editorial-card">
-              <span class="card-index">01</span>
-              <h3 data-t="aboutPhilosophyTitle">Educational Philosophy</h3>
-              <p data-t="aboutPhilosophyText">
-                Learning thrives when curiosity meets structure. We pair clear conceptual understanding with hands-on projects so learners build lasting confidence and independent thinking.
-              </p>
-            </article>
-            <article class="editorial-card">
-              <span class="card-index">02</span>
-              <h3 data-t="aboutMissionTitle">Our Mission</h3>
-              <p data-t="aboutMissionText">
-                To empower learners across every stage with disciplined academic support, creative fluency, and practical digital skills tailored to their individual pace.
-              </p>
-            </article>
-            <article class="editorial-card">
-              <span class="card-index">03</span>
-              <h3 data-t="aboutVisionTitle">Our Vision</h3>
-              <p data-t="aboutVisionText">
-                To stand as a trusted regional benchmark in integrated education—where academic rigor and technological fluency grow side by side.
-              </p>
-            </article>
+          <div class="about-content reveal">
+            <span class="section-eyebrow" data-t="aboutEyebrow">ABOUT FEKRA</span>
+            <h2 class="section-title" data-t="aboutTitle">More Than Learning. A World of Possibilities.</h2>
+            <p class="section-lead" data-t="aboutLead">
+              FEKRA is a comprehensive educational institution serving children, teenagers, university students, and adults—uniting academic tutoring, study skills, creative education, graphic design, programming, and digital technology.
+            </p>
+
+            <div class="about-statements">
+              <article class="statement-card">
+                <span class="card-index">01</span>
+                <div>
+                  <h3 data-t="aboutPhilosophyTitle">Educational Philosophy</h3>
+                  <p data-t="aboutPhilosophyText">Curiosity flourishes inside clear structure. We pair conceptual mastery with hands-on creation so every learner develops independent, resilient thinking.</p>
+                </div>
+              </article>
+              <article class="statement-card">
+                <span class="card-index">02</span>
+                <div>
+                  <h3 data-t="aboutMissionTitle">Mission</h3>
+                  <p data-t="aboutMissionText">To empower learners at every stage with focused academic support, visual creativity, and practical digital fluency at their own pace.</p>
+                </div>
+              </article>
+              <article class="statement-card">
+                <span class="card-index">03</span>
+                <div>
+                  <h3 data-t="aboutVisionTitle">Vision</h3>
+                  <p data-t="aboutVisionText">To serve as a trusted benchmark in modern integrated education where academic discipline and future technology evolve together.</p>
+                </div>
+              </article>
+              <article class="statement-card">
+                <span class="card-index">04</span>
+                <div>
+                  <h3 data-t="aboutValuesTitle">Core Values</h3>
+                  <p data-t="aboutValuesText">Intellectual curiosity, clarity of craft, ethical technology use, and genuine care for measurable student growth.</p>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
 
@@ -210,76 +244,116 @@
       </div>
     </section>
 
-    <!-- 4. OUR PROGRAMS -->
-    <section id="programs" class="section">
+    <!-- SECTION 04 – OUR PROGRAMS (4 Visually Distinct Personality Cards) -->
+    <section id="programs" class="section section-surface">
       <div class="container">
         <div class="section-header centered reveal">
           <span class="section-eyebrow" data-t="programsEyebrow">OUR PROGRAMS</span>
-          <h2 class="section-title" data-t="programsTitle">Structured Pathways for Every Stage of Learning</h2>
+          <h2 class="section-title" data-t="programsTitle">Explore. Discover. Develop Your Potential.</h2>
           <p class="section-subtitle" data-t="programsSubtitle">
-            Four focused tracks designed for children, teenagers, university students, and adult learners.
+            Four distinct learning identities tailored for children, teenagers, university learners, and professionals.
           </p>
         </div>
 
-        <div id="programs-grid" class="programs-grid reveal">
-          <!-- Populated cleanly from fekra-content.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. ACADEMIC SUPPORT -->
-    <section id="academic-support" class="section section-sage">
-      <div class="container">
-        <div class="split-header reveal">
-          <div>
-            <span class="section-eyebrow" data-t="academicEyebrow">ACADEMIC SUPPORT</span>
-            <h2 class="section-title" data-t="academicTitle">Structured Guidance That Builds Academic Confidence</h2>
-          </div>
-          <p class="section-lead" data-t="academicDesc">
-            We help students strengthen core concepts, organize their study routines, and prepare calmly for school assessments.
-          </p>
-        </div>
-
-        <div id="academic-grid" class="academic-grid reveal">
+        <div id="programs-grid" class="programs-editorial-grid">
           <!-- Populated from fekra-content.js -->
         </div>
       </div>
     </section>
 
-    <!-- 6. TECHNOLOGY & INNOVATION -->
+    <!-- SECTION 05 – ACADEMIC SUPPORT (Alternating Editorial Layout) -->
+    <section id="academic-support" class="section section-sage">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="section-eyebrow" data-t="academicEyebrow">ACADEMIC SUPPORT</span>
+          <h2 class="section-title" data-t="academicTitle">Build Strong Foundations. Achieve More.</h2>
+          <p class="section-subtitle" data-t="academicDesc">
+            Calm, methodical academic guidance that strengthens subject comprehension, sharpens study organization, and prepares learners for every exam.
+          </p>
+        </div>
+
+        <!-- Band 1: Image Left / Cards 01–04 Right -->
+        <div class="alternating-band reveal">
+          <div class="band-media">
+            <div class="band-photo-card mask-reveal">
+              <img src="images/fekra-kids.jpg" alt="Academic tutoring and study foundation guidance at FEKRA" loading="lazy">
+            </div>
+          </div>
+          <div id="academic-grid-primary" class="academic-subgrid"></div>
+        </div>
+
+        <!-- Band 2: Cards 05–08 Left / Image Right -->
+        <div class="alternating-band reverse reveal">
+          <div class="band-media">
+            <div class="band-photo-card arched mask-reveal">
+              <img src="images/fekra-about.jpg" alt="Study planning, time management, and exam readiness at FEKRA" loading="lazy">
+            </div>
+          </div>
+          <div id="academic-grid-secondary" class="academic-subgrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06 – TECHNOLOGY & INNOVATION (Midnight Navy Dark Editorial) -->
     <section id="technology" class="section section-navy">
+      <div class="tech-geo-bg" aria-hidden="true"></div>
       <div class="container">
         <div class="feature-split reveal">
           <div class="feature-content">
             <span class="section-eyebrow light" data-t="techEyebrow">TECHNOLOGY &amp; INNOVATION</span>
-            <h2 class="section-title light" data-t="techTitle">From First Logic Blocks to Real-World Software &amp; AI</h2>
+            <h2 class="section-title light" data-t="techTitle">Understand Technology. Shape the Future.</h2>
             <p class="section-lead light" data-t="techDesc">
-              Learners move beyond passive screen use to become builders—experimenting with code, robotics hardware, web systems, and artificial intelligence.
+              Inside our technology studio, learners transition from passive consumers to thoughtful builders—exploring software, hardware, and intelligent systems.
             </p>
-            <div class="feature-photo-wrap">
-              <img src="images/fekra-tech.jpg" alt="Students building robotics and programming projects at FEKRA" class="feature-img" loading="lazy">
+
+            <div class="layered-photo-stack">
+              <div class="layered-main mask-reveal">
+                <img src="images/fekra-tech.jpg" alt="Students building robotics and programming projects at FEKRA" loading="lazy">
+              </div>
+              <div class="layered-inset">
+                <img src="images/fekra-summer.jpg" alt="Hands-on robotics testing workshop" loading="lazy">
+              </div>
             </div>
           </div>
 
-          <div id="tech-grid" class="tech-grid">
-            <!-- Populated from fekra-content.js -->
+          <div class="tech-interactive-col">
+            <div id="tech-tabs" class="tech-tabs" role="tablist" aria-label="Technology tracks"></div>
+            <div id="tech-spotlight" class="tech-spotlight-card"></div>
+            <div id="tech-grid" class="tech-grid"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. GRAPHIC DESIGN & CREATIVE LEARNING -->
+    <!-- SECTION 07 – GRAPHIC DESIGN & CREATIVE LEARNING -->
     <section id="creative-learning" class="section section-surface">
       <div class="container">
         <div class="feature-split reverse reveal">
           <div class="feature-content">
             <span class="section-eyebrow" data-t="creativeEyebrow">GRAPHIC DESIGN &amp; CREATIVE LEARNING</span>
-            <h2 class="section-title" data-t="creativeTitle">Visual Thinking, Design Craft &amp; Portfolio Readiness</h2>
+            <h2 class="section-title" data-t="creativeTitle">Turn Your Ideas Into Visual Experiences.</h2>
             <p class="section-lead" data-t="creativeDesc">
-              Our creative studio tracks cultivate taste, precision, and practical mastery of industry-standard design workflows.
+              An artistic studio environment where precision tools meet thoughtful visual storytelling and real portfolio creation.
             </p>
-            <div class="feature-photo-wrap">
-              <img src="images/fekra-creative.jpg" alt="Graphic design workstation with vector geometry and color swatches at FEKRA" class="feature-img" loading="lazy">
+
+            <div class="creative-collage">
+              <div class="collage-main mask-reveal">
+                <img src="images/fekra-creative.jpg" alt="Graphic design workstation with vector geometry and color palettes at FEKRA" loading="lazy">
+              </div>
+              <div class="collage-preview-card preview-identity">
+                <span class="preview-swatch-row" aria-hidden="true">
+                  <i style="background:#173F36"></i>
+                  <i style="background:#B69A68"></i>
+                  <i style="background:#F3F0E6"></i>
+                  <i style="background:#172C43"></i>
+                </span>
+                <strong data-t="creativeShowcaseTitle1">Visual Identity Specimen</strong>
+                <span data-t="creativeShowcaseSub1">Logo systems, grids &amp; typography</span>
+              </div>
+              <div class="collage-preview-card preview-editorial">
+                <strong data-t="creativeShowcaseTitle2">Editorial &amp; Campaign Craft</strong>
+                <span data-t="creativeShowcaseSub2">Digital layouts &amp; brand consistency</span>
+              </div>
             </div>
           </div>
 
@@ -290,84 +364,137 @@
       </div>
     </section>
 
-    <!-- 8. SEASONAL ACADEMY -->
-    <section id="seasonal-academy" class="section">
+    <!-- SECTION 08 – SEASONAL ACADEMY (Two Visually Distinct Photographed Sections) -->
+    <section id="seasonal-academy" class="section section-cream">
       <div class="container">
         <div class="section-header centered reveal">
           <span class="section-eyebrow" data-t="seasonalEyebrow">SEASONAL ACADEMY</span>
           <h2 class="section-title" data-t="seasonalTitle">Year-Round Momentum Across Every Season</h2>
           <p class="section-subtitle" data-t="seasonalDesc">
-            Two distinct seasonal formats designed to match the academic calendar—steady reinforcement during the school year and immersive discovery during summer.
+            Two visually distinct seasonal pathways structured around the rhythm of the academic year.
           </p>
         </div>
 
-        <div class="seasonal-grid reveal">
+        <div class="seasonal-showcase">
           <!-- WINTER ACADEMY -->
-          <article class="seasonal-card seasonal-winter">
-            <div class="seasonal-top">
-              <span class="seasonal-tag" data-t="winterLabel">ACADEMIC YEAR TRACK</span>
-              <span class="seasonal-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12h20m-4.93-7.07L12 10 6.93 4.93m10.14 14.14L12 14l-5.07 5.07M4.93 17.07 10 12 4.93 6.93m14.14 10.14L14 12l5.07-5.07"/></svg>
-              </span>
+          <article class="seasonal-band winter-band reveal">
+            <div class="seasonal-media mask-reveal">
+              <img src="images/fekra-about.jpg" alt="Winter Academy regular academic tutoring and structured study" loading="lazy">
             </div>
-            <h3 data-t="winterTitle">WINTER ACADEMY</h3>
-            <p data-t="winterDesc">
-              Regular academic support, structured tutoring, and progressive term-long courses aligned with school schedules.
-            </p>
-            <ul id="winter-points" class="seasonal-list"></ul>
-            <button type="button" class="btn btn-light-solid select-program-btn" data-program="Winter Academy" data-t="winterCta">Register for Winter</button>
+            <div class="seasonal-body">
+              <span class="seasonal-tag" data-t="winterLabel">TERM-TIME STRUCTURE</span>
+              <h3 data-t="winterTitle">WINTER ACADEMY</h3>
+              <p data-t="winterDesc">
+                Regular academic support, tutoring, study skills, and structured courses aligned smoothly with school terms.
+              </p>
+              <ul id="winter-points" class="seasonal-list"></ul>
+              <button type="button" class="btn btn-light-solid select-program-btn" data-program="Winter Academy" data-t="winterCta">Register for Winter Academy</button>
+            </div>
           </article>
 
           <!-- SUMMER ACADEMY -->
-          <article class="seasonal-card seasonal-summer">
-            <div class="seasonal-top">
-              <span class="seasonal-tag gold" data-t="summerLabel">INTENSIVE DISCOVERY</span>
-              <span class="seasonal-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m14.14-14.14-1.41 1.41"/></svg>
-              </span>
+          <article class="seasonal-band summer-band reveal">
+            <div class="seasonal-media mask-reveal">
+              <img src="images/fekra-summer.jpg" alt="Summer Academy educational camps, robotics, and creative workshops" loading="lazy">
             </div>
-            <h3 data-t="summerTitle">SUMMER ACADEMY</h3>
-            <p data-t="summerDesc">
-              Immersive educational camps combining robotics, creative studios, coding sprints, and collaborative hands-on workshops.
-            </p>
-            <ul id="summer-points" class="seasonal-list"></ul>
-            <button type="button" class="btn btn-primary select-program-btn" data-program="Summer Academy" data-t="summerCta">Register for Summer</button>
+            <div class="seasonal-body">
+              <span class="seasonal-tag gold" data-t="summerLabel">INTENSIVE EXPLORATION</span>
+              <h3 data-t="summerTitle">SUMMER ACADEMY</h3>
+              <p data-t="summerDesc">
+                Educational camps, robotics, creative activities, coding, science, and intensive workshops that turn summer into discovery.
+              </p>
+              <ul id="summer-points" class="seasonal-list"></ul>
+              <button type="button" class="btn btn-primary select-program-btn" data-program="Summer Academy" data-t="summerCta">Register for Summer Academy</button>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 9. WHY FEKRA -->
+    <!-- SECTION 09 – WHY FEKRA -->
     <section id="why-fekra" class="section section-surface">
       <div class="container">
         <div class="section-header centered reveal">
           <span class="section-eyebrow" data-t="whyEyebrow">WHY FEKRA</span>
-          <h2 class="section-title" data-t="whyTitle">Designed Around Every Learner’s Measurable Growth</h2>
+          <h2 class="section-title" data-t="whyTitle">Learning With Purpose. Growing With Confidence.</h2>
           <p class="section-subtitle" data-t="whySubtitle">
-            An intentional learning environment focused on attention, application, and transparent progress.
+            Every detail of the academy experience is calibrated to support measurable growth and calm confidence.
           </p>
         </div>
 
-        <div id="why-grid" class="why-grid reveal">
+        <div id="why-grid" class="why-grid">
           <!-- Populated from fekra-content.js -->
         </div>
       </div>
     </section>
 
-    <!-- 10. REGISTRATION -->
-    <section id="registration" class="section">
+    <!-- SECTION 10 – STUDENT PROJECTS & ACTIVITIES (Dynamic Editorial Gallery) -->
+    <section id="projects-gallery" class="section section-cream">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="section-eyebrow" data-t="galleryEyebrow">STUDENT PROJECTS &amp; ACTIVITIES</span>
+          <h2 class="section-title" data-t="galleryTitle">Inside the FEKRA Learning Experience</h2>
+          <p class="section-subtitle" data-t="gallerySubtitle">
+            A visual glimpse into hands-on workshops, creative studios, robotics labs, and collaborative learning moments.
+          </p>
+        </div>
+
+        <div id="gallery-grid" class="gallery-bento">
+          <!-- Populated from fekra-content.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 11 – TESTIMONIALS (Smooth Horizontal Carousel, Authentic Placeholders Only) -->
+    <section id="testimonials" class="section section-sage">
+      <div class="container">
+        <div class="carousel-header reveal">
+          <div>
+            <span class="section-eyebrow" data-t="testimonialsEyebrow">COMMUNITY VOICES</span>
+            <h2 class="section-title" data-t="testimonialsTitle">Voices From the FEKRA Community</h2>
+            <p class="section-lead" data-t="testimonialsSubtitle">
+              Reserved for authentic, verified student and parent feedback—editable directly in fekra-content.js without fabricated quotes.
+            </p>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" id="testimonial-prev" class="carousel-arrow" aria-label="Previous testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" id="testimonial-next" class="carousel-arrow" aria-label="Next testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="testimonials-track" class="testimonials-carousel reveal">
+          <!-- Populated from fekra-content.js -->
+        </div>
+        <div id="testimonials-dots" class="carousel-dots" aria-label="Testimonial slides"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 12 – REGISTRATION -->
+    <section id="registration" class="section section-cream">
       <div class="container">
         <div class="registration-shell reveal">
           <div class="reg-info-panel">
             <span class="section-eyebrow light" data-t="regEyebrow">ADMISSIONS &amp; ENROLLMENT</span>
-            <h2 class="section-title light" data-t="regTitle">Register at FEKRA Academy</h2>
+            <h2 class="section-title light" data-t="regTitle">Your Next Chapter Starts Here.</h2>
             <p class="reg-desc" data-t="regDesc">
-              Complete the form below to submit a registration inquiry. All course details and schedules are confirmed directly with our admissions team.
+              Submit your registration inquiry below. Our admissions team coordinates level placement and confirms schedules directly with each family or learner.
             </p>
 
             <div class="reg-note-box">
-              <h3 data-t="regNoteTitle">Clear &amp; Flexible Enrollment</h3>
+              <h3 data-t="regNoteTitle">Simple, Guided Admissions</h3>
               <ul id="reg-note-list"></ul>
+            </div>
+
+            <div class="reg-wa-callout">
+              <span data-t="regDirectWhatsappLabel">Prefer direct messaging?</span>
+              <a id="reg-direct-whatsapp" href="#contact" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span data-t="contactWhatsappBtn">Message on WhatsApp</span>
+              </a>
             </div>
 
             <div class="reg-brand-footer">
@@ -454,9 +581,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
               </div>
               <h3 data-t="regSuccessTitle">Registration Inquiry Received</h3>
-              <p data-t="regSuccessDesc">
-                Thank you! Your inquiry has been recorded locally/on the academy server. Our team will confirm availability and details with you shortly.
-              </p>
+              <p data-t="regSuccessDesc">Thank you! Your inquiry has been recorded. Our admissions team will follow up directly to confirm schedule availability.</p>
               <div id="reg-summary-box" class="reg-summary-box"></div>
               <div class="conf-actions">
                 <a id="reg-whatsapp-link" href="#contact" target="_blank" rel="noopener noreferrer" class="btn btn-gold" data-t="regWhatsappBtn">Send Summary via WhatsApp</a>
@@ -468,32 +593,15 @@
       </div>
     </section>
 
-    <!-- 11. TESTIMONIALS (Editable Verified Placeholders Only) -->
-    <section id="testimonials" class="section section-sage">
-      <div class="container">
-        <div class="section-header centered reveal">
-          <span class="section-eyebrow" data-t="testimonialsEyebrow">COMMUNITY VOICES</span>
-          <h2 class="section-title" data-t="testimonialsTitle">Student &amp; Parent Feedback</h2>
-          <p class="section-subtitle" data-t="testimonialsSubtitle">
-            Editable placeholder cards reserved for verified student and parent testimonials—never fabricated.
-          </p>
-        </div>
-
-        <div id="testimonials-grid" class="testimonials-grid reveal">
-          <!-- Populated from fekra-content.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 12. CONTACT -->
+    <!-- SECTION 13 – CONTACT -->
     <section id="contact" class="section section-surface">
       <div class="container">
         <div class="contact-layout reveal">
           <div class="contact-info">
-            <span class="section-eyebrow" data-t="contactEyebrow">CONTACT US</span>
-            <h2 class="section-title" data-t="contactTitle">Connect With FEKRA Academy</h2>
+            <span class="section-eyebrow" data-t="contactEyebrow">CONTACT</span>
+            <h2 class="section-title" data-t="contactTitle">Visit or Connect With FEKRA</h2>
             <p class="section-lead" data-t="contactDesc">
-              Reach out for program guidance, placement questions, or campus visits. Update the placeholders in fekra-content.js with official academy details.
+              Use the editable placeholders in fekra-content.js to configure official phone, WhatsApp, campus map embed, opening hours, and social handles.
             </p>
 
             <div class="contact-cards">
@@ -538,7 +646,7 @@
               <div class="map-pin-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
               </div>
-              <h3 data-t="mapPlaceholderTitle">Interactive Campus Map Placeholder</h3>
+              <h3 data-t="mapPlaceholderTitle">Campus Location Map Placeholder</h3>
               <p data-t="mapPlaceholderDesc">Add your Google Maps embed URL in FEKRA_CONFIG.contact.mapEmbedUrl to display the live campus map.</p>
             </div>
           </div>
@@ -548,7 +656,7 @@
 
   </main>
 
-  <!-- 13. FOOTER -->
+  <!-- SECTION 14 – SOPHISTICATED FOREST-GREEN FOOTER WITH NEWSLETTER -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -570,7 +678,25 @@
               <span class="brand-descriptor" data-t="brandDescriptor">LEARNING &amp; TECHNOLOGY ACADEMY</span>
             </span>
           </a>
+          <p class="footer-intro" data-t="footerIntro">
+            A modern learning and technology academy uniting academic rigor, creative design, and future digital skills.
+          </p>
           <p class="footer-tagline" data-t="tagline">EVERY GREAT FUTURE STARTS WITH AN IDEA.</p>
+
+          <div class="footer-socials" aria-label="Footer Social Media">
+            <a href="#contact" class="footer-social-btn" aria-label="Instagram" data-social="instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            </a>
+            <a href="#contact" class="footer-social-btn" aria-label="Facebook" data-social="facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#contact" class="footer-social-btn" aria-label="LinkedIn" data-social="linkedin">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#contact" class="footer-social-btn" aria-label="YouTube" data-social="youtube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+            </a>
+          </div>
         </div>
 
         <div class="footer-col">
@@ -592,25 +718,48 @@
             <li><a href="#programs" data-t="progCreative">FEKRA CREATIVE</a></li>
             <li><a href="#programs" data-t="progProfessional">FEKRA PROFESSIONAL</a></li>
           </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4 data-t="footerContactTitle">Contact &amp; Hours</h4>
+          <h4 class="footer-subhead" data-t="footerContactTitle">Contact</h4>
           <ul class="footer-contact-list">
             <li id="footer-phone-val">[Phone Number Placeholder]</li>
             <li id="footer-email-val">[Email Address Placeholder]</li>
-            <li id="footer-address-val">[Academy Street Address Placeholder]</li>
             <li id="footer-hours-val">[Opening Hours Placeholder]</li>
           </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-t="footerNewsletterTitle">Academy Updates</h4>
+          <p class="newsletter-desc" data-t="footerNewsletterDesc">Subscribe to receive seasonal program dates and workshop announcements.</p>
+          <form id="newsletter-form" class="newsletter-form" novalidate>
+            <input type="email" id="newsletter-email" required placeholder="Enter your email address" data-t-placeholder="newsletterPlaceholder" aria-label="Newsletter email">
+            <button type="submit" class="btn btn-gold btn-sm" data-t="newsletterBtn">Subscribe</button>
+          </form>
+          <p id="newsletter-feedback" class="newsletter-feedback" aria-live="polite"></p>
         </div>
       </div>
 
       <div class="footer-bottom">
         <p>&copy; <span id="footer-year">2026</span> <span data-t="footerRights">FEKRA – Learning &amp; Technology Academy. All rights reserved.</span></p>
-        <p class="footer-editable-note" data-t="footerEditableNote">Editable content &amp; configurable details powered by fekra-content.js</p>
+        <p class="footer-editable-note" data-t="footerEditableNote">Editable content &amp; configurable settings in fekra-content.js</p>
       </div>
     </div>
   </footer>
+
+  <!-- Interactive Program Overview Modal -->
+  <div id="program-modal" class="program-modal-backdrop" hidden>
+    <div class="program-modal-card" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+      <button type="button" id="pm-close" class="pm-close" aria-label="Close">&times;</button>
+      <div class="pm-media">
+        <img id="pm-image" src="" alt="">
+      </div>
+      <div class="pm-body">
+        <span id="pm-badge" class="program-badge"></span>
+        <h3 id="pm-title"></h3>
+        <p id="pm-overview" class="pm-overview"></p>
+        <ul id="pm-topics" class="program-topics"></ul>
+        <button type="button" id="pm-register-btn" class="btn btn-primary btn-lg" data-t="programRegisterDirectBtn">Register in This Program</button>
+      </div>
+    </div>
+  </div>
 
   <script src="fekra-content.js"></script>
   <script src="fekra.js"></script>

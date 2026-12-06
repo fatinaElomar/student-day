@@ -1,6 +1,6 @@
 /**
  * FEKRA – Learning & Technology Academy
- * Interactive UI, Bilingual EN/AR Switching, Form Validation & WhatsApp Integration
+ * Interactive UI, Staggered Word Reveals, Parallax, Program Explorer, Carousel, Form & Newsletter
  */
 (function () {
   'use strict';
@@ -9,22 +9,36 @@
   const TRANSLATIONS = CONFIG.translations || {};
   const STORAGE_LANG_KEY = 'fekra_lang_pref';
   const STORAGE_REG_KEY = 'fekra_registrations_v1';
+  const STORAGE_NEWSLETTER_KEY = 'fekra_newsletter_v1';
 
   let currentLang = 'en';
+  let activeTechId = 'coding';
 
   const els = {
+    siteHeader: document.getElementById('site-header'),
+    scrollProgress: document.getElementById('scroll-progress'),
+    heroParallaxBg: document.getElementById('hero-parallax-bg'),
+    heroHeadline: document.getElementById('hero-headline'),
     langToggleBtn: document.getElementById('lang-toggle-btn'),
     mobileMenuBtn: document.getElementById('mobile-menu-btn'),
     mobileDrawer: document.getElementById('mobile-drawer'),
     programsGrid: document.getElementById('programs-grid'),
-    academicGrid: document.getElementById('academic-grid'),
+    academicPrimary: document.getElementById('academic-grid-primary'),
+    academicSecondary: document.getElementById('academic-grid-secondary'),
+    techTabs: document.getElementById('tech-tabs'),
+    techSpotlight: document.getElementById('tech-spotlight'),
     techGrid: document.getElementById('tech-grid'),
     creativeList: document.getElementById('creative-list'),
     winterPoints: document.getElementById('winter-points'),
     summerPoints: document.getElementById('summer-points'),
     whyGrid: document.getElementById('why-grid'),
+    galleryGrid: document.getElementById('gallery-grid'),
+    testimonialsTrack: document.getElementById('testimonials-track'),
+    testimonialsDots: document.getElementById('testimonials-dots'),
+    testimonialPrev: document.getElementById('testimonial-prev'),
+    testimonialNext: document.getElementById('testimonial-next'),
     regNoteList: document.getElementById('reg-note-list'),
-    testimonialsGrid: document.getElementById('testimonials-grid'),
+    regDirectWhatsapp: document.getElementById('reg-direct-whatsapp'),
     regForm: document.getElementById('fekra-registration-form'),
     regConfirmation: document.getElementById('reg-confirmation'),
     regSummaryBox: document.getElementById('reg-summary-box'),
@@ -34,7 +48,6 @@
     regEdu: document.getElementById('reg-education-level'),
     regProgram: document.getElementById('reg-program'),
     regParentContact: document.getElementById('reg-parent-contact'),
-    parentContactHint: document.getElementById('parent-contact-hint'),
     contactPhoneVal: document.getElementById('contact-phone-val'),
     contactEmailVal: document.getElementById('contact-email-val'),
     contactAddressVal: document.getElementById('contact-address-val'),
@@ -44,9 +57,19 @@
     mapPanel: document.getElementById('map-panel'),
     footerPhoneVal: document.getElementById('footer-phone-val'),
     footerEmailVal: document.getElementById('footer-email-val'),
-    footerAddressVal: document.getElementById('footer-address-val'),
     footerHoursVal: document.getElementById('footer-hours-val'),
-    footerYear: document.getElementById('footer-year')
+    footerYear: document.getElementById('footer-year'),
+    newsletterForm: document.getElementById('newsletter-form'),
+    newsletterEmail: document.getElementById('newsletter-email'),
+    newsletterFeedback: document.getElementById('newsletter-feedback'),
+    programModal: document.getElementById('program-modal'),
+    pmClose: document.getElementById('pm-close'),
+    pmImage: document.getElementById('pm-image'),
+    pmBadge: document.getElementById('pm-badge'),
+    pmTitle: document.getElementById('pm-title'),
+    pmOverview: document.getElementById('pm-overview'),
+    pmTopics: document.getElementById('pm-topics'),
+    pmRegisterBtn: document.getElementById('pm-register-btn')
   };
 
   function escapeHtml(value) {
@@ -64,58 +87,97 @@
 
   function buildWhatsAppUrl(message) {
     const cleanNum = String(CONFIG.whatsappNumber || '').replace(/\D/g, '');
-    if (!cleanNum || /^0+$/.test(cleanNum)) {
-      return '#contact';
-    }
+    if (!cleanNum || /^0+$/.test(cleanNum)) return '#contact';
     const text = encodeURIComponent(message || '');
     return `https://wa.me/${cleanNum}${text ? `?text=${text}` : ''}`;
+  }
+
+  function animateHeroHeadline() {
+    if (!els.heroHeadline) return;
+    const text = els.heroHeadline.textContent.trim();
+    const words = text.split(/\s+/);
+    els.heroHeadline.innerHTML = words
+      .map((word, idx) => `<span class="hero-word" style="animation-delay:${idx * 0.11}s">${escapeHtml(word)}</span>`)
+      .join(' ');
+  }
+
+  function renderTechModule(techItems) {
+    if (!Array.isArray(techItems) || techItems.length === 0) return;
+    const activeItem = techItems.find(item => item.id === activeTechId) || techItems[0];
+    activeTechId = activeItem.id;
+
+    if (els.techTabs) {
+      els.techTabs.innerHTML = techItems.map(item => `
+        <button type="button" class="tech-tab ${item.id === activeTechId ? 'active' : ''}" data-tech-id="${escapeHtml(item.id)}" role="tab" aria-selected="${item.id === activeTechId}">
+          ${escapeHtml(item.title)}
+        </button>
+      `).join('');
+    }
+
+    if (els.techSpotlight) {
+      els.techSpotlight.innerHTML = `
+        <span class="tech-tag">${escapeHtml(activeItem.tag)}</span>
+        <h3>${escapeHtml(activeItem.title)}</h3>
+        <p>${escapeHtml(activeItem.desc)}</p>
+      `;
+    }
+
+    if (els.techGrid) {
+      els.techGrid.innerHTML = techItems.map(item => `
+        <article class="tech-card ${item.id === activeTechId ? 'active' : ''}" data-tech-id="${escapeHtml(item.id)}">
+          <span class="tech-tag">${escapeHtml(item.tag)}</span>
+          <h4>${escapeHtml(item.title)}</h4>
+          <p>${escapeHtml(item.desc)}</p>
+        </article>
+      `).join('');
+    }
   }
 
   function renderDynamicSections() {
     const t = getPack();
 
+    // 04. Programs (4 distinct personality cards)
     if (els.programsGrid && Array.isArray(t.programs)) {
       els.programsGrid.innerHTML = t.programs.map(p => `
-        <article class="program-card">
-          <div>
+        <article class="program-card variant-${escapeHtml(p.variant)} reveal">
+          <div class="program-media">
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt || p.title)}" loading="lazy">
+          </div>
+          <div class="program-body">
             <span class="program-badge">${escapeHtml(p.badge)}</span>
             <h3>${escapeHtml(p.title)}</h3>
-            <p class="program-subtitle">${escapeHtml(p.subtitle)}</p>
-            <p class="program-desc">${escapeHtml(p.description)}</p>
-            <ul class="program-topics">
-              ${(p.topics || []).map(item => `<li>${escapeHtml(item)}</li>`).join('')}
-            </ul>
+            <p class="program-desc">${escapeHtml(p.shortDesc)}</p>
+            <div class="program-actions">
+              <button type="button" class="btn ${p.variant === 'digital' || p.variant === 'professional' ? 'btn-gold' : 'btn-outline'} btn-sm explore-program-btn" data-program-id="${escapeHtml(p.id)}">
+                ${escapeHtml(t.programExploreBtn || 'Explore Program')}
+              </button>
+            </div>
           </div>
-          <button type="button" class="btn btn-outline btn-sm select-program-btn" data-program="${escapeHtml(p.title)}">
-            ${escapeHtml(t.programEnrollBtn || 'Select Program')}
-          </button>
         </article>
       `).join('');
     }
 
-    if (els.academicGrid && Array.isArray(t.academicItems)) {
-      els.academicGrid.innerHTML = t.academicItems.map(item => `
+    // 05. Academic Support (alternating 4 + 4)
+    if (Array.isArray(t.academicItems)) {
+      const renderAcademicCard = item => `
         <article class="academic-card">
+          <span class="academic-num">${escapeHtml(item.num)}</span>
           <h3>${escapeHtml(item.title)}</h3>
           <p>${escapeHtml(item.desc)}</p>
         </article>
-      `).join('');
+      `;
+      if (els.academicPrimary) els.academicPrimary.innerHTML = t.academicItems.slice(0, 4).map(renderAcademicCard).join('');
+      if (els.academicSecondary) els.academicSecondary.innerHTML = t.academicItems.slice(4).map(renderAcademicCard).join('');
     }
 
-    if (els.techGrid && Array.isArray(t.techItems)) {
-      els.techGrid.innerHTML = t.techItems.map(item => `
-        <article class="tech-card">
-          <span class="tech-tag">${escapeHtml(item.tag)}</span>
-          <h3>${escapeHtml(item.title)}</h3>
-          <p>${escapeHtml(item.desc)}</p>
-        </article>
-      `).join('');
-    }
+    // 06. Technology & Innovation
+    renderTechModule(t.techItems);
 
+    // 07. Graphic Design & Creative Learning
     if (els.creativeList && Array.isArray(t.creativeItems)) {
-      els.creativeList.innerHTML = t.creativeItems.map((item, idx) => `
+      els.creativeList.innerHTML = t.creativeItems.map(item => `
         <article class="creative-row">
-          <span class="creative-num">0${idx + 1}</span>
+          <span class="creative-num">${escapeHtml(item.num)}</span>
           <div>
             <h3>${escapeHtml(item.title)}</h3>
             <p>${escapeHtml(item.desc)}</p>
@@ -124,6 +186,7 @@
       `).join('');
     }
 
+    // 08. Seasonal Academy lists
     if (els.winterPoints && Array.isArray(t.winterPoints)) {
       els.winterPoints.innerHTML = t.winterPoints.map(pt => `<li>${escapeHtml(pt)}</li>`).join('');
     }
@@ -131,9 +194,10 @@
       els.summerPoints.innerHTML = t.summerPoints.map(pt => `<li>${escapeHtml(pt)}</li>`).join('');
     }
 
+    // 09. Why FEKRA
     if (els.whyGrid && Array.isArray(t.whyItems)) {
       els.whyGrid.innerHTML = t.whyItems.map(item => `
-        <article class="why-card">
+        <article class="why-card reveal">
           <span class="why-num">${escapeHtml(item.num)}</span>
           <h3>${escapeHtml(item.title)}</h3>
           <p>${escapeHtml(item.desc)}</p>
@@ -142,12 +206,23 @@
       `).join('');
     }
 
-    if (els.regNoteList && Array.isArray(t.regNoteItems)) {
-      els.regNoteList.innerHTML = t.regNoteItems.map(pt => `<li>${escapeHtml(pt)}</li>`).join('');
+    // 10. Student Projects & Activities Gallery
+    if (els.galleryGrid && Array.isArray(t.galleryItems)) {
+      els.galleryGrid.innerHTML = t.galleryItems.map(item => `
+        <figure class="gallery-tile ${escapeHtml(item.span)} reveal">
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">
+          <figcaption class="gallery-overlay">
+            <span class="gallery-cat">${escapeHtml(item.category)}</span>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.caption)}</p>
+          </figcaption>
+        </figure>
+      `).join('');
     }
 
-    if (els.testimonialsGrid && Array.isArray(t.testimonials)) {
-      els.testimonialsGrid.innerHTML = t.testimonials.map(item => `
+    // 11. Testimonials Carousel
+    if (els.testimonialsTrack && Array.isArray(t.testimonials)) {
+      els.testimonialsTrack.innerHTML = t.testimonials.map(item => `
         <article class="testimonial-card">
           <p class="testimonial-quote">${escapeHtml(item.quote)}</p>
           <div class="testimonial-author">
@@ -156,9 +231,20 @@
           </div>
         </article>
       `).join('');
+
+      if (els.testimonialsDots) {
+        els.testimonialsDots.innerHTML = t.testimonials
+          .map((_, idx) => `<button type="button" class="carousel-dot ${idx === 0 ? 'active' : ''}" data-slide="${idx}" aria-label="Slide ${idx + 1}"></button>`)
+          .join('');
+      }
     }
 
-    // Contact & Footer editable placeholders
+    // 12. Registration notes
+    if (els.regNoteList && Array.isArray(t.regNoteItems)) {
+      els.regNoteList.innerHTML = t.regNoteItems.map(pt => `<li>${escapeHtml(pt)}</li>`).join('');
+    }
+
+    // 13 & 14. Contact & Footer placeholders
     const contact = CONFIG.contact || {};
     const addressText = currentLang === 'ar' ? contact.addressAr : contact.addressEn;
     const hoursText = currentLang === 'ar' ? contact.hoursAr : contact.hoursEn;
@@ -170,48 +256,79 @@
 
     if (els.footerPhoneVal) els.footerPhoneVal.textContent = contact.phoneDisplay || '';
     if (els.footerEmailVal) els.footerEmailVal.textContent = contact.emailDisplay || '';
-    if (els.footerAddressVal) els.footerAddressVal.textContent = addressText || '';
     if (els.footerHoursVal) els.footerHoursVal.textContent = hoursText || '';
 
-    // WhatsApp link configuration
     const waIntro = currentLang === 'ar'
       ? 'مرحباً أكاديمية فِكرة، أود الاستفسار عن البرامج والتسجيل.'
       : 'Hello FEKRA Academy, I would like to inquire about programs and registration.';
     const waUrl = buildWhatsAppUrl(waIntro);
-    if (els.contactWhatsappBtn) {
-      els.contactWhatsappBtn.href = waUrl;
-      if (waUrl === '#contact') {
-        els.contactWhatsappBtn.removeAttribute('target');
-      } else {
-        els.contactWhatsappBtn.setAttribute('target', '_blank');
-      }
-    }
+
+    [els.contactWhatsappBtn, els.regDirectWhatsapp].forEach(btn => {
+      if (!btn) return;
+      btn.href = waUrl;
+      if (waUrl === '#contact') btn.removeAttribute('target');
+      else btn.setAttribute('target', '_blank');
+    });
+
     if (els.whatsappConfigNote) {
       els.whatsappConfigNote.style.display = waUrl === '#contact' ? 'block' : 'none';
     }
 
-    // Social links
     const social = contact.social || {};
     ['instagram', 'facebook', 'linkedin', 'youtube'].forEach(key => {
       const node = document.getElementById(`social-${key}`);
       if (node && social[key]) node.href = social[key];
+      const footerNode = document.querySelector(`.footer-social-btn[data-social="${key}"]`);
+      if (footerNode && social[key]) footerNode.href = social[key];
     });
 
-    // Optional live map embed
     if (els.mapPanel && contact.mapEmbedUrl && contact.mapEmbedUrl.trim()) {
       els.mapPanel.innerHTML = `<iframe src="${escapeHtml(contact.mapEmbedUrl.trim())}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="FEKRA Academy Map"></iframe>`;
     }
   }
 
+  function setupScrollEffects() {
+    const onScroll = () => {
+      const y = window.scrollY || window.pageYOffset || 0;
+      if (els.siteHeader) {
+        els.siteHeader.classList.toggle('is-scrolled', y > 36);
+      }
+      if (els.scrollProgress) {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, (y / docH) * 100) : 0;
+        els.scrollProgress.style.width = `${pct}%`;
+      }
+      if (els.heroParallaxBg && y < 900) {
+        els.heroParallaxBg.style.transform = `translate3d(0, ${Math.round(y * 0.14)}px, 0)`;
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  function observeReveals() {
+    const nodes = document.querySelectorAll('.reveal, .mask-reveal');
+    if (!('IntersectionObserver' in window)) {
+      nodes.forEach(n => n.classList.add('in-view'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    nodes.forEach(n => observer.observe(n));
+  }
+
   function applyLanguage(lang) {
     currentLang = lang === 'ar' ? 'ar' : 'en';
-    const isAr = currentLang === 'ar';
     document.documentElement.lang = currentLang;
-    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
 
-    try {
-      localStorage.setItem(STORAGE_LANG_KEY, currentLang);
-    } catch (_) {}
+    try { localStorage.setItem(STORAGE_LANG_KEY, currentLang); } catch (_) {}
 
     const t = getPack();
     document.querySelectorAll('[data-t]').forEach(el => {
@@ -224,7 +341,38 @@
       if (t[key] !== undefined) el.setAttribute('placeholder', t[key]);
     });
 
+    animateHeroHeadline();
     renderDynamicSections();
+    observeReveals();
+  }
+
+  function openProgramModal(programId) {
+    const t = getPack();
+    const prog = Array.isArray(t.programs) ? t.programs.find(p => p.id === programId) : null;
+    if (!prog || !els.programModal) return;
+
+    els.pmImage.src = prog.image;
+    els.pmImage.alt = prog.imageAlt || prog.title;
+    els.pmBadge.textContent = prog.badge;
+    els.pmTitle.textContent = prog.title;
+    els.pmOverview.textContent = prog.overview || prog.shortDesc;
+    els.pmTopics.innerHTML = (prog.topics || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
+    els.pmRegisterBtn.setAttribute('data-program', prog.title);
+    els.programModal.hidden = false;
+  }
+
+  function closeProgramModal() {
+    if (els.programModal) els.programModal.hidden = true;
+  }
+
+  function scrollToProgramRegistration(programName) {
+    if (els.regProgram && programName) els.regProgram.value = programName;
+    if (els.regConfirmation && !els.regConfirmation.hidden && els.regForm) {
+      els.regConfirmation.hidden = true;
+      els.regForm.hidden = false;
+    }
+    const regSection = document.getElementById('registration');
+    if (regSection) regSection.scrollIntoView({ behavior: 'smooth' });
   }
 
   function isMinorLearner() {
@@ -239,9 +387,7 @@
     if (!errEl) return;
     errEl.textContent = message || '';
     const fieldWrap = errEl.closest('.form-field');
-    if (fieldWrap) {
-      fieldWrap.classList.toggle('has-error', Boolean(message));
-    }
+    if (fieldWrap) fieldWrap.classList.toggle('has-error', Boolean(message));
   }
 
   function validateRegistrationForm() {
@@ -261,32 +407,26 @@
       setFieldError('studentName', isAr ? 'يرجى إدخال اسم الطالب الكامل.' : 'Please enter the student’s full name.');
       valid = false;
     }
-
     if (!els.regAge.value || isNaN(ageNum) || ageNum < 4 || ageNum > 99) {
       setFieldError('age', isAr ? 'يرجى إدخال عمر صحيح (4 - 99).' : 'Please enter a valid age (4 - 99).');
       valid = false;
     }
-
     if (!educationLevel) {
       setFieldError('educationLevel', isAr ? 'يرجى اختيار المرحلة التعليمية.' : 'Please select an education level.');
       valid = false;
     }
-
     if (!program) {
       setFieldError('program', isAr ? 'يرجى اختيار البرنامج.' : 'Please choose a program.');
       valid = false;
     }
-
     if (isMinorLearner() && parentContact.length < 5) {
       setFieldError('parentContact', isAr ? 'بيانات ولي الأمر مطلوبة للمتعلمين دون 18 عاماً.' : 'Parent/guardian contact is required for learners under 18.');
       valid = false;
     }
-
     if (!preferredSchedule) {
       setFieldError('preferredSchedule', isAr ? 'يرجى اختيار الجدول المفضل.' : 'Please choose a preferred schedule.');
       valid = false;
     }
-
     return valid;
   }
 
@@ -320,9 +460,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-    } catch (_) {
-      // Static / offline preview still confirms cleanly from local save
-    }
+    } catch (_) {}
 
     const isAr = currentLang === 'ar';
     if (els.regSummaryBox) {
@@ -348,28 +486,57 @@
     els.regConfirmation.hidden = false;
   }
 
-  function setupScrollReveal() {
-    const nodes = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      nodes.forEach(n => n.classList.add('in-view'));
+  async function handleNewsletterSubmit(e) {
+    e.preventDefault();
+    const t = getPack();
+    const email = (els.newsletterEmail ? els.newsletterEmail.value : '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (els.newsletterFeedback) els.newsletterFeedback.textContent = t.newsletterError;
       return;
     }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          observer.unobserve(entry.target);
-        }
+
+    try {
+      const list = JSON.parse(localStorage.getItem(STORAGE_NEWSLETTER_KEY) || '[]');
+      if (Array.isArray(list) && !list.includes(email)) {
+        list.push(email);
+        localStorage.setItem(STORAGE_NEWSLETTER_KEY, JSON.stringify(list));
+      }
+    } catch (_) {}
+
+    try {
+      await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, lang: currentLang })
       });
-    }, { threshold: 0.1 });
-    nodes.forEach(n => observer.observe(n));
+    } catch (_) {}
+
+    if (els.newsletterFeedback) els.newsletterFeedback.textContent = t.newsletterSuccess;
+    if (els.newsletterForm) els.newsletterForm.reset();
+  }
+
+  function updateCarouselDots() {
+    if (!els.testimonialsTrack || !els.testimonialsDots) return;
+    const cards = els.testimonialsTrack.querySelectorAll('.testimonial-card');
+    if (cards.length === 0) return;
+    const trackRect = els.testimonialsTrack.getBoundingClientRect();
+    let activeIdx = 0;
+    let bestDist = Infinity;
+    cards.forEach((card, idx) => {
+      const dist = Math.abs(card.getBoundingClientRect().left - trackRect.left);
+      if (dist < bestDist) {
+        bestDist = dist;
+        activeIdx = idx;
+      }
+    });
+    els.testimonialsDots.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === activeIdx);
+    });
   }
 
   function bindEvents() {
     if (els.langToggleBtn) {
-      els.langToggleBtn.addEventListener('click', () => {
-        applyLanguage(currentLang === 'en' ? 'ar' : 'en');
-      });
+      els.langToggleBtn.addEventListener('click', () => applyLanguage(currentLang === 'en' ? 'ar' : 'en'));
     }
 
     if (els.mobileMenuBtn && els.mobileDrawer) {
@@ -378,7 +545,6 @@
         els.mobileDrawer.hidden = isOpen;
         els.mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
       });
-
       els.mobileDrawer.addEventListener('click', (e) => {
         if (e.target.closest('a')) {
           els.mobileDrawer.hidden = true;
@@ -387,26 +553,67 @@
       });
     }
 
-    // Program cards & seasonal CTAs pre-select the program and scroll to registration
     document.addEventListener('click', (e) => {
-      const btn = e.target.closest('.select-program-btn');
-      if (!btn) return;
-      const programVal = btn.getAttribute('data-program');
-      if (els.regProgram && programVal) {
-        els.regProgram.value = programVal;
+      const techTrigger = e.target.closest('[data-tech-id]');
+      if (techTrigger) {
+        activeTechId = techTrigger.getAttribute('data-tech-id');
+        renderTechModule(getPack().techItems);
+        return;
       }
-      if (els.regConfirmation && !els.regConfirmation.hidden && els.regForm) {
-        els.regConfirmation.hidden = true;
-        els.regForm.hidden = false;
+
+      const exploreBtn = e.target.closest('.explore-program-btn');
+      if (exploreBtn) {
+        openProgramModal(exploreBtn.getAttribute('data-program-id'));
+        return;
       }
-      const regSection = document.getElementById('registration');
-      if (regSection) regSection.scrollIntoView({ behavior: 'smooth' });
+
+      const selectProgBtn = e.target.closest('.select-program-btn');
+      if (selectProgBtn) {
+        scrollToProgramRegistration(selectProgBtn.getAttribute('data-program'));
+      }
     });
 
-    if (els.regForm) {
-      els.regForm.addEventListener('submit', handleRegistrationSubmit);
+    if (els.pmClose) els.pmClose.addEventListener('click', closeProgramModal);
+    if (els.programModal) {
+      els.programModal.addEventListener('click', (e) => {
+        if (e.target === els.programModal) closeProgramModal();
+      });
+    }
+    if (els.pmRegisterBtn) {
+      els.pmRegisterBtn.addEventListener('click', () => {
+        const prog = els.pmRegisterBtn.getAttribute('data-program');
+        closeProgramModal();
+        scrollToProgramRegistration(prog);
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && els.programModal && !els.programModal.hidden) {
+        closeProgramModal();
+      }
+    });
+
+    // Testimonial carousel arrows & dots
+    const scrollCarousel = (dir) => {
+      if (!els.testimonialsTrack) return;
+      const card = els.testimonialsTrack.querySelector('.testimonial-card');
+      const step = card ? card.offsetWidth + 20 : 320;
+      const multiplier = currentLang === 'ar' ? -dir : dir;
+      els.testimonialsTrack.scrollBy({ left: multiplier * step, behavior: 'smooth' });
+    };
+    if (els.testimonialPrev) els.testimonialPrev.addEventListener('click', () => scrollCarousel(-1));
+    if (els.testimonialNext) els.testimonialNext.addEventListener('click', () => scrollCarousel(1));
+    if (els.testimonialsTrack) els.testimonialsTrack.addEventListener('scroll', updateCarouselDots, { passive: true });
+    if (els.testimonialsDots) {
+      els.testimonialsDots.addEventListener('click', (e) => {
+        const dot = e.target.closest('.carousel-dot');
+        if (!dot || !els.testimonialsTrack) return;
+        const idx = Number(dot.getAttribute('data-slide'));
+        const card = els.testimonialsTrack.querySelectorAll('.testimonial-card')[idx];
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+      });
     }
 
+    if (els.regForm) els.regForm.addEventListener('submit', handleRegistrationSubmit);
     if (els.regResetBtn && els.regForm && els.regConfirmation) {
       els.regResetBtn.addEventListener('click', () => {
         els.regForm.reset();
@@ -414,19 +621,16 @@
         els.regForm.hidden = false;
       });
     }
+    if (els.newsletterForm) els.newsletterForm.addEventListener('submit', handleNewsletterSubmit);
   }
 
   function init() {
-    if (els.footerYear) {
-      els.footerYear.textContent = String(new Date().getFullYear());
-    }
+    if (els.footerYear) els.footerYear.textContent = String(new Date().getFullYear());
     let savedLang = 'en';
-    try {
-      savedLang = localStorage.getItem(STORAGE_LANG_KEY) || 'en';
-    } catch (_) {}
+    try { savedLang = localStorage.getItem(STORAGE_LANG_KEY) || 'en'; } catch (_) {}
     applyLanguage(savedLang);
     bindEvents();
-    setupScrollReveal();
+    setupScrollEffects();
   }
 
   if (document.readyState === 'loading') {

@@ -2,15 +2,13 @@
  * FEKRA – Learning & Technology Academy
  * Editable Content, Course Information, Placeholders & Bilingual Configuration (EN / AR)
  *
- * Replace any placeholder values below (marked with [Placeholder]) with official academy details.
+ * Replace any placeholder values (marked with [Placeholder]) with official academy details.
  */
 window.FEKRA_CONFIG = {
   // Configurable WhatsApp contact number (digits only with country code, e.g., '96170000000')
-  // Leave as placeholder until official number is configured.
   whatsappNumber: '000000000000',
-  whatsappPlaceholderMode: true,
 
-  // Editable Contact & Location Placeholders (not invented)
+  // Editable Contact & Location Placeholders (never fabricated)
   contact: {
     phoneDisplay: '[Phone Number Placeholder]',
     emailDisplay: '[Email Address Placeholder]',
@@ -18,7 +16,7 @@ window.FEKRA_CONFIG = {
     addressAr: '[عنوان الأكاديمية التفصيلي، المدينة – قابل للتعديل]',
     hoursEn: '[Opening Hours Placeholder – e.g., Mon–Sat: HH:MM – HH:MM]',
     hoursAr: '[ساعات العمل – مثال: الإثنين–السبت: 00:00 – 00:00]',
-    mapEmbedUrl: '', // Paste Google Maps iframe embed src URL when ready
+    mapEmbedUrl: '',
     social: {
       instagram: '#contact',
       facebook: '#contact',
@@ -27,7 +25,6 @@ window.FEKRA_CONFIG = {
     }
   },
 
-  // Bilingual UI & Section Content
   translations: {
     en: {
       brandName: 'FEKRA',
@@ -35,7 +32,7 @@ window.FEKRA_CONFIG = {
       tagline: 'EVERY GREAT FUTURE STARTS WITH AN IDEA.',
       langToggle: 'العربية',
 
-      // Navigation
+      // 01. Header
       navHome: 'Home',
       navAbout: 'About',
       navPrograms: 'Programs',
@@ -45,7 +42,7 @@ window.FEKRA_CONFIG = {
       navTracker: 'Student Tracker',
       navRegister: 'Register Now',
 
-      // Hero
+      // 02. Hero
       heroEyebrow: 'LEARNING & TECHNOLOGY ACADEMY',
       heroHeadline: 'Think. Learn. Create. Grow.',
       heroSupporting:
@@ -53,6 +50,8 @@ window.FEKRA_CONFIG = {
       heroExploreBtn: 'Explore Programs',
       heroRegisterBtn: 'Register Now',
       heroTaglineLabel: 'Every great future starts with an idea.',
+      heroFloatLabel: 'INTEGRATED ACADEMY',
+      heroFloatText: 'Children • Teens • University • Adults',
       heroStat1Title: '4 Core Tracks',
       heroStat1Sub: 'Kids to Professional',
       heroStat2Title: 'Small Groups',
@@ -60,20 +59,23 @@ window.FEKRA_CONFIG = {
       heroStat3Title: 'AR / EN',
       heroStat3Sub: 'Bilingual Environment',
 
-      // About
+      // 03. About FEKRA
       aboutEyebrow: 'ABOUT FEKRA',
-      aboutTitle: 'An Academic & Technology Institution Built for Modern Thinkers',
+      aboutTitle: 'More Than Learning. A World of Possibilities.',
       aboutLead:
-        'FEKRA is a comprehensive educational institution serving children, teenagers, university students, and adults. We unite strong academic foundations, structured study skills, visual creativity, and modern technology under one roof.',
+        'FEKRA is a comprehensive educational institution serving children, teenagers, university students, and adults—uniting academic tutoring, study skills, creative education, graphic design, programming, and digital technology.',
       aboutPhilosophyTitle: 'Educational Philosophy',
       aboutPhilosophyText:
-        'Learning thrives when curiosity meets structure. We pair clear conceptual understanding with hands-on projects so learners build lasting confidence and independent thinking.',
-      aboutMissionTitle: 'Our Mission',
+        'Curiosity flourishes inside clear structure. We pair conceptual mastery with hands-on creation so every learner develops independent, resilient thinking.',
+      aboutMissionTitle: 'Mission',
       aboutMissionText:
-        'To empower learners across every stage with disciplined academic support, creative fluency, and practical digital skills tailored to their individual pace.',
-      aboutVisionTitle: 'Our Vision',
+        'To empower learners at every stage with focused academic support, visual creativity, and practical digital fluency at their own pace.',
+      aboutVisionTitle: 'Vision',
       aboutVisionText:
-        'To stand as a trusted regional benchmark in integrated education—where academic rigor and technological fluency grow side by side.',
+        'To serve as a trusted benchmark in modern integrated education where academic discipline and future technology evolve together.',
+      aboutValuesTitle: 'Core Values',
+      aboutValuesText:
+        'Intellectual curiosity, clarity of craft, ethical technology use, and genuine care for measurable student growth.',
       pillar1Title: 'Quality Education',
       pillar1Desc: 'Structured curricula, clear methodology, and continuous assessment focused on genuine mastery.',
       pillar2Title: 'Creativity',
@@ -81,155 +83,165 @@ window.FEKRA_CONFIG = {
       pillar3Title: 'Future Skills',
       pillar3Desc: 'Programming, digital literacy, robotics, and AI readiness designed for tomorrow’s landscape.',
 
-      // Programs
+      // 04. Our Programs
       programsEyebrow: 'OUR PROGRAMS',
-      programsTitle: 'Structured Pathways for Every Stage of Learning',
+      programsTitle: 'Explore. Discover. Develop Your Potential.',
       programsSubtitle:
-        'Four focused tracks designed for children, teenagers, university students, and adult learners.',
-      programEnrollBtn: 'Select Program',
+        'Four distinct learning identities tailored for children, teenagers, university learners, and professionals.',
+      programExploreBtn: 'Explore Program',
+      programRegisterDirectBtn: 'Register in This Program',
       programs: [
         {
           id: 'fekra-kids',
-          badge: 'Ages & School Foundations',
+          variant: 'kids',
+          badge: 'Ages & Foundations',
           title: 'FEKRA KIDS',
-          subtitle: 'Foundational Academics & Early Innovation',
-          description:
-            'A balanced program nurturing strong school performance alongside curiosity in coding, robotics, and creative thinking.',
+          image: 'images/fekra-kids.jpg',
+          imageAlt: 'Young learners building robotics and solving academic challenges at FEKRA Kids',
+          shortDesc: 'Academic tutoring, reading, writing, mathematics, study skills, robotics, coding, and creative learning.',
+          overview: 'Designed to build unshakeable school foundations while sparking early curiosity in logic, engineering, and creative problem-solving.',
           topics: [
-            'Academic tutoring & core subjects',
-            'Reading, writing & mathematics',
-            'Guided study skills & habits',
+            'Academic tutoring & homework guidance',
+            'Reading, writing & mathematics fluency',
+            'Organized study skills & focus habits',
             'Introductory robotics, coding & creative learning'
           ]
         },
         {
           id: 'fekra-digital',
-          badge: 'Tech & Engineering Track',
+          variant: 'digital',
+          badge: 'Technology & Systems',
           title: 'FEKRA DIGITAL',
-          subtitle: 'Programming, Robotics & AI Literacy',
-          description:
-            'Practical technology education building real fluency in software logic, hardware systems, and responsible artificial intelligence.',
+          image: 'images/fekra-tech.jpg',
+          imageAlt: 'Learners building code and robotics circuits in FEKRA Digital lab',
+          shortDesc: 'Programming, artificial intelligence, robotics, computer skills, and digital literacy.',
+          overview: 'Equips teenagers and aspiring technologists with authentic computational thinking, hardware prototyping, and smart AI literacy.',
           topics: [
-            'Structured programming foundations',
+            'Structured programming & algorithms',
             'Artificial intelligence concepts & literacy',
-            'Hands-on robotics engineering',
-            'Computer skills & digital literacy'
+            'Applied robotics & sensor logic',
+            'Essential computer skills & digital literacy'
           ]
         },
         {
           id: 'fekra-creative',
-          badge: 'Design & Visual Arts',
+          variant: 'creative',
+          badge: 'Studio & Visual Craft',
           title: 'FEKRA CREATIVE',
-          subtitle: 'Graphic Design & Visual Communication',
-          description:
-            'Studio-inspired training in visual composition, industry design tools, and compelling brand communication.',
+          image: 'images/fekra-creative.jpg',
+          imageAlt: 'Graphic design studio desk with vector layouts and color palettes at FEKRA Creative',
+          shortDesc: 'Graphic design, Photoshop, Illustrator, branding, and visual communication.',
+          overview: 'A studio-oriented track teaching visual hierarchy, Adobe creative workflows, brand architecture, and portfolio craft.',
           topics: [
-            'Adobe Photoshop & Illustrator workflows',
+            'Adobe Photoshop & image compositing',
+            'Adobe Illustrator & vector geometry',
             'Branding & visual identity systems',
-            'Visual communication & layout craft',
-            'Creative project exploration'
+            'Visual communication & design critique'
           ]
         },
         {
           id: 'fekra-professional',
+          variant: 'professional',
           badge: 'University & Career',
           title: 'FEKRA PROFESSIONAL',
-          subtitle: 'Advanced Academic & Career Acceleration',
-          description:
-            'Focused, high-standard mentorship for university learners and adults advancing their technical and design capabilities.',
+          image: 'images/fekra-hero.jpg',
+          imageAlt: 'University learners and mentors collaborating in FEKRA Professional track',
+          shortDesc: 'University-level programming support, graphic design training, digital skills, and professional development.',
+          overview: 'Targeted mentorship for university students and adult professionals seeking advanced technical depth and career-ready fluency.',
           topics: [
             'University-level programming support',
-            'Applied graphic design training',
+            'Applied graphic design & brand training',
             'Modern workplace digital skills',
             'Structured professional development'
           ]
         }
       ],
 
-      // Academic Support
+      // 05. Academic Support
       academicEyebrow: 'ACADEMIC SUPPORT',
-      academicTitle: 'Structured Guidance That Builds Academic Confidence',
+      academicTitle: 'Build Strong Foundations. Achieve More.',
       academicDesc:
-        'We help students strengthen core concepts, organize their study routines, and prepare calmly for school assessments.',
+        'Calm, methodical academic guidance that strengthens subject comprehension, sharpens study organization, and prepares learners for every exam.',
       academicItems: [
-        { title: 'School Tutoring', desc: 'Guided instruction aligned with school subjects and individual pace.' },
-        { title: 'Homework Support', desc: 'Daily structured supervision to reinforce understanding and independence.' },
-        { title: 'Subject Reinforcement', desc: 'Targeted revision to close foundational gaps before they compound.' },
-        { title: 'Exam Preparation', desc: 'Practice strategies, time management, and mock assessment readiness.' },
-        { title: 'Reading & Writing', desc: 'Comprehension, expression, and structured literacy across languages.' },
-        { title: 'Mathematics', desc: 'Conceptual clarity, logical reasoning, and confident problem-solving.' },
-        { title: 'Study Planning', desc: 'Actionable schedules, note-taking habits, and sustained focus skills.' }
+        { num: '01', title: 'School Tutoring', desc: 'Guided instruction tailored to core school subjects and individual pace.' },
+        { num: '02', title: 'Homework Support', desc: 'Daily structured supervision to reinforce understanding and independent habits.' },
+        { num: '03', title: 'Subject Reinforcement', desc: 'Targeted revision that closes conceptual gaps before they accumulate.' },
+        { num: '04', title: 'Exam Preparation', desc: 'Calm mock assessments, revision strategies, and confident test readiness.' },
+        { num: '05', title: 'Reading and Writing', desc: 'Literacy fluency, structured expression, and analytical comprehension.' },
+        { num: '06', title: 'Mathematics', desc: 'Logical reasoning, clear step-by-step foundations, and problem mastery.' },
+        { num: '07', title: 'Study Planning', desc: 'Practical weekly study blueprints and effective note-taking methods.' },
+        { num: '08', title: 'Time Management & Agenda Skills', desc: 'Actionable agenda habits that build discipline, balance, and focus.' }
       ],
 
-      // Technology & Innovation
+      // 06. Technology & Innovation
       techEyebrow: 'TECHNOLOGY & INNOVATION',
-      techTitle: 'From First Logic Blocks to Real-World Software & AI',
+      techTitle: 'Understand Technology. Shape the Future.',
       techDesc:
-        'Learners move beyond passive screen use to become builders—experimenting with code, robotics hardware, web systems, and artificial intelligence.',
+        'Inside our technology studio, learners transition from passive consumers to thoughtful builders—exploring software, hardware, and intelligent systems.',
       techItems: [
-        { tag: 'Visual Logic', title: 'Scratch Programming', desc: 'Interactive logic, storytelling, and algorithmic fundamentals for young creators.' },
-        { tag: 'Core Language', title: 'Python Development', desc: 'Clean syntax, problem solving, data logic, and structured software scripting.' },
-        { tag: 'Web Craft', title: 'Web Development', desc: 'Modern HTML, CSS, JavaScript, and responsive interface architecture.' },
-        { tag: 'Hardware', title: 'Robotics Engineering', desc: 'Sensors, actuators, mechanical logic, and applied engineering challenges.' },
-        { tag: 'Future Ready', title: 'AI Literacy', desc: 'Understanding how intelligent systems work, prompt thinking, and ethical use.' },
-        { tag: 'Hands-On', title: 'Practical Tech Workshops', desc: 'Project-based lab sessions where ideas turn into working prototypes.' }
+        { id: 'coding', tag: 'FOUNDATION', title: 'Coding', desc: 'Algorithmic thinking, logic structures, and clean problem decomposition across levels.' },
+        { id: 'scratch', tag: 'CREATIVE LOGIC', title: 'Scratch', desc: 'Interactive visual programming for young minds to build stories, simulations, and games.' },
+        { id: 'python', tag: 'CORE LANGUAGE', title: 'Python', desc: 'Readable, industry-standard programming for data logic, automation, and software foundations.' },
+        { id: 'web', tag: 'INTERFACE CRAFT', title: 'Web Development', desc: 'Semantic HTML, modern responsive CSS, and interactive JavaScript architecture.' },
+        { id: 'robotics', tag: 'HARDWARE LAB', title: 'Robotics', desc: 'Microcontrollers, sensors, mechanical assembly, and autonomous problem solving.' },
+        { id: 'ai', tag: 'SMART SYSTEMS', title: 'AI Literacy', desc: 'Understanding machine intelligence, responsible usage, and critical evaluation.' },
+        { id: 'workshops', tag: 'APPLIED LABS', title: 'Practical Technology Workshops', desc: 'Focused hands-on sessions turning theoretical ideas into working prototypes.' }
       ],
 
-      // Graphic Design & Creative Learning
+      // 07. Graphic Design & Creative Learning
       creativeEyebrow: 'GRAPHIC DESIGN & CREATIVE LEARNING',
-      creativeTitle: 'Visual Thinking, Design Craft & Portfolio Readiness',
+      creativeTitle: 'Turn Your Ideas Into Visual Experiences.',
       creativeDesc:
-        'Our creative studio tracks cultivate taste, precision, and practical mastery of industry-standard design workflows.',
+        'An artistic studio environment where precision tools meet thoughtful visual storytelling and real portfolio creation.',
+      creativeShowcaseTitle1: 'Visual Identity Specimen',
+      creativeShowcaseSub1: 'Logo systems, grids & typography',
+      creativeShowcaseTitle2: 'Editorial & Campaign Craft',
+      creativeShowcaseSub2: 'Digital layouts & brand consistency',
       creativeItems: [
-        { title: 'Adobe Photoshop', desc: 'Photo retouching, compositing, typography, and raster visual production.' },
-        { title: 'Adobe Illustrator', desc: 'Precision vector illustration, geometry, icon systems, and print-ready artwork.' },
-        { title: 'Branding & Visual Identity', desc: 'Logo architecture, color palettes, typography systems, and brand guidelines.' },
-        { title: 'Social Media Design', desc: 'Cohesive digital campaign visuals crafted for clarity and engagement.' },
-        { title: 'Portfolio Development', desc: 'Curated real-world projects presented with professional polish.' }
+        { num: '01', title: 'Photoshop', desc: 'Compositing, retouching, color grading, and high-craft raster production.' },
+        { num: '02', title: 'Illustrator', desc: 'Precision vector illustration, geometric marks, and print-ready artwork.' },
+        { num: '03', title: 'Branding', desc: 'Strategic brand architecture from conceptual moodboards to complete systems.' },
+        { num: '04', title: 'Visual Identity', desc: 'Typography hierarchies, refined palettes, and memorable visual languages.' },
+        { num: '05', title: 'Social Media Design', desc: 'Cohesive digital storytelling crafted for clarity and visual authority.' },
+        { num: '06', title: 'Portfolio Development', desc: 'Curated real-world case studies prepared for university or creative careers.' }
       ],
 
-      // Seasonal Academy
+      // 08. Seasonal Academy
       seasonalEyebrow: 'SEASONAL ACADEMY',
       seasonalTitle: 'Year-Round Momentum Across Every Season',
       seasonalDesc:
-        'Two distinct seasonal formats designed to match the academic calendar—steady reinforcement during the school year and immersive discovery during summer.',
-      winterLabel: 'ACADEMIC YEAR TRACK',
+        'Two visually distinct seasonal pathways structured around the rhythm of the academic year.',
+      winterLabel: 'TERM-TIME STRUCTURE',
       winterTitle: 'WINTER ACADEMY',
       winterDesc:
-        'Regular academic support, structured tutoring, and progressive term-long courses aligned with school schedules.',
+        'Regular academic support, tutoring, study skills, and structured courses aligned smoothly with school terms.',
       winterPoints: [
-        'Weekly school subject tutoring & homework guidance',
-        'Structured multi-week technology & design modules',
-        'Consistent study planning & exam readiness'
+        'Regular academic support across core subjects',
+        'Focused tutoring & guided homework sessions',
+        'Practical study skills, planning & exam readiness',
+        'Structured multi-week courses in tech & design'
       ],
-      winterCta: 'Register for Winter',
-      summerLabel: 'INTENSIVE DISCOVERY',
+      winterCta: 'Register for Winter Academy',
+      summerLabel: 'INTENSIVE EXPLORATION',
       summerTitle: 'SUMMER ACADEMY',
       summerDesc:
-        'Immersive educational camps combining robotics, creative studios, coding sprints, and collaborative hands-on workshops.',
+        'Educational camps, robotics, creative activities, coding, science, and intensive workshops that turn summer into discovery.',
       summerPoints: [
-        'Thematic educational camps & project weeks',
-        'Intensive robotics, coding & creative arts labs',
-        'Team challenges, showcases & practical skill building'
+        'Thematic educational camps & collaborative challenges',
+        'Hands-on robotics, coding & science explorations',
+        'Creative design & visual storytelling studios',
+        'Intensive project workshops & final showcases'
       ],
-      summerCta: 'Register for Summer',
+      summerCta: 'Register for Summer Academy',
 
-      // Why FEKRA
+      // 09. Why FEKRA
       whyEyebrow: 'WHY FEKRA',
-      whyTitle: 'Designed Around Every Learner’s Measurable Growth',
+      whyTitle: 'Learning With Purpose. Growing With Confidence.',
       whySubtitle:
-        'An intentional learning environment focused on attention, application, and transparent progress.',
+        'Every detail of the academy experience is calibrated to support measurable growth and calm confidence.',
       whyItems: [
-        {
-          num: '01',
-          title: 'Small Learning Groups',
-          desc: 'Carefully sized cohorts ensure every student is heard, guided, and actively engaged.'
-        },
-        {
-          num: '02',
-          title: 'Practical Education',
-          desc: 'Concepts are reinforced through labs, exercises, design briefs, and real-world applications.'
-        },
+        { num: '01', title: 'Small Learning Groups', desc: 'Focused cohort sizes ensure every learner is heard, supported, and challenged.' },
+        { num: '02', title: 'Practical Education', desc: 'Concepts become durable skills through real exercises, labs, and creative projects.' },
         {
           num: '03',
           title: 'Personalized Progress Tracking',
@@ -237,24 +249,101 @@ window.FEKRA_CONFIG = {
           linkText: 'Open Student Tracker →',
           linkHref: '/tracker'
         },
+        { num: '04', title: 'Qualified Instructors', desc: 'Dedicated educators and practitioners committed to clarity, patience, and high standards.' },
+        { num: '05', title: 'Programs for Different Ages', desc: 'Thoughtfully paced tracks tailored for kids, teenagers, university students, and adults.' },
+        { num: '06', title: 'Supportive Learning Environment', desc: 'Calm, welcoming architectural spaces designed to inspire focus and curiosity.' }
+      ],
+
+      // 10. Student Projects & Activities
+      galleryEyebrow: 'STUDENT PROJECTS & ACTIVITIES',
+      galleryTitle: 'Inside the FEKRA Learning Experience',
+      gallerySubtitle:
+        'A visual glimpse into hands-on workshops, creative studios, robotics labs, and collaborative learning moments.',
+      galleryItems: [
         {
-          num: '04',
-          title: 'Qualified Instructors',
-          desc: 'Dedicated educators and practitioners committed to clarity, patience, and high standards.'
+          span: 'wide',
+          image: 'images/fekra-hero.jpg',
+          category: 'Educational Experiences',
+          title: 'Mentored Studio Collaboration',
+          caption: 'Small-group academic & technology guidance in calm daylight studios.'
+        },
+        {
+          span: 'tall',
+          image: 'images/fekra-creative.jpg',
+          category: 'Creative Work',
+          title: 'Visual Identity & Layout Craft',
+          caption: 'Geometric vector systems, palettes, and studio portfolio exercises.'
+        },
+        {
+          span: 'standard',
+          image: 'images/fekra-tech.jpg',
+          category: 'Technology Activities',
+          title: 'Robotics & Code Prototyping',
+          caption: 'Microcontroller circuits paired with structured programming labs.'
+        },
+        {
+          span: 'standard',
+          image: 'images/fekra-kids.jpg',
+          category: 'Student Projects',
+          title: 'Foundational STEM Challenges',
+          caption: 'Young learners building logic, numeracy, and mechanical intuition.'
+        },
+        {
+          span: 'wide',
+          image: 'images/fekra-summer.jpg',
+          category: 'Workshops',
+          title: 'Intensive Team Workshops',
+          caption: 'Collaborative robotics testing and seasonal camp showcases.'
+        },
+        {
+          span: 'standard',
+          image: 'images/fekra-about.jpg',
+          category: 'Academic Habits',
+          title: 'Study Planning & Agenda Mastery',
+          caption: 'Structured time management and focused exam preparation.'
         }
       ],
 
-      // Registration
-      regEyebrow: 'ADMISSIONS & ENROLLMENT',
-      regTitle: 'Register at FEKRA Academy',
-      regDesc:
-        'Complete the form below to submit a registration inquiry. All course details and schedules are confirmed directly with our admissions team.',
-      regNoteTitle: 'Clear & Flexible Enrollment',
-      regNoteItems: [
-        'Serving children, teens, university students & adults',
-        'Placement guidance tailored to age & level',
-        'Schedule coordination with family & academic calendar'
+      // 11. Testimonials (Authentic Placeholders Only)
+      testimonialsEyebrow: 'COMMUNITY VOICES',
+      testimonialsTitle: 'Voices From the FEKRA Community',
+      testimonialsSubtitle:
+        'Reserved for authentic, verified student and parent feedback—editable directly in fekra-content.js without fabricated quotes.',
+      testimonials: [
+        {
+          quote: '[Verified Parent Feedback Placeholder — Space reserved for an authentic parent reflection on academic progress, study habits, and academy communication.]',
+          author: '[Parent Name Placeholder]',
+          role: '[Parent / Guardian • Editable Placeholder]'
+        },
+        {
+          quote: '[Verified Student Feedback Placeholder — Space reserved for an authentic learner reflection on coding, robotics, or graphic design workshops.]',
+          author: '[Student Name Placeholder]',
+          role: '[FEKRA Digital / Creative • Editable Placeholder]'
+        },
+        {
+          quote: '[Verified Academic Support Feedback Placeholder — Space reserved for an authentic reflection on exam preparation and personalized follow-up.]',
+          author: '[Student / Parent Name Placeholder]',
+          role: '[Academic Support • Editable Placeholder]'
+        },
+        {
+          quote: '[Verified University / Adult Learner Placeholder — Space reserved for authentic feedback on professional training and mentorship.]',
+          author: '[Learner Name Placeholder]',
+          role: '[FEKRA Professional • Editable Placeholder]'
+        }
       ],
+
+      // 12. Registration
+      regEyebrow: 'ADMISSIONS & ENROLLMENT',
+      regTitle: 'Your Next Chapter Starts Here.',
+      regDesc:
+        'Submit your registration inquiry below. Our admissions team coordinates level placement and confirms schedules directly with each family or learner.',
+      regNoteTitle: 'Simple, Guided Admissions',
+      regNoteItems: [
+        'Open to children, teenagers, university students & adults',
+        'Level-appropriate placement & study consultation',
+        'Direct WhatsApp & phone confirmation with families'
+      ],
+      regDirectWhatsappLabel: 'Prefer direct messaging?',
       fieldStudentName: 'Student Full Name *',
       placeholderStudentName: 'Enter student full name',
       fieldAge: 'Age *',
@@ -289,53 +378,38 @@ window.FEKRA_CONFIG = {
       submitRegBtn: 'Submit Registration',
       regSuccessTitle: 'Registration Inquiry Received',
       regSuccessDesc:
-        'Thank you! Your inquiry has been recorded locally/on the academy server. Our team will confirm availability and details with you shortly.',
+        'Thank you! Your inquiry has been recorded. Our admissions team will follow up directly to confirm schedule availability.',
       regResetBtn: 'Submit Another Inquiry',
       regWhatsappBtn: 'Send Summary via WhatsApp',
 
-      // Testimonials
-      testimonialsEyebrow: 'COMMUNITY VOICES',
-      testimonialsTitle: 'Student & Parent Feedback',
-      testimonialsSubtitle:
-        'Editable placeholder cards reserved for verified student and parent testimonials—never fabricated.',
-      testimonials: [
-        {
-          quote: '[Verified Parent Testimonial Placeholder — Space reserved for an authentic parent review on academic progress and communication.]',
-          author: '[Parent Name Placeholder]',
-          role: '[Parent / Guardian • Editable Field]'
-        },
-        {
-          quote: '[Verified Student Testimonial Placeholder — Space reserved for an authentic learner reflection on coding, robotics, or creative design.]',
-          author: '[Student Name Placeholder]',
-          role: '[Program Participant • Editable Field]'
-        },
-        {
-          quote: '[Verified University / Adult Learner Placeholder — Space reserved for authentic feedback on professional training and mentorship.]',
-          author: '[Learner Name Placeholder]',
-          role: '[FEKRA Professional • Editable Field]'
-        }
-      ],
-
-      // Contact
-      contactEyebrow: 'CONTACT US',
-      contactTitle: 'Connect With FEKRA Academy',
+      // 13. Contact
+      contactEyebrow: 'CONTACT',
+      contactTitle: 'Visit or Connect With FEKRA',
       contactDesc:
-        'Reach out for program guidance, placement questions, or campus visits. Update the placeholders in fekra-content.js with official academy details.',
+        'Use the editable placeholders in fekra-content.js to configure official phone, WhatsApp, campus map embed, opening hours, and social handles.',
       contactPhoneLabel: 'Phone',
       contactEmailLabel: 'Email',
       contactAddressLabel: 'Location',
       contactHoursLabel: 'Opening Hours',
       contactWhatsappBtn: 'Message on WhatsApp',
       contactWhatsappNotice: 'Configurable WhatsApp number in fekra-content.js (placeholder currently active).',
-      mapPlaceholderTitle: 'Interactive Campus Map Placeholder',
+      mapPlaceholderTitle: 'Campus Location Map Placeholder',
       mapPlaceholderDesc: 'Add your Google Maps embed URL in FEKRA_CONFIG.contact.mapEmbedUrl to display the live campus map.',
 
-      // Footer
+      // 14. Footer & Newsletter
+      footerIntro:
+        'A modern learning and technology academy uniting academic rigor, creative design, and future digital skills.',
       footerNavTitle: 'Navigation',
       footerProgramsTitle: 'Programs',
-      footerContactTitle: 'Contact & Hours',
+      footerContactTitle: 'Contact',
+      footerNewsletterTitle: 'Academy Updates',
+      footerNewsletterDesc: 'Subscribe to receive seasonal program dates and workshop announcements.',
+      newsletterPlaceholder: 'Enter your email address',
+      newsletterBtn: 'Subscribe',
+      newsletterSuccess: 'Subscribed! Thank you for joining FEKRA updates.',
+      newsletterError: 'Please enter a valid email address.',
       footerRights: 'FEKRA – Learning & Technology Academy. All rights reserved.',
-      footerEditableNote: 'Editable content & configurable details powered by fekra-content.js'
+      footerEditableNote: 'Editable content & configurable settings in fekra-content.js'
     },
 
     ar: {
@@ -344,7 +418,7 @@ window.FEKRA_CONFIG = {
       tagline: 'كل مستقبل عظيم يبدأ بفكرة.',
       langToggle: 'English',
 
-      // Navigation
+      // 01. Header
       navHome: 'الرئيسية',
       navAbout: 'عن فِكرة',
       navPrograms: 'البرامج',
@@ -354,7 +428,7 @@ window.FEKRA_CONFIG = {
       navTracker: 'متابعة الطلاب',
       navRegister: 'سجّل الآن',
 
-      // Hero
+      // 02. Hero
       heroEyebrow: 'أكاديمية التعلم والتكنولوجيا',
       heroHeadline: 'فكّر. تعلّم. أبدع. انمُ.',
       heroSupporting:
@@ -362,208 +436,300 @@ window.FEKRA_CONFIG = {
       heroExploreBtn: 'استكشف البرامج',
       heroRegisterBtn: 'سجّل الآن',
       heroTaglineLabel: 'كل مستقبل عظيم يبدأ بفكرة.',
-      heroStat1Title: '٤ مسارات متخصصة',
-      heroStat1Sub: 'من الأطفال إلى الاحتراف',
+      heroFloatLabel: 'أكاديمية متكاملة',
+      heroFloatText: 'الأطفال • اليافعون • الجامعات • البالغون',
+      heroStat1Title: '٤ مسارات رئيسية',
+      heroStat1Sub: 'من التأسيس إلى الاحتراف',
       heroStat2Title: 'مجموعات صغيرة',
       heroStat2Sub: 'متابعة فردية دقيقة',
       heroStat3Title: 'عربي / إنجليزي',
       heroStat3Sub: 'بيئة تعليمية ثنائية اللغة',
 
-      // About
+      // 03. About FEKRA
       aboutEyebrow: 'عن أكاديمية فِكرة',
-      aboutTitle: 'مؤسسة تعليمية وتكنولوجية مصممة لبناء جيل مفكر ومبدع',
+      aboutTitle: 'أكثر من مجرد تعلم. عالم من الإمكانات.',
       aboutLead:
-        'فِكرة مؤسسة تعليمية شاملة تخدم الأطفال واليافعين وطلاب الجامعات والبالغين، وتجمع بين الدعم الأكاديمي الرصين ومهارات الدراسة والتصميم الإبداعي والبرمجة والتكنولوجيا الرقمية.',
+        'فِكرة مؤسسة تعليمية شاملة تخدم الأطفال واليافعين وطلاب الجامعات والبالغين، وتجمع بين التقوية الأكاديمية ومهارات الدراسة والتعليم الإبداعي والتصميم الجرافيكي والبرمجة والتكنولوجيا الرقمية.',
       aboutPhilosophyTitle: 'الفلسفة التعليمية',
       aboutPhilosophyText:
-        'ينمو التعلم الحقيقي عندما يلتقي الفضول بالمنهجية الواضحة. نربط الفهم العميق بالتطبيق العملي لبناء الثقة والاستقلالية في التفكير.',
+        'يزدهر الفضول حين يلتقي بالمنهجية الواضحة. نربط الفهم العميق بالتطبيق العملي لبناء تفكير مستقل وواثق.',
       aboutMissionTitle: 'رسالتنا',
       aboutMissionText:
-        'تمكين المتعلمين في مختلف المراحل عبر دعم أكاديمي منظم، وإتقان إبداعي، ومهارات رقمية عملية تتناسب مع قدرات كل طالب.',
+        'تمكين المتعلمين في كل مرحلة بدعم أكاديمي منظم وإبداع بصري وإتقان رقمي عملي يلائم وتيرة كل متعلم.',
       aboutVisionTitle: 'رؤيتنا',
       aboutVisionText:
-        'أن نكون مرجعاً تعليمياً موثوقاً يجمع بين الجودة الأكاديمية والابتكار التكنولوجي في تجربة تعليمية حديثة.',
+        'أن نكون نموذجاً موثوقاً في التعليم الحديث المتكامل حيث يتكامل الرسوخ الأكاديمي مع مهارات المستقبل.',
+      aboutValuesTitle: 'قيمنا',
+      aboutValuesText:
+        'الشغف بالمعرفة، إتقان الحرفة، الاستخدام الواعي للتكنولوجيا، والاهتمام الحقيقي بتطور كل طالب.',
       pillar1Title: 'تعليم عالي الجودة',
-      pillar1Desc: 'مناهج منظمة وأساليب تدريس واضحة وتقييم مستمر يركز على الفهم الحقيقي.',
-      pillar2Title: 'الإبداع والابتكار',
-      pillar2Desc: 'توظيف التفكير التصميمي والتعبير البصري وحل المشكلات في كل مسار.',
+      pillar1Desc: 'مناهج منظمة وأساليب واضحة وتقييم مستمر يركز على الفهم الحقيقي.',
+      pillar2Title: 'الإبداع',
+      pillar2Desc: 'التفكير التصميمي والتعبير البصري وحل المشكلات في صميم كل تجربة.',
       pillar3Title: 'مهارات المستقبل',
-      pillar3Desc: 'إعداد عملي في البرمجة والروبوتات والمهارات الرقمية والوعي بالذكاء الاصطناعي.',
+      pillar3Desc: 'إعداد عملي في البرمجة والروبوتات والثقافة الرقمية والذكاء الاصطناعي.',
 
-      // Programs
-      programsEyebrow: 'برامجنا التعليمية',
-      programsTitle: 'مسارات متدرجة لكل مرحلة عمرية وتعليمية',
+      // 04. Our Programs
+      programsEyebrow: 'برامجنا',
+      programsTitle: 'استكشف. اكتشف. طوّر إمكاناتك.',
       programsSubtitle:
-        'أربعة برامج رئيسية مصممة للأطفال واليافعين وطلاب الجامعات والمهنيين.',
-      programEnrollBtn: 'اختر هذا البرنامج',
+        'أربعة مسارات ذات شخصية متفردة مصممة للأطفال واليافعين وطلاب الجامعات والمهنيين.',
+      programExploreBtn: 'استكشف البرنامج',
+      programRegisterDirectBtn: 'سجّل في هذا البرنامج',
       programs: [
         {
           id: 'fekra-kids',
-          badge: 'التأسيس والمرحلة المدرسية',
+          variant: 'kids',
+          badge: 'التأسيس والأعمار المبكرة',
           title: 'FEKRA KIDS',
-          subtitle: 'التأسيس الأكاديمي والابتكار المبكر',
-          description:
-            'برنامج متوازن يعزز التفوق الدراسي بالتوازي مع تنمية الفضول في البرمجة والروبوتات والتفكير الإبداعي.',
+          image: 'images/fekra-kids.jpg',
+          imageAlt: 'أطفال يتعلمون الروبوتات والمهارات الأساسية في برنامج FEKRA Kids',
+          shortDesc: 'دروس تقوية، قراءة وكتابة، رياضيات، مهارات دراسة، روبوتات، برمجة، وتعلم إبداعي.',
+          overview: 'مصمم لبناء أساس دراسي متين بالتوازي مع تنمية الشغف بالمنطق والروبوتات والتفكير الإبداعي المبكر.',
           topics: [
-            'دروس التقوية والدعم الدراسي',
-            'القراءة والكتابة والرياضيات',
-            'تنمية مهارات الدراسة والتنظيم',
-            'مبادئ الروبوتات والبرمجة والتعلم الإبداعي'
+            'الدعم الدراسي ومتابعة الواجبات',
+            'القراءة والكتابة وإتقان الرياضيات',
+            'مهارات التنظيم والدراسة الفعالة',
+            'مدخل إلى الروبوتات والبرمجة والتعلم الإبداعي'
           ]
         },
         {
           id: 'fekra-digital',
-          badge: 'المسار التقني والهندسي',
+          variant: 'digital',
+          badge: 'التكنولوجيا والأنظمة',
           title: 'FEKRA DIGITAL',
-          subtitle: 'البرمجة والروبوتات والذكاء الاصطناعي',
-          description:
-            'تعليم تكنولوجي عملي يبني فهماً حقيقياً لمنطق البرمجة والأنظمة الذكية ومهارات الحاسوب الحديثة.',
+          image: 'images/fekra-tech.jpg',
+          imageAlt: 'متعلمون يعملون على البرمجة ودوائر الروبوتات في مختبر FEKRA Digital',
+          shortDesc: 'البرمجة، الذكاء الاصطناعي، الروبوتات، مهارات الحاسوب، والثقافة الرقمية.',
+          overview: 'يؤهل اليافعين والمهتمين بالتقنية ببناء تفكير برمجي حقيقي وتطبيقات الروبوتات والوعي بالذكاء الاصطناعي.',
           topics: [
-            'أساسيات البرمجة المنهجية',
+            'أساسيات البرمجة والخوارزميات',
             'مفاهيم والوعي بالذكاء الاصطناعي',
-            'تطبيقات الروبوتات العملية',
+            'تطبيقات الروبوتات والحساسات',
             'مهارات الحاسوب والثقافة الرقمية'
           ]
         },
         {
           id: 'fekra-creative',
-          badge: 'التصميم والفنون البصرية',
+          variant: 'creative',
+          badge: 'الاستوديو والفن البصري',
           title: 'FEKRA CREATIVE',
-          subtitle: 'التصميم الجرافيكي والتواصل البصري',
-          description:
-            'تدريب عملي على التكوين البصري وأدوات التصميم الاحترافية وبناء الهوية البصرية بأسلوب استوديو حديث.',
+          image: 'images/fekra-creative.jpg',
+          imageAlt: 'استوديو التصميم الجرافيكي والهوية البصرية في FEKRA Creative',
+          shortDesc: 'التصميم الجرافيكي، Photoshop، Illustrator، العلامات التجارية، والتواصل البصري.',
+          overview: 'مسار عملي بأسلوب استوديو لتعلم التكوين البصري وأدوات التصميم الاحترافية وبناء الهويات البصرية.',
           topics: [
-            'برامج Photoshop و Illustrator',
-            'تصميم العلامات التجارية والهوية البصرية',
-            'التواصل البصري وتنسيق المحتوى',
-            'تطوير المشاريع الإبداعية'
+            'Adobe Photoshop ومعالجة الصور',
+            'Adobe Illustrator والرسم المتجهي',
+            'بناء العلامات التجارية والهوية البصرية',
+            'التواصل البصري وتنفيذ المشاريع'
           ]
         },
         {
           id: 'fekra-professional',
-          badge: 'الجامعات والتطوير المهني',
+          variant: 'professional',
+          badge: 'الجامعات والمسار المهني',
           title: 'FEKRA PROFESSIONAL',
-          subtitle: 'الدعم الجامعي والتمكين المهني',
-          description:
-            'إرشاد متخصص لطلاب الجامعات والبالغين لتعزيز قدراتهم البرمجية والتصميمية والرقمية وفق معايير احترافية.',
+          image: 'images/fekra-hero.jpg',
+          imageAlt: 'طلاب جامعات ومدربون يتعاونون في مسار FEKRA Professional',
+          shortDesc: 'دعم البرمجة الجامعية، تدريب التصميم الجرافيكي، المهارات الرقمية، والتطوير المهني.',
+          overview: 'إرشاد متخصص لطلاب الجامعات والمهنيين الساعين إلى عمق تقني وإبداعي يواكب سوق العمل.',
           topics: [
-            'دعم البرمجة على المستوى الجامعي',
-            'تدريب متقدم في التصميم الجرافيكي',
-            'المهارات الرقمية لسوق العمل',
-            'برامج التطوير المهني المستمر'
+            'دعم مواد البرمجة على المستوى الجامعي',
+            'تدريب تطبيقي متقدم في التصميم الجرافيكي',
+            'المهارات الرقمية الحديثة للعمل',
+            'برامج التطوير المهني المنظم'
           ]
         }
       ],
 
-      // Academic Support
+      // 05. Academic Support
       academicEyebrow: 'الدعم الأكاديمي',
-      academicTitle: 'مرافقة دراسية منظمة تبني الثقة والتفوق',
+      academicTitle: 'ابنِ أساساً قوياً. حقّق إنجازاً أكبر.',
       academicDesc:
-        'نساعد الطلبة على ترسيخ المفاهيم الأساسية، وتنظيم روتينهم الدراسي، والاستعداد الهادئ والواثق للاختبارات.',
+        'مرافقة دراسية هادئة ومنهجية ترسخ فهم المواد، وتنظم الوقت والمذاكرة، وتُعدّ الطالب بثقة للاختبارات.',
       academicItems: [
-        { title: 'التقوية المدرسية', desc: 'شرح موجه يواكب المواد الدراسية ويراعي الفروق الفردية.' },
-        { title: 'متابعة الواجبات', desc: 'إشراف يومي منظم يرسخ الفهم ويعزز الاعتماد على النفس.' },
-        { title: 'تعزيز المواد الأساسية', desc: 'مراجعة مستهدفة لمعالجة الفجوات المعرفية مبكراً.' },
-        { title: 'الاستعداد للاختبارات', desc: 'استراتيجيات مراجعة وتدريب على إدارة الوقت ونماذج التقييم.' },
-        { title: 'القراءة والكتابة', desc: 'تطوير الفهم القرائي والتعبير الكتابي السليم.' },
-        { title: 'الرياضيات', desc: 'بناء وضوح المفاهيم والتفكير المنطقي وحل المسائل بثقة.' },
-        { title: 'تخطيط الدراسة', desc: 'جداول مذاكرة عملية ومهارات تدوين الملاحظات والتركيز.' }
+        { num: '01', title: 'التقوية المدرسية', desc: 'شرح منظم يواكب المناهج الدراسية ويراعي وتيرة كل طالب.' },
+        { num: '02', title: 'متابعة الواجبات', desc: 'إشراف يومي هادئ يعزز الفهم والاعتماد على النفس.' },
+        { num: '03', title: 'تعزيز المواد الدراسية', desc: 'مراجعة مركزة لمعالجة نقاط الضعف وبناء التمكن المبكر.' },
+        { num: '04', title: 'الاستعداد للاختبارات', desc: 'استراتيجيات مراجعة ونماذج تدريبية تخفف قلق الامتحانات.' },
+        { num: '05', title: 'القراءة والكتابة', desc: 'تطوير الفهم القرائي ودقة التعبير والمهارات اللغوية.' },
+        { num: '06', title: 'الرياضيات', desc: 'وضوح المفاهيم والتفكير المنطقي وحل المسائل بثبات.' },
+        { num: '07', title: 'تخطيط الدراسة', desc: 'خطط مذاكرة أسبوعية عملية وأساليب تدوين فعالة.' },
+        { num: '08', title: 'إدارة الوقت ومهارات المفكرة', desc: 'عادات تنظيم يومية واستخدام المفكرة الدراسية لانضباط وتوازن أفضل.' }
       ],
 
-      // Technology & Innovation
+      // 06. Technology & Innovation
       techEyebrow: 'التكنولوجيا والابتكار',
-      techTitle: 'من اللبنات البرمجية الأولى إلى تطوير الويب والذكاء الاصطناعي',
+      techTitle: 'افهم التكنولوجيا. اصنع المستقبل.',
       techDesc:
-        'ينتقل المتعلمون من مجرد استخدام الشاشات إلى بناء المشاريع عبر البرمجة والروبوتات وتطوير الويب وورش التكنولوجيا العملية.',
+        'في مختبرات فِكرة التقنية ينتقل المتعلم من مجرد استخدام التكنولوجيا إلى ابتكار البرمجيات والروبوتات والأنظمة الذكية.',
       techItems: [
-        { tag: 'تفكير منطقي', title: 'برمجة Scratch', desc: 'بناء المنطق التفاعلي والقصص والألعاب التعليمية للمبتدئين.' },
-        { tag: 'لغة أساسية', title: 'برمجة Python', desc: 'كتابة شيفرات نظيفة وحل المشكلات وبناء الأساس البرمجي القوي.' },
-        { tag: 'تطوير الويب', title: 'تطوير مواقع الويب', desc: 'أساسيات HTML و CSS و JavaScript وتصميم واجهات متجاوبة.' },
-        { tag: 'أنظمة مدمجة', title: 'الروبوتات الهندسية', desc: 'العمل مع الحساسات والمحركات وتحديات التصميم الهندسي.' },
-        { tag: 'مهارات المستقبل', title: 'الثقافة بالذكاء الاصطناعي', desc: 'فهم آلية عمل الأنظمة الذكية واستخدامها بوعي ومسؤولية.' },
-        { tag: 'تطبيق عملي', title: 'ورش التكنولوجيا التطبيقية', desc: 'جلسات مختبر عملية لتحويل الأفكار إلى نماذج حقيقية.' }
+        { id: 'coding', tag: 'التأسيس', title: 'البرمجة (Coding)', desc: 'التفكير الخوارزمي وبناء المنطق البرمجي وتفكيك المشكلات بأسلوب عملي.' },
+        { id: 'scratch', tag: 'المنطق التفاعلي', title: 'Scratch', desc: 'برمجة مرئية تفاعلية للناشئة لبناء القصص والألعاب والمحاكاة.' },
+        { id: 'python', tag: 'لغة أساسية', title: 'Python', desc: 'لغة برمجة حديثة وواضحة لبناء الأساس البرمجي والتفكير التحليلي.' },
+        { id: 'web', tag: 'بناء الويب', title: 'تطوير الويب', desc: 'تطوير واجهات ومواقع متجاوبة باستخدام HTML و CSS و JavaScript.' },
+        { id: 'robotics', tag: 'مختبر الأجهزة', title: 'الروبوتات', desc: 'العمل على المتحكمات والحساسات والتركيب الميكانيكي والحلول الذكية.' },
+        { id: 'ai', tag: 'الأنظمة الذكية', title: 'الوعي بالذكاء الاصطناعي', desc: 'فهم مبادئ الذكاء الاصطناعي وتوظيفه بوعي ومسؤولية.' },
+        { id: 'workshops', tag: 'تطبيق عملي', title: 'ورش التكنولوجيا التطبيقية', desc: 'جلسات مختبرية عملية تحول الأفكار النظرية إلى نماذج ملموسة.' }
       ],
 
-      // Graphic Design & Creative Learning
+      // 07. Graphic Design & Creative Learning
       creativeEyebrow: 'التصميم الجرافيكي والتعلم الإبداعي',
-      creativeTitle: 'التفكير البصري وإتقان أدوات التصميم وبناء ملف الأعمال',
+      creativeTitle: 'حوّل أفكارك إلى تجارب بصرية مؤثرة.',
       creativeDesc:
-        'تنمي مساراتنا الإبداعية الذوق البصري والدقة التصميمية والمهارة العملية في برامج التصميم المعتمدة.',
+        'بيئة استوديو فنية تجمع بين دقة أدوات التصميم والقدرة على السرد البصري وبناء ملف أعمال حقيقي.',
+      creativeShowcaseTitle1: 'نموذج هوية بصرية',
+      creativeShowcaseSub1: 'أنظمة الشعارات والشبكات والخطوط',
+      creativeShowcaseTitle2: 'تصميم تحريري وحملات',
+      creativeShowcaseSub2: 'تخطيطات رقمية وتناسق بصري',
       creativeItems: [
-        { title: 'برنامج Photoshop', desc: 'تعديل الصور والدمج الإبداعي والخطوط وإنتاج التصاميم الرقمية.' },
-        { title: 'برنامج Illustrator', desc: 'الرسم المتجهي الدقيق والأيقونات والتصاميم الجاهزة للطباعة.' },
-        { title: 'العلامات التجارية والهوية البصرية', desc: 'تصميم الشعارات ولوحات الألوان وأنظمة الهوية المتكاملة.' },
-        { title: 'تصميم منصات التواصل', desc: 'إنتاج محتوى بصري متناسق وواضح للحملات الرقمية.' },
-        { title: 'بناء ملف الأعمال (Portfolio)', desc: 'تجميع مشاريع عملية منتقاة وعرضها بأسلوب احترافي.' }
+        { num: '01', title: 'Photoshop', desc: 'الدمج الإبداعي وتعديل الصور وضبط الألوان والإنتاج الرقمي المتقن.' },
+        { num: '02', title: 'Illustrator', desc: 'الرسم المتجهي الدقيق والشعارات الهندسية والملفات الجاهزة للطباعة.' },
+        { num: '03', title: 'العلامات التجارية (Branding)', desc: 'بناء العلامة التجارية من الفكرة واللوحات الإلهامية إلى النظام الكامل.' },
+        { num: '04', title: 'الهوية البصرية', desc: 'تدرج الخطوط ولوحات الألوان المتزنة ولغة التصميم المتفردة.' },
+        { num: '05', title: 'تصميم منصات التواصل', desc: 'محتوى بصري متناسق وواضح يخدم الرسالة الرقمية.' },
+        { num: '06', title: 'بناء ملف الأعمال (Portfolio)', desc: 'إعداد مشاريع تطبيقية منتقاة تهيئ المتدرب للجامعة أو العمل.' }
       ],
 
-      // Seasonal Academy
+      // 08. Seasonal Academy
       seasonalEyebrow: 'الأكاديمية الموسمية',
-      seasonalTitle: 'استمرارية تعليمية متجددة في كل موسم',
+      seasonalTitle: 'زخم تعليمي متجدد على مدار العام',
       seasonalDesc:
-        'برنامجان موسميان مصممان بما يلائم التقويم الدراسي: متابعة أكاديمية منتظمة شتاءً ومخيمات ابتكار مكثفة صيفاً.',
-      winterLabel: 'مسار العام الدراسي',
+        'مساران موسميان بتصميم بصري متمايز يواكبان العام الدراسي وعطلة الصيف.',
+      winterLabel: 'انضباط العام الدراسي',
       winterTitle: 'الأكاديمية الشتوية',
       winterDesc:
-        'دعم أكاديمي منتظم، ودروس تقوية، ودورات منظمة تواكب العام الدراسي وتمنح الطالب ثباتاً وتفوقاً مستمراً.',
+        'دعم أكاديمي منتظم، ودروس تقوية، ومهارات دراسة، ودورات منظمة تواكب الفصول الدراسية.',
       winterPoints: [
-        'متابعة أسبوعية للمواد الدراسية والواجبات',
-        'دورات منظمة في التكنولوجيا والتصميم على مدار الفصل',
-        'تخطيط دراسي مستمر واستعداد مبكر للاختبارات'
+        'دعم أكاديمي منتظم لمختلف المواد الدراسية',
+        'دروس تقوية موجهة ومرافقة في الواجبات',
+        'مهارات التنظيم الدراسي والاستعداد للاختبارات',
+        'دورات فصلية منظمة في التكنولوجيا والتصميم'
       ],
-      winterCta: 'سجّل في البرنامج الشتوي',
-      summerLabel: 'مخيمات الاكتشاف المكثفة',
+      winterCta: 'سجّل في الأكاديمية الشتوية',
+      summerLabel: 'اكتشاف وتطبيق مكثف',
       summerTitle: 'الأكاديمية الصيفية',
       summerDesc:
-        'مخيمات تعليمية تفاعلية تجمع بين الروبوتات والأنشطة الإبداعية والبرمجة وورش العمل المكثفة.',
+        'مخيمات تعليمية، روبوتات، أنشطة إبداعية، برمجة، علوم، وورش عمل مكثفة تمنح الصيف معنى وابتكاراً.',
       summerPoints: [
-        'مخيمات تعليمية موضوعية وأسابيع مشاريع عملية',
-        'مختبرات مكثفة في الروبوتات والبرمجة والفنون البصرية',
-        'عمل جماعي وتحديات ابتكارية وعروض للمشاريع'
+        'مخيمات تعليمية وتحديات جماعية ملهمة',
+        'مختبرات الروبوتات والبرمجة والتجارب العلمية',
+        'استوديوهات التصميم والفنون الإبداعية',
+        'ورش عمل مكثفة وعروض ختامية للمشاريع'
       ],
-      summerCta: 'سجّل في المخيم الصيفي',
+      summerCta: 'سجّل في الأكاديمية الصيفية',
 
-      // Why FEKRA
+      // 09. Why FEKRA
       whyEyebrow: 'لماذا فِكرة؟',
-      whyTitle: 'بيئة تعليمية مصممة لقياس التقدم الفعلي لكل طالب',
+      whyTitle: 'تعلم هادف. ونمو بثقة.',
       whySubtitle:
-        'نركز على جودة التفاعل، والتطبيق العملي، ومتابعة التطور الفردي بشفافية.',
+        'صُممت كل تفاصيل التجربة في فِكرة لدعم التقدم الملموس وبناء ثقة المتعلم.',
       whyItems: [
-        {
-          num: '01',
-          title: 'مجموعات تعليمية صغيرة',
-          desc: 'أعداد مدروسة تضمن حصول كل طالب على الاهتمام الكافي والمشاركة الفاعلة.'
-        },
-        {
-          num: '02',
-          title: 'تعليم عملي وتطبيقي',
-          desc: 'ترسيخ المفاهيم من خلال المشاريع والتجارب والمهام التصميمية والبرمجية الواقعية.'
-        },
+        { num: '01', title: 'مجموعات تعليمية صغيرة', desc: 'أعداد مدروسة تمنح كل متعلم اهتماماً فردياً ومشاركة فعالة.' },
+        { num: '02', title: 'تعليم عملي تطبيقي', desc: 'تتحول المفاهيم إلى مهارات راسخة عبر المختبرات والمشاريع.' },
         {
           num: '03',
-          title: 'متابعة فردية لتقدم الطالب',
-          desc: 'تقييمات شهرية منظمة ولوحة متابعة واضحة تُبقي الطالب وولي الأمر على اطلاع دائم.',
+          title: 'متابعة فردية للتقدم',
+          desc: 'تقييمات شهرية منظمة ولوحة متابعة واضحة تطلع الطالب وولي الأمر على التطور.',
           linkText: 'فتح لوحة متابعة الطلاب ←',
           linkHref: '/tracker'
         },
+        { num: '04', title: 'معلمون ومدربون مؤهلون', desc: 'كادر تعليمي يجمع بين الكفاءة العلمية والوضوح والالتزام التربوي.' },
+        { num: '05', title: 'برامج لمختلف الأعمار', desc: 'مسارات متدرجة تلائم الأطفال واليافعين وطلاب الجامعات والبالغين.' },
+        { num: '06', title: 'بيئة تعليمية داعمة', desc: 'مساحات هادئة وملهمة تشجع على التركيز والفضول والإبداع.' }
+      ],
+
+      // 10. Student Projects & Activities
+      galleryEyebrow: 'مشاريع الطلاب والأنشطة',
+      galleryTitle: 'داخل تجربة التعلم في فِكرة',
+      gallerySubtitle:
+        'لمحات بصرية من الورش العملية واستوديوهات التصميم ومختبرات الروبوتات والتعلم التعاوني.',
+      galleryItems: [
         {
-          num: '04',
-          title: 'مدربون ومعلمون مؤهلون',
-          desc: 'فريق تدريسي ملتزم بالوضوح والصبر والمعايير الأكاديمية والتقنية العالية.'
+          span: 'wide',
+          image: 'images/fekra-hero.jpg',
+          category: 'تجارب تعليمية',
+          title: 'التعلم التعاوني بإشراف المدرب',
+          caption: 'جلسات توجيه في مجموعات صغيرة ضمن بيئة هادئة ومشرقة.'
+        },
+        {
+          span: 'tall',
+          image: 'images/fekra-creative.jpg',
+          category: 'أعمال إبداعية',
+          title: 'صياغة الهوية البصرية والتصميم',
+          caption: 'تطبيقات الأنظمة الهندسية والألوان وبناء ملفات الأعمال.'
+        },
+        {
+          span: 'standard',
+          image: 'images/fekra-tech.jpg',
+          category: 'أنشطة تكنولوجية',
+          title: 'نماذج الروبوتات والبرمجة',
+          caption: 'ربط الدوائر الذكية مع كتابة الشيفرات البرمجية العملية.'
+        },
+        {
+          span: 'standard',
+          image: 'images/fekra-kids.jpg',
+          category: 'مشاريع الطلبة',
+          title: 'تحديات التأسيس والعلوم',
+          caption: 'تنمية التفكير المنطقي والمهارات الأساسية بأسلوب تفاعلي.'
+        },
+        {
+          span: 'wide',
+          image: 'images/fekra-summer.jpg',
+          category: 'ورش العمل',
+          title: 'ورش الابتكار والعمل الجماعي',
+          caption: 'اختبار النماذج الهندسية ضمن المخيمات والأنشطة الفصلية.'
+        },
+        {
+          span: 'standard',
+          image: 'images/fekra-about.jpg',
+          category: 'مهارات الدراسة',
+          title: 'التخطيط الدراسي وإدارة المفكرة',
+          caption: 'ترسيخ الانضباط اليومي والاستعداد المنظم للاختبارات.'
         }
       ],
 
-      // Registration
-      regEyebrow: 'القبول والتسجيل',
-      regTitle: 'سجّل في أكاديمية فِكرة',
-      regDesc:
-        'أكمل النموذج أدناه لإرسال طلب التسجيل. يتم تأكيد المواعيد وتفاصيل الالتحاق مباشرة عبر فريق الأكاديمية.',
-      regNoteTitle: 'تسجيل واضح ومرن',
-      regNoteItems: [
-        'برامج للأطفال واليافعين وطلاب الجامعات والبالغين',
-        'توجيه مناسب حسب العمر والمستوى التعليمي',
-        'تنسيق الجداول بما يناسب التزامات الأسرة والدراسة'
+      // 11. Testimonials (Authentic Placeholders Only)
+      testimonialsEyebrow: 'آراء مجتمع فِكرة',
+      testimonialsTitle: 'آراء الطلبة وأولياء الأمور',
+      testimonialsSubtitle:
+        'مساحات مخصصة لإضافة آراء حقيقية وموثقة عبر ملف fekra-content.js دون أي اقتباسات أو أسماء مُختلقة.',
+      testimonials: [
+        {
+          quote: '[نموذج رأي ولي أمر موثق – مساحة مخصصة لإضافة تقييم حقيقي حول التقدم الأكاديمي ومهارات الدراسة والتواصل.]',
+          author: '[اسم ولي الأمر – قابل للتعديل]',
+          role: '[ولي أمر • حقل قابل للتعديل]'
+        },
+        {
+          quote: '[نموذج رأي طالب موثق – مساحة مخصصة لإضافة انطباع حقيقي حول دروس البرمجة أو الروبوتات أو التصميم.]',
+          author: '[اسم الطالب – قابل للتعديل]',
+          role: '[مشارك في فِكرة • حقل قابل للتعديل]'
+        },
+        {
+          quote: '[نموذج رأي الدعم الأكاديمي – مساحة مخصصة لإضافة رأي حقيقي حول الاستعداد للاختبارات والمتابعة الفردية.]',
+          author: '[اسم الطالب / ولي الأمر – قابل للتعديل]',
+          role: '[الدعم الأكاديمي • حقل قابل للتعديل]'
+        },
+        {
+          quote: '[نموذج رأي متدرب جامعي / مهني – مساحة مخصصة لإضافة تقييم حقيقي حول التدريب والتطوير المهني.]',
+          author: '[اسم المتدرب – قابل للتعديل]',
+          role: '[FEKRA Professional • حقل قابل للتعديل]'
+        }
       ],
+
+      // 12. Registration
+      regEyebrow: 'القبول والتسجيل',
+      regTitle: 'فصلك القادم يبدأ من هنا.',
+      regDesc:
+        'أرسل طلب التسجيل أدناه، وسيتولى فريق القبول تنسيق تحديد المستوى وتأكيد المواعيد المناسبة مباشرة.',
+      regNoteTitle: 'تسجيل مرن وواضح',
+      regNoteItems: [
+        'مفتوح للأطفال واليافعين وطلاب الجامعات والبالغين',
+        'توجيه مناسب حسب العمر والمستوى التعليمي',
+        'تأكيد مباشر عبر الهاتف أو واتساب'
+      ],
+      regDirectWhatsappLabel: 'تفضل التواصل المباشر؟',
       fieldStudentName: 'اسم الطالب الكامل *',
       placeholderStudentName: 'أدخل الاسم الكامل للطالب',
       fieldAge: 'العمر *',
@@ -598,38 +764,15 @@ window.FEKRA_CONFIG = {
       submitRegBtn: 'إرسال طلب التسجيل',
       regSuccessTitle: 'تم استلام طلب التسجيل بنجاح',
       regSuccessDesc:
-        'شكراً لتواصلك مع أكاديمية فِكرة! تم حفظ طلبك بنجاح، وسيتواصل معك فريقنا لتأكيد التفاصيل والمواعيد.',
+        'شكراً لتواصلك مع أكاديمية فِكرة! تم تسجيل طلبك، وسيتواصل معك فريقنا لتأكيد التفاصيل والمواعيد.',
       regResetBtn: 'إرسال طلب آخر',
       regWhatsappBtn: 'إرسال ملخص الطلب عبر واتساب',
 
-      // Testimonials
-      testimonialsEyebrow: 'آراء مجتمع فِكرة',
-      testimonialsTitle: 'آراء الطلبة وأولياء الأمور',
-      testimonialsSubtitle:
-        'نماذج قابلة للتعديل مخصصة لإضافة آراء حقيقية وموثقة دون أي محتوى مُختلق.',
-      testimonials: [
-        {
-          quote: '[نموذج رأي ولي أمر موثق – مساحة مخصصة لإضافة تقييم حقيقي حول التقدم الدراسي والتواصل مع الأكاديمية.]',
-          author: '[اسم ولي الأمر – قابل للتعديل]',
-          role: '[ولي أمر • حقل قابل للتعديل]'
-        },
-        {
-          quote: '[نموذج رأي طالب موثق – مساحة مخصصة لإضافة انطباع حقيقي حول دروس البرمجة أو الروبوتات أو التصميم.]',
-          author: '[اسم الطالب – قابل للتعديل]',
-          role: '[مشارك في البرنامج • حقل قابل للتعديل]'
-        },
-        {
-          quote: '[نموذج رأي متعلم جامعي / مهني – مساحة مخصصة لإضافة تقييم حقيقي حول التدريب والتأهيل التقني.]',
-          author: '[اسم المتدرب – قابل للتعديل]',
-          role: '[FEKRA Professional • حقل قابل للتعديل]'
-        }
-      ],
-
-      // Contact
+      // 13. Contact
       contactEyebrow: 'تواصل معنا',
-      contactTitle: 'ابقَ على تواصل مع أكاديمية فِكرة',
+      contactTitle: 'زُر أكاديمية فِكرة أو تواصل معنا',
       contactDesc:
-        'تواصل معنا للاستفسار عن البرامج أو تحديد المستوى أو زيارة الأكاديمية. يمكنك تعديل بيانات التواصل من ملف fekra-content.js.',
+        'استخدم الحقول القابلة للتعديل في ملف fekra-content.js لإضافة الهاتف الرسمي وواتساب وخريطة الموقع وساعات العمل.',
       contactPhoneLabel: 'الهاتف',
       contactEmailLabel: 'البريد الإلكتروني',
       contactAddressLabel: 'الموقع',
@@ -639,12 +782,20 @@ window.FEKRA_CONFIG = {
       mapPlaceholderTitle: 'مساحة خريطة الموقع التفاعلية',
       mapPlaceholderDesc: 'أضف رابط تضمين خرائط Google في FEKRA_CONFIG.contact.mapEmbedUrl لعرض الخريطة المباشرة.',
 
-      // Footer
+      // 14. Footer & Newsletter
+      footerIntro:
+        'أكاديمية حديثة للتعلم والتكنولوجيا تجمع بين الرسوخ الأكاديمي والتصميم الإبداعي ومهارات المستقبل الرقمية.',
       footerNavTitle: 'روابط سريعة',
       footerProgramsTitle: 'البرامج',
-      footerContactTitle: 'التواصل والساعات',
+      footerContactTitle: 'التواصل',
+      footerNewsletterTitle: 'نشرة الأكاديمية',
+      footerNewsletterDesc: 'اشترك لتصلك مواعيد البرامج الموسمية وورش العمل القادمة.',
+      newsletterPlaceholder: 'أدخل بريدك الإلكتروني',
+      newsletterBtn: 'اشتراك',
+      newsletterSuccess: 'تم الاشتراك بنجاح! شكراً لاهتمامك بأخبار فِكرة.',
+      newsletterError: 'يرجى إدخال بريد إلكتروني صحيح.',
       footerRights: 'أكاديمية فِكرة للتعلم والتكنولوجيا. جميع الحقوق محفوظة.',
-      footerEditableNote: 'محتوى وبيانات قابلة للتعديل بسهولة عبر fekra-content.js'
+      footerEditableNote: 'محتوى وإعدادات قابلة للتعديل عبر fekra-content.js'
     }
   }
 };
