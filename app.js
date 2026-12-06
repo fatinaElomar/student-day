@@ -1244,7 +1244,7 @@
     return getOffsetMonthKey(currentMonthKey, -1);
   }
 
-  function evaluateGiftQuest(student, upToMonthKey = null, draftOverride = null) {
+  function evaluateGiftQuest(student, targetMonthKey = null, draftOverride = null) {
     const records = (student && student.records) ? student.records : {};
     const monthKeys = new Set(Object.keys(records));
     if (draftOverride && draftOverride.monthKey) {
@@ -1264,7 +1264,7 @@
     let quizzesInTargetMonth = 0;
 
     Array.from(monthKeys).sort().forEach(mKey => {
-      if (upToMonthKey && mKey > upToMonthKey) return;
+      if (targetMonthKey && mKey !== targetMonthKey) return;
 
       let quizzesList = null;
       if (draftOverride && draftOverride.monthKey === mKey) {
@@ -1289,7 +1289,7 @@
         totalQuizzes++;
         totalScoreSum += scoreNum;
         totalMaxSum += maxNum;
-        if (upToMonthKey && mKey === upToMonthKey) {
+        if (targetMonthKey && mKey === targetMonthKey) {
           quizzesInTargetMonth++;
         }
 
@@ -1368,10 +1368,14 @@
       });
     });
 
-    // Apply Admin Behavior Actions (Freeze = paused but visible with reason; Cancel = permanently deducted)
+    // Apply Admin Behavior Actions for the target month (Freeze = paused; Cancel = permanently deducted)
     const rawActions = Array.isArray(student && student.behaviorActions) ? student.behaviorActions : [];
     const relevantActions = rawActions
-      .filter(act => !upToMonthKey || !act.monthKey || act.monthKey <= upToMonthKey)
+      .filter(act => {
+        if (!targetMonthKey) return true;
+        if (act.monthKey) return act.monthKey === targetMonthKey;
+        return act.createdAt ? String(act.createdAt).slice(0, 7) === targetMonthKey : false;
+      })
       .slice()
       .sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
 
@@ -2708,7 +2712,7 @@
     const targetMonthKey = elements.gradeMonthSelect ? elements.gradeMonthSelect.value : state.selectedMonth;
     const activeStudent = state.students.find(s => s.id === studentId);
     const liveQuest = activeStudent
-      ? evaluateGiftQuest(activeStudent, null, { monthKey: targetMonthKey, quizzes: draftQuizzes })
+      ? evaluateGiftQuest(activeStudent, targetMonthKey, { monthKey: targetMonthKey, quizzes: draftQuizzes })
       : { points: goodThisMonth, frozenCount: 0, behaviorCancelledCount: 0, miniBufferCount: 0, totalQuizzes: enteredCount, combinedAvg: combinedPercent, hasGift: goodThisMonth >= GIFT_REQUIRED_QUIZZES && isAvgEligiblePercent(combinedPercent), stepProgress: Math.min(10, goodThisMonth), quizzesRemaining: Math.max(0, 10 - goodThisMonth), avgRemaining: Math.max(0, Number((70 - combinedPercent).toFixed(1))), hasCompleted10: goodThisMonth >= 10, avgMet: isAvgEligiblePercent(combinedPercent), cancelledPoints: 0 };
 
     if (elements.quizGoodCountDisplay) {
@@ -2824,7 +2828,7 @@
     const student = state.students.find(s => s.id === studentId);
     if (!student) return;
 
-    const wasUnlocked = evaluateGiftQuest(student).hasGift;
+    const wasUnlocked = evaluateGiftQuest(student, monthKey).hasGift;
 
     const { totalScore, totalMax, combinedPercent, quizzes } = recalculateCombinedQuizzes();
 
@@ -2844,7 +2848,7 @@
       remarks: remarks
     };
 
-    const nowUnlocked = evaluateGiftQuest(student).hasGift;
+    const nowUnlocked = evaluateGiftQuest(student, monthKey).hasGift;
 
     saveData();
     syncStudentToApi(student);
@@ -2925,8 +2929,10 @@
       }
     }
 
-    // Render month-by-month history (oldest to newest)
-    const monthsToShow = [...AVAILABLE_MONTHS].reverse();
+    // Render month-by-month history (visitors see only the selected month; admin sees all months)
+    const monthsToShow = state.isAdmin
+      ? [...AVAILABLE_MONTHS].reverse()
+      : AVAILABLE_MONTHS.filter(m => m.key === state.selectedMonth);
     let historyHtml = '';
 
     monthsToShow.forEach(m => {
