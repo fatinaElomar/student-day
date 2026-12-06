@@ -38,8 +38,10 @@
   --purple: #8b5cf6;
 
   /* Geometry & Typography */
-  --font-display: 'Outfit', sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Manrope', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ar: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
@@ -89,7 +91,16 @@ body {
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 /* Background Ambient Orbs */
@@ -2001,7 +2012,7 @@ body.light-theme .view-btn.active {
   background: rgba(255, 255, 255, 0.06);
   padding: 1px 6px;
   border-radius: 4px;
-  font-family: monospace;
+  font-family: var(--font-mono);
 }
 
 .class-badge {
@@ -3171,7 +3182,7 @@ body:not(.is-admin) .admin-col {
 
 /* RTL sidebar title */
 [dir="rtl"] .sidebar-title {
-  font-family: 'Cairo', var(--font-display);
+  font-family: var(--font-ar);
 }
 
 [dir="rtl"] .sidebar-label {
@@ -3619,15 +3630,15 @@ html[dir="rtl"],
 body.arabic-mode {
   direction: rtl;
   text-align: right;
-  font-family: 'Cairo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ar);
 }
 
 [dir="rtl"] .brand-title {
-  font-family: 'Cairo', var(--font-display);
+  font-family: var(--font-ar);
 }
 
 [dir="rtl"] .brand-subtitle {
-  font-family: 'Cairo', var(--font-body);
+  font-family: var(--font-ar);
 }
 
 [dir="rtl"] .card-title,
@@ -3635,7 +3646,7 @@ body.arabic-mode {
 [dir="rtl"] .section-subheading,
 [dir="rtl"] .empty-title,
 [dir="rtl"] .legend-header h4 {
-  font-family: 'Cairo', var(--font-display);
+  font-family: var(--font-ar);
   font-weight: 700;
 }
 
