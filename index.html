@@ -25,23 +25,28 @@
   <!-- SECTION 01 – HEADER (Transparent over hero, solid refined bar on scroll) -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#home" class="brand-lockup" aria-label="FIKER Learning & Technology Academy">
+      <a href="#home" class="brand-lockup" aria-label="FIKER">
         <span class="brand-logo-wrap">
           <img src="images/logo.svg" alt="FIKER – فِكر Logo" class="brand-logo-img">
-        </span>
-        <span class="brand-text">
-          <span class="brand-descriptor" data-t="brandDescriptor">LEARNING &amp; TECHNOLOGY ACADEMY</span>
         </span>
       </a>
 
       <nav class="primary-nav" aria-label="Primary Navigation">
         <a href="#home" class="nav-link" data-t="navHome">Home</a>
+        <div class="nav-dropdown" id="nav-programs-dropdown">
+          <a href="#programs" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            <span data-t="navPrograms">Programs</span>
+            <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="#academic-agenda" class="nav-dropdown-item" role="menuitem" data-t="navProgAgenda">School Agenda</a>
+            <a href="#academic-weakness" class="nav-dropdown-item" role="menuitem" data-t="navProgWeakness">Weakness Support</a>
+            <a href="#summer-academy" class="nav-dropdown-item" role="menuitem" data-t="navProgSummer">Summer Camp</a>
+          </div>
+        </div>
         <a href="#about" class="nav-link" data-t="navAbout">About</a>
-        <a href="#programs" class="nav-link" data-t="navPrograms">Programs</a>
-        <a href="#academic-support" class="nav-link" data-t="navAcademic">Academic Support</a>
-        <a href="#seasonal-academy" class="nav-link" data-t="navSeasonal">Seasonal Programs</a>
+        <a href="tracker.html" class="nav-link nav-tracker-link" data-t="navOurStudents">Our Students</a>
         <a href="#contact" class="nav-link" data-t="navContact">Contact</a>
-        <a href="tracker.html" class="nav-link nav-tracker-link" data-t="navTracker">Student Tracker</a>
       </nav>
 
       <div class="header-actions">
@@ -67,7 +72,7 @@
           </svg>
         </button>
 
-        <a href="#registration" class="btn btn-gold btn-sm header-cta" data-t="navRegister">Register Now</a>
+        <a href="#registration" class="btn btn-gold btn-sm header-cta" data-t="navJoinNow">Join Now</a>
 
         <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span><span></span><span></span>
@@ -78,13 +83,16 @@
     <div id="mobile-drawer" class="mobile-drawer" hidden>
       <nav class="mobile-nav" aria-label="Mobile Navigation">
         <a href="#home" class="mobile-nav-link" data-t="navHome">Home</a>
-        <a href="#about" class="mobile-nav-link" data-t="navAbout">About</a>
         <a href="#programs" class="mobile-nav-link" data-t="navPrograms">Programs</a>
-        <a href="#academic-support" class="mobile-nav-link" data-t="navAcademic">Academic Support</a>
-        <a href="#seasonal-academy" class="mobile-nav-link" data-t="navSeasonal">Seasonal Programs</a>
+        <div class="mobile-subnav">
+          <a href="#academic-agenda" class="mobile-subnav-link" data-t="navProgAgenda">School Agenda</a>
+          <a href="#academic-weakness" class="mobile-subnav-link" data-t="navProgWeakness">Weakness Support</a>
+          <a href="#summer-academy" class="mobile-subnav-link" data-t="navProgSummer">Summer Camp</a>
+        </div>
+        <a href="#about" class="mobile-nav-link" data-t="navAbout">About</a>
+        <a href="tracker.html" class="mobile-nav-link" data-t="navOurStudents">Our Students</a>
         <a href="#contact" class="mobile-nav-link" data-t="navContact">Contact</a>
-        <a href="tracker.html" class="mobile-nav-link" data-t="navTracker">Student Tracker</a>
-        <a href="#registration" class="btn btn-primary btn-block" data-t="navRegister">Register Now</a>
+        <a href="#registration" class="btn btn-primary btn-block" data-t="navJoinNow">Join Now</a>
       </nav>
     </div>
   </header>
@@ -278,7 +286,7 @@
         </div>
 
         <!-- Band 1: Image Left / Cards 01–04 Right -->
-        <div class="alternating-band reveal">
+        <div id="academic-weakness" class="alternating-band reveal">
           <div class="band-media">
             <div class="band-photo-card mask-reveal">
               <img src="images/fekra-kids.jpg" alt="Academic tutoring and study foundation guidance at FIKER" loading="lazy">
@@ -288,7 +296,7 @@
         </div>
 
         <!-- Band 2: Cards 05–08 Left / Image Right -->
-        <div class="alternating-band reverse reveal">
+        <div id="academic-agenda" class="alternating-band reverse reveal">
           <div class="band-media">
             <div class="band-photo-card arched mask-reveal">
               <img src="images/fekra-about.jpg" alt="Study planning, time management, and exam readiness at FIKER" loading="lazy">
@@ -398,7 +406,7 @@
           </article>
 
           <!-- SUMMER ACADEMY -->
-          <article class="seasonal-band summer-band reveal">
+          <article id="summer-academy" class="seasonal-band summer-band reveal">
             <div class="seasonal-media mask-reveal">
               <img src="images/fekra-summer.jpg" alt="Summer Academy educational camps, robotics, and creative workshops" loading="lazy">
             </div>
@@ -699,7 +707,7 @@
             <li><a href="#about" data-t="navAbout">About</a></li>
             <li><a href="#academic-support" data-t="navAcademic">Academic Support</a></li>
             <li><a href="#seasonal-academy" data-t="navSeasonal">Seasonal Programs</a></li>
-            <li><a href="tracker.html" data-t="navTracker">Student Tracker</a></li>
+            <li><a href="tracker.html" data-t="navOurStudents">Our Students</a></li>
           </ul>
         </div>
 

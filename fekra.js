@@ -26,6 +26,7 @@
     heroParallaxBg: document.getElementById('hero-parallax-bg'),
     heroHeadline: document.getElementById('hero-headline'),
     langToggleBtn: document.getElementById('lang-toggle-btn'),
+    programsDropdown: document.getElementById('nav-programs-dropdown'),
     mobileMenuBtn: document.getElementById('mobile-menu-btn'),
     mobileDrawer: document.getElementById('mobile-drawer'),
     programsGrid: document.getElementById('programs-grid'),
@@ -601,7 +602,26 @@
       if (e.key === 'Escape' && els.programModal && !els.programModal.hidden) {
         closeProgramModal();
       }
+      if (e.key === 'Escape' && els.programsDropdown) {
+        els.programsDropdown.classList.remove('is-open');
+      }
     });
+
+    if (els.programsDropdown) {
+      const trigger = els.programsDropdown.querySelector('.nav-dropdown-trigger');
+      els.programsDropdown.querySelectorAll('.nav-dropdown-item').forEach(item => {
+        item.addEventListener('click', () => {
+          els.programsDropdown.classList.remove('is-open');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!els.programsDropdown.contains(e.target)) {
+          els.programsDropdown.classList.remove('is-open');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
 
     // Testimonial carousel arrows & dots
     const scrollCarousel = (dir) => {
